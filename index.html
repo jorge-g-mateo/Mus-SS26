@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Torneos mus SS26</title>
+    <meta name="description" content="App para jugar al mus: marcador, partidas, torneos, estadísticas y normas." />
+
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <meta name="robots" content="noindex" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Mus SS26" />
+    <meta name="theme-color" content="#2a1215" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="manifest" href="app.webmanifest" />
+
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/tournament.css" />
+    <link rel="stylesheet" href="css/rules.css" />
+    <link rel="stylesheet" href="css/scoreboard.css" />
+    <link rel="stylesheet" href="css/match.css" />
+    <link rel="stylesheet" href="css/history.css" />
+    <link rel="stylesheet" href="css/dialogs.css" />
+    <script src="js/offline.js" defer></script>
+  </head>
+  <body>
+    <nav aria-label="Secciones">
+      <a href="#torneo" aria-current="page"
+        ><svg viewBox="0 0 28 28">
+          <path class="f" d="M8 4h12v8a6 6 0 0 1-12 0z" />
+          <path d="M8 6H4c0 5 2 7 5 7M20 6h4c0 5-2 7-5 7M14 18v5M9 24h10" /></svg
+        >Torneo</a
+      ><a href="#partida"
+        ><svg viewBox="0 0 28 28">
+          <rect x="4" y="6" width="12" height="17" rx="2" transform="rotate(-12 10 14)" />
+          <rect class="f" x="12" y="6" width="12" height="17" rx="2" transform="rotate(10 18 14)" /></svg
+        >Partida</a
+      ><a href="#normas"
+        ><svg viewBox="0 0 28 28">
+          <path class="f" d="M14 8c-3-3-7-3-10-2v16c3-1 7-1 10 2z" />
+          <path d="M14 8c3-3 7-3 10-2v16c-3-1-7-1-10 2z" /></svg
+        >Normas</a
+      ><a href="#historial"
+        ><svg viewBox="0 0 28 28"><path class="f" d="M4 15h5v9H4zM11.500 9h5v15h-5zM19 4h5v20h-5z" /></svg>Historial</a
+      >
+    </nav>
+    <p id="msg" role="status" hidden></p>
+    <div class="sinjs">
+      <b>Esto es solo una vista previa</b>Aquí puedes leer las normas y las señas. Para el sorteo y el marcador, abre el archivo con un
+      navegador, como Chrome, o usa el enlace.
+    </div>
+    <main id="vtorneo" data-s="inicio">
+      <div class="tb"><button id="tvo">Volver</button><b id="tti"></b></div>
+
+      <header>
+        <div>
+          <h1>Torneos mus <b>SS26</b></h1>
+          <p id="sum">Cargando…</p>
+        </div>
+        <svg viewBox="0 0 300 290" role="img" aria-label="Tigre con txapela y cartas de mus">
+          <g fill="#ffd02e">
+            <circle cx="22" cy="60" r="6" />
+            <circle cx="280" cy="40" r="7" />
+            <path d="M40 20l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+          </g>
+          <g fill="#fff6e6">
+            <circle cx="268" cy="92" r="4" />
+            <circle cx="60" cy="92" r="4" />
+          </g>
+          <path d="M40 290c0-60 40-84 110-84s110 24 110 84z" fill="#f28a1c" />
+          <path d="M105 290c0-40 16-60 45-60s45 20 45 60z" fill="#fff6e6" />
+          <path d="M48 262l34-6M54 240l34 0M252 262l-34-6M246 240l-34 0" stroke="#2a1215" stroke-width="9" stroke-linecap="round" />
+          <circle cx="76" cy="92" r="25" fill="#f28a1c" />
+          <circle cx="76" cy="92" r="13" fill="#ffc9b0" />
+          <circle cx="224" cy="92" r="25" fill="#d8700d" />
+          <circle cx="224" cy="92" r="13" fill="#f0a98c" />
+          <path d="M150 58c62 0 92 36 92 84 0 52-42 84-92 84s-92-32-92-84c0-48 30-84 92-84z" fill="#f28a1c" />
+          <path d="M190 66c36 12 52 42 52 76 0 52-42 84-92 84 60-20 78-90 40-160z" fill="#d8700d" />
+          <g fill="#2a1215">
+            <path
+              d="M60 128l34 8-35 8zM62 160l32 0-26 14zM240 128l-34 8 35 8zM238 160l-32 0 26 14zM143 84h14l-7 34zM118 88l12 2-2 22zM182 88l-12 2 2 22z"
+            />
+          </g>
+          <ellipse cx="128" cy="180" rx="29" ry="25" fill="#fff6e6" />
+          <ellipse cx="172" cy="180" rx="29" ry="25" fill="#fff6e6" />
+          <ellipse cx="112" cy="140" rx="15" ry="17" fill="#fff6e6" />
+          <ellipse cx="188" cy="140" rx="15" ry="17" fill="#fff6e6" />
+          <circle cx="116" cy="142" r="8" fill="#2a1215" />
+          <path d="M174 142q14-13 28 0" fill="none" stroke="#2a1215" stroke-width="7" stroke-linecap="round" />
+          <circle cx="119" cy="139" r="3" fill="#fff" />
+          <path d="M136 160h28l-14 15z" fill="#d01f2e" />
+          <path d="M150 174v10q-14 16-28 4M150 184q14 16 28 4" fill="none" stroke="#2a1215" stroke-width="5" stroke-linecap="round" />
+          <path d="M70 78C52 34 100 18 156 18c60 0 98 22 74 60-44-22-112-22-160 0z" fill="#1d1418" />
+          <path d="M96 38c24-12 60-14 92-8" fill="none" stroke="#54404a" stroke-width="6" stroke-linecap="round" />
+          <path d="M152 20l5-14" stroke="#1d1418" stroke-width="7" stroke-linecap="round" />
+          <g stroke="#2a1215" stroke-width="2">
+            <g transform="rotate(-24 96 290)">
+              <rect x="70" y="212" width="50" height="76" rx="6" fill="#fff6e6" />
+              <path d="M95 224l6 12v24H89v-24z" fill="#1b57b8" />
+              <path d="M80 260h30v6H80zM91 266h8v13h-8z" fill="#ffd02e" />
+            </g>
+            <g transform="rotate(-8 110 290)">
+              <rect x="92" y="206" width="50" height="76" rx="6" fill="#fff6e6" />
+              <path d="M102 222h30c0 20-7 26-12 28v10h9v7h-24v-7h9v-10c-5-2-12-8-12-28z" fill="#d01f2e" />
+            </g>
+            <g transform="rotate(9 130 290)">
+              <rect x="118" y="204" width="50" height="76" rx="6" fill="#fff6e6" />
+              <path d="M136 262c-2-20-6-32 4-42 12 0 14 10 10 42z" fill="#0f7a45" />
+            </g>
+            <g transform="rotate(25 150 290)">
+              <rect x="142" y="206" width="50" height="76" rx="6" fill="#fff6e6" />
+              <circle cx="167" cy="244" r="18" fill="#ffd02e" />
+              <circle cx="167" cy="244" r="8" fill="#d01f2e" />
+            </g>
+          </g>
+          <path d="M72 290c0-22 20-28 46-22 14 4 20 12 18 22z" fill="#f28a1c" />
+          <path d="M92 268v12M110 268v12" stroke="#2a1215" stroke-width="5" stroke-linecap="round" />
+        </svg>
+      </header>
+
+      <div id="ini">
+        <section id="ihoy" hidden>
+          <h2 id="ihn"></h2>
+          <p id="iht"></p>
+          <button id="ihb">Seguir el torneo</button>
+        </section>
+        <section id="icr">
+          <div class="g">
+            <button id="tnew">
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <path d="M8 4h12v8a6 6 0 0 1-12 0zM8 6H4c0 5 2 7 5 7M20 6h4c0 5-2 7-5 7M14 18v5M9 24h10" /></svg
+              ><span id="tnl">Crear torneo</span></button
+            ><button id="iper">
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <circle cx="12" cy="9" r="5" />
+                <path d="M3 24c0-6 4-9 9-9 3 0 5 1 7 3M22 17v8M18 21h8" /></svg
+              >Crear persona
+            </button>
+          </div>
+          <p id="tnt"></p>
+        </section>
+        <section id="iul">
+          <h2>Últimos torneos</h2>
+          <div id="ilt"></div>
+        </section>
+        <section id="iga">
+          <h2>La gente</h2>
+          <p id="igp">Toca a alguien para ver o editar su perfil.</p>
+          <div id="igl"></div>
+        </section>
+      </div>
+      <section id="pas"></section>
+      <div id="bote" hidden><strong id="eur"></strong><span id="bt"></span></div>
+
+      <section id="cuadro" hidden>
+        <div id="champ" hidden></div>
+        <div>
+          <p id="cr" style="font-weight: 700; margin-top: 14px"></p>
+          <p>Si juegas la partida aquí, dale a Marcador. Si se juega en otra mesa, dale a Resultado y apunta cómo quedaron.</p>
+        </div>
+        <div id="fgr" hidden>
+          <h2>Fase de grupos</h2>
+          <p id="fgt"></p>
+          <div id="fgl"></div>
+          <p id="fgh">
+            Orden: partidas ganadas, diferencia y el partido entre las empatadas. Si apuntas «No lo sé», la diferencia no suma.
+          </p>
+        </div>
+        <h2 id="brt" hidden>Eliminatoria</h2>
+        <div id="br"></div>
+        <div class="row">
+          <button id="redo">Deshacer el sorteo</button><button id="redoYes" class="main" hidden>Sí, quitar el cuadro</button
+          ><button id="redoNo" hidden>No, dejarlo</button>
+          <p id="redoT" hidden>Si el torneo ha terminado, sus partidas siguen en el historial. Si está a medias, se borran.</p>
+        </div>
+      </section>
+
+      <div id="setup" hidden>
+        <section id="pl">
+          <h2>Quién juega</h2>
+          <p id="chp">Toca a quien vaya a jugar. Los que están en claro, juegan.</p>
+          <div class="row" id="chips"></div>
+          <div class="row"><button id="todos"></button><button id="undo" hidden></button></div>
+        </section>
+        <section id="pj">
+          <h2>Parejas</h2>
+          <p id="ph"></p>
+          <div class="row" id="free"></div>
+          <div class="row">
+            <button id="rnd">Emparejar al azar los que faltan</button><button id="sep">Separar todas</button
+            ><button id="undo2" hidden></button>
+          </div>
+          <div id="pairs"></div>
+        </section>
+      </div>
+      <section id="tc" hidden>
+        <h2>El torneo</h2>
+        <p>Ponle nombre y ciudad, y elige a qué se juega.</p>
+        <div class="g">
+          <label>Nombre<input id="tnom" maxlength="40" list="nombresT" placeholder="Escribe el nombre" autocomplete="off" /></label
+          ><label>€ por cabeza<input id="tcu" type="number" min="0" max="999" inputmode="numeric" /></label>
+        </div>
+        <label class="lu"
+          >Ciudad<span
+            ><input type="text" id="tlu" maxlength="40" placeholder="Escribe la ciudad" autocomplete="off" /><button
+              type="button"
+              id="tlub"
+              aria-label="Usar mi ubicación"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 22s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13z" />
+                <circle cx="12" cy="9" r="2.500" />
+              </svg></button></span
+        ></label>
+        <div class="cs" id="tlus"></div>
+        <p id="tce" role="alert"></p>
+        <div id="tcf">
+          <fieldset>
+            <legend>Puntos de cada juego</legend>
+            <label><input type="radio" name="tm" id="tm30" value="30" /><span>30</span></label
+            ><label><input type="radio" name="tm" id="tm40" value="40" /><span>40</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Juegos para ganar la vaca</legend>
+            <label
+              ><input type="radio" name="tj" id="tj1" value="1" /><span>1<i class="bo"></i></span></label
+            ><label
+              ><input type="radio" name="tj" id="tj2" value="2" /><span>2<i class="bo"></i></span></label
+            ><label
+              ><input type="radio" name="tj" id="tj3" value="3" /><span>3<i class="bo"></i></span></label
+            ><label
+              ><input type="radio" name="tj" id="tj4" value="4" /><span>4<i class="bo"></i></span
+            ></label>
+          </fieldset>
+          <fieldset>
+            <legend>Vacas para ganar la partida</legend>
+            <label
+              ><input type="radio" name="tv" id="tv1" value="1" /><span
+                >1<svg><use href="#vk" /></svg></span></label
+            ><label
+              ><input type="radio" name="tv" id="tv2" value="2" /><span
+                >2<svg><use href="#vk" /></svg></span></label
+            ><label
+              ><input type="radio" name="tv" id="tv3" value="3" /><span
+                >3<svg><use href="#vk" /></svg></span></label
+            ><label
+              ><input type="radio" name="tv" id="tv4" value="4" /><span
+                >4<svg><use href="#vk" /></svg></span
+            ></label>
+          </fieldset>
+        </div>
+        <p id="tr"></p>
+      </section>
+      <section id="go" hidden>
+        <h2>Formato y sorteo</h2>
+        <div class="op" id="fgf" role="group" aria-label="Formato">
+          <button type="button" id="fg0">Solo eliminatoria</button><button type="button" id="fg1">Con fase de grupos</button>
+        </div>
+        <div id="fgo" hidden>
+          <h3>¿Cuántos grupos?</h3>
+          <div class="op" id="fgg"></div>
+          <h3>¿Hasta dónde pasan?</h3>
+          <div class="op" id="fgz"></div>
+        </div>
+        <div id="tpo" hidden>
+          <h3>¿Partido por el tercer puesto?</h3>
+          <div class="op" role="group" aria-label="Tercer puesto">
+            <button type="button" id="tp0">No</button><button type="button" id="tp1">Sí</button>
+          </div>
+        </div>
+        <p id="gh"></p>
+        <button id="draw" class="main">Hacer el sorteo</button>
+        <p id="dfa" role="alert" style="font-weight: 700"></p>
+      </section>
+      <div></div>
+    </main>
+
+    <div id="vnormas" data-s="normas" hidden>
+      <div class="sub" id="subn">
+        <button data-n="normas">Establecidas</button><button data-n="senas">Señas</button><button data-n="jugar">Cómo se juega</button>
+      </div>
+
+      <section id="rep">
+        <h2>Antes de nada: repartir bien</h2>
+        <div class="g">
+          <svg
+            viewBox="0 0 360 300"
+            role="img"
+            aria-label="Mesa vista desde arriba: repartes tú, corta el de tu izquierda hacia sí mismo y el mazo queda a tu derecha, junto a la mano"
+          >
+            <rect x="62" y="38" width="236" height="222" rx="26" fill="#0a5630" stroke="#ffd02e" stroke-width="3" />
+            <rect x="84" y="190" width="38" height="54" rx="4" fill="#fff6e6" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="82" y="187" width="38" height="54" rx="4" fill="#fff6e6" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="80" y="184" width="38" height="54" rx="4" fill="#a81522" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="85" y="189" width="28" height="44" rx="2" fill="none" stroke="#ffd02e" stroke-width="2" />
+            <rect x="142" y="190" width="38" height="54" rx="4" fill="#fff6e6" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="140" y="187" width="38" height="54" rx="4" fill="#fff6e6" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="138" y="184" width="38" height="54" rx="4" fill="#a81522" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="143" y="189" width="28" height="44" rx="2" fill="none" stroke="#ffd02e" stroke-width="2" />
+            <path
+              d="M146 172q-22-22-42-4M116 158l-13 9 12 11"
+              fill="none"
+              stroke="#ffd02e"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect x="244" y="122" width="38" height="54" rx="4" fill="#fff6e6" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="242" y="119" width="38" height="54" rx="4" fill="#fff6e6" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="240" y="116" width="38" height="54" rx="4" fill="#fff6e6" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="238" y="113" width="38" height="54" rx="4" fill="#a81522" stroke="#2a1215" stroke-width="1.5" />
+            <rect x="243" y="118" width="28" height="44" rx="2" fill="none" stroke="#ffd02e" stroke-width="2" />
+            <path
+              d="M206 226q44 0 52-34M247 202l12-11 9 14"
+              fill="none"
+              stroke="#ffd02e"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <g text-anchor="middle">
+              <rect x="128" y="251" width="104" height="44" rx="22" fill="#ffd02e" />
+              <text x="180" y="271" font-size="16" font-weight="700" fill="#2a1215">Repartes</text>
+              <text x="180" y="287" font-size="13" fill="#2a1215">tú</text>
+            </g>
+            <g text-anchor="middle">
+              <rect x="128" y="7" width="104" height="44" rx="22" fill="#fff6e6" />
+              <text x="180" y="27" font-size="16" font-weight="700" fill="#2a1215">Tu pareja</text>
+              <text x="180" y="43" font-size="13" fill="#2a1215">enfrente</text>
+            </g>
+            <g text-anchor="middle">
+              <rect x="2" y="91" width="104" height="44" rx="22" fill="#fff6e6" />
+              <text x="54" y="111" font-size="16" font-weight="700" fill="#2a1215">Corta</text>
+              <text x="54" y="127" font-size="13" fill="#2a1215">a tu izquierda</text>
+            </g>
+            <g text-anchor="middle">
+              <rect x="254" y="71" width="104" height="44" rx="22" fill="#fff6e6" />
+              <text x="306" y="91" font-size="16" font-weight="700" fill="#2a1215">Mano</text>
+              <text x="306" y="107" font-size="13" fill="#2a1215">a tu derecha</text>
+            </g>
+          </svg>
+          <ol>
+            <li><b>Barajas y das a cortar a tu izquierda.</b>Siempre, antes de repartir.</li>
+            <li>
+              <b>Quien corta, corta hacia sí mismo.</b>Coge el montón y lo pone hacia su lado, no hacia el de quien reparte. El otro montón
+              se queda en el lado de quien reparte.
+            </li>
+            <li><b>Recoges bien el corte.</b>El montón que quedó en tu lado va encima del que se ha llevado quien corta.</li>
+            <li><b>Repartes hacia la derecha.</b>De una en una, cuatro cartas a cada uno, empezando por la mano.</li>
+            <li><b>Dejas el mazo a tu derecha.</b>Así se ve quién es mano. En la siguiente jugada reparte esa persona.</li>
+          </ol>
+        </div>
+        <p class="av">Si quien reparte hace algo mal, es mus visto. Si quien corta lo hace mal, se corta otra vez.</p>
+      </section>
+      <section id="normas">
+        <h2>Normas establecidas</h2>
+        <p>A cuántos juegos y puntos se juega se elige en cada partida o torneo. Aquí, lo normal es a 2 juegos de 40.</p>
+        <h3 class="sb">Las cartas</h3>
+        <div id="big">
+          <div style="background: var(--verde)"><b>8 reyes</b>Y 8 ases: el tres es rey y el dos es as.</div>
+          <div style="background: var(--cink)">
+            <b>Con la real</b>
+            <div class="np" role="img" aria-label="Siete, siete, siete y sota"><i>7</i><i>7</i><i>7</i><i class="so">Sota</i></div>
+            Tres sietes y una sota, de cualquier palo. Gana a las demás 31, aunque el otro sea mano. Con rey, tres o caballo es una 31
+            normal.
+          </div>
+        </div>
+        <h3 class="sb">En la mesa</h3>
+        <div id="pec">
+          <article style="background: #a81522">
+            <h3>Mus corrido</h3>
+            <p>La primera mano de la partida. Sin señas en toda la mano.</p>
+            <ul>
+              <li>Una sola vez por partida. Con 1-0 o 1-1 en juegos, el siguiente empieza 0-0 pero con mus normal.</li>
+              <li>No hay señas ni antes ni después de cortar el mus.</li>
+              <li>Tampoco se habla con la pareja hasta que se corte.</li>
+              <li>Si quieres mus, pasas el mazo al de tu derecha. Si los cuatro quieren, hay descarte y se vuelve a preguntar.</li>
+              <li>Quien corta el mus es mano.</li>
+            </ul>
+          </article>
+          <article style="background: var(--verde)">
+            <h3>Pedrete</h3>
+            <div class="np" aria-hidden="true"><i>4</i><i>5</i><i>6</i><i>7</i></div>
+            <strong class="np0">Da 1 punto</strong>
+            <p>Si te entra de primeras, te apuntas 1 y tienes tu mus.</p>
+            <ul>
+              <li>Enseñas las cartas, te apuntas el punto, las tiras y te dan cuatro nuevas.</li>
+              <li>Vale aunque alguien haya cortado el mus.</li>
+              <li>Es solo para ti: tu pareja no cambia.</li>
+              <li><b>Solo con las cuatro primeras cartas</b> que te dan en cada jugada.</li>
+              <li>Si ya ha habido mus y te entra después, no hay pedrete.</li>
+              <li>Una vez por jugada: si lo tiras y te vuelve a salir 4, 5, 6 y 7, te lo quedas.</li>
+            </ul>
+          </article>
+          <article style="background: var(--azul)">
+            <h3>Mus visto</h3>
+            <p>Si quien reparte hace algo mal, la otra pareja elige si hay mus.</p>
+            <ul>
+              <li>
+                <b>Cuándo hay:</b> enseña una carta, da cartas de más o de menos, no da a cortar, recoge mal el corte o reparte sin tocarle.
+              </li>
+              <li><b>Da igual a quién se las dé mal,</b> también a su propia pareja: elige siempre la otra.</li>
+              <li>
+                <b>Carta de más:</b> el de la izquierda de quien la tiene le quita una al azar, sin mirarla. <b>De menos:</b> se le da la
+                que falta.
+              </li>
+              <li><b>Quién elige:</b> los dos de la otra pareja miran sus cartas y lo hablan entre ellos.</li>
+              <li><b>Si hay mus:</b> cada uno de los cuatro tira cartas o se queda servido, lo que quiera.</li>
+              <li><b>Si alguien se queda servido:</b> ya no hay más mus y se juega.</li>
+              <li><b>Si no hay mus:</b> se juega con lo que hay.</li>
+              <li><b>No vale</b> si la carta la destapa la propia pareja que elige.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="senas">
+        <h2>Señas</h2>
+        <div class="sr"><b>Nadie mira sus cartas hasta que se acaben de repartir todas.</b> A partir de ahí, ya se pueden hacer señas.</div>
+        <ol class="sl">
+          <li>Solo valen <b>estas</b>, ni falsas ni inventadas.</li>
+          <li>En el mus corrido no hay señas.</li>
+        </ol>
+        <ul>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+              <path d="M44 66q16 5 32 0" fill="none" stroke="#2a1215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M46 74q14 14 28 0-14-6-28 0z" fill="#d01f2e" />
+              <path d="M51 67h9v11h-7q-2 0-2-2zM60 67h9v9q0 2-2 2h-7z" fill="#fff" stroke="#2a1215" stroke-width="2" /></svg
+            ><b>Dos reyes</b><i>Dos reyes o treses</i><span>Morderse el labio de abajo</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+              <g transform="translate(24 8) rotate(-16 60 70) scale(.88)">
+                <path d="M44 66q16 5 32 0" fill="none" stroke="#2a1215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46 74q14 14 28 0-14-6-28 0z" fill="#d01f2e" />
+                <path d="M51 67h9v11h-7q-2 0-2-2zM60 67h9v9q0 2-2 2h-7z" fill="#fff" stroke="#2a1215" stroke-width="2" />
+              </g></svg
+            ><b>Tres reyes</b><i>Medias de reyes</i><span>Morderse el labio de abajo, por un lado</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+              <path d="M42 66q18 7 36 0" fill="none" stroke="#2a1215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M51 69h18v14a9 9 0 0 1-18 0z" fill="#f0566a" stroke="#2a1215" stroke-width="2.5" />
+              <path d="M60 71v10" fill="none" stroke="#2a1215" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg
+            ><b>Dos ases</b><i>Dos ases o doses</i><span>Sacar la lengua, de frente</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+              <path d="M42 68q18 6 34-3" fill="none" stroke="#2a1215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <g transform="rotate(-38 76 66)">
+                <path d="M69 65h15v14a7.500 7.500 0 0 1-15 0z" fill="#f0566a" stroke="#2a1215" stroke-width="2.500" />
+              </g></svg
+            ><b>Tres ases</b><i>Medias de ases</i><span>Sacar la lengua, por un lado</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+              <path d="M60 74q12 1 24-9" fill="none" stroke="#2a1215" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M88 57q5 6 2 13" fill="none" stroke="#2a1215" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg
+            ><b>Medias (trío)</b><i>Tres cartas iguales</i><span>Torcer los labios cerrados hacia un lado</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="44" cy="50" r="10" fill="#fff" />
+              <circle cx="76" cy="50" r="10" fill="#fff" />
+              <circle cx="44" cy="50" r="5" fill="#2a1215" />
+              <circle cx="76" cy="50" r="5" fill="#2a1215" />
+              <path
+                d="M32 31q12-12 24-2M64 29q12-10 24 2"
+                fill="none"
+                stroke="#2a1215"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M50 76q10 4 20 0"
+                fill="none"
+                stroke="#2a1215"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            ><b>Duples</b><i>Dos parejas</i><span>Levantar las cejas</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <path d="M67 46q9-9 18 0" fill="none" stroke="#2a1215" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M42 68q18 14 36 0"
+                fill="none"
+                stroke="#2a1215"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            ><b>Treinta y una</b><i>El mejor juego</i><span>Guiñar un ojo</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+              <ellipse cx="60" cy="74" rx="11" ry="8" fill="#e0485a" stroke="#2a1215" stroke-width="2.5" />
+              <path d="M53 74h14" fill="none" stroke="#2a1215" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path
+                d="M42 70q-3 5 0 9M78 70q3 5 0 9"
+                fill="none"
+                stroke="#2a1215"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            ><b>Llevo juego</b><i>Cualquiera menos la 31</i><span>Sacar los labios cerrados, poniendo morros</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <path d="M6 122V88q0-10 12-10h20l22 12 22-12 h0 20" fill="none" />
+              <path d="M6 122V86q0-9 10-9h24q20 8 40 0h24q10 0 10 9v36z" fill="#1b57b8" transform="translate(0 0)" />
+              <g transform="translate(16.8 -4) scale(.72)">
+                <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+                <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+                <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+                <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+                <path d="M48 72h24" fill="none" stroke="#2a1215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <path
+                d="M14 46V24M6 32l8-9 8 9"
+                fill="none"
+                stroke="#d01f2e"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M106 46V24M98 32l8-9 8 9"
+                fill="none"
+                stroke="#d01f2e"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            ><b>Treinta</b><i>La mejor si nadie tiene juego</i><span>Subir los dos hombros</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <path d="M6 122V86q0-9 10-9h22q24 22 48 22h18q10 0 10 9v14z" fill="#1b57b8" />
+              <g transform="translate(16.8 -4) scale(.72)">
+                <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+                <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+                <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+                <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+                <path d="M48 72h24" fill="none" stroke="#2a1215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <path
+                d="M14 46V24M6 32l8-9 8 9"
+                fill="none"
+                stroke="#d01f2e"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+            ><b>Veintinueve</b><i>La segunda si nadie tiene juego</i><span>Subir el hombro derecho</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <circle cx="45" cy="44" r="5.5" fill="#2a1215" />
+              <circle cx="75" cy="44" r="5.5" fill="#2a1215" />
+              <path d="M57 60q13 0 11 7-1 3-5 4 5 1 5 5 0 7-12 6 5-5 4-11 0-6-3-11z" fill="#d01f2e" />
+              <path d="M92 74c-7-11-19 0-7 10l7 6 7-6c12-10 0-21-7-10z" fill="#d01f2e" /></svg
+            ><b>Solomillo</b><i>Tres reyes y un as</i><span>Lanzar un beso, sin ruido</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 122" aria-hidden="true">
+              <circle cx="60" cy="56" r="44" fill="#ffd02e" />
+              <path d="M88 22a44 44 0 0 1-50 72 44 44 0 0 0 50-72z" fill="#f5ad12" />
+              <path
+                d="M36 44q9 7 18 0M66 44q9 7 18 0"
+                fill="none"
+                stroke="#2a1215"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M48 72h24" fill="none" stroke="#2a1215" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg
+            ><b>Ciego</b><i>Ni pares, ni juego, ni nada</i><span>Cerrar los dos ojos</span>
+          </li>
+        </ul>
+        <p class="nt"><b>Nota:</b> las medias que no sean de reyes o ases, después de jugar la grande.</p>
+        <p>Ojo con no liarse: morros quietos es juego, lanzar un beso es solomillo.</p>
+      </section>
+
+      <section id="jugar">
+        <h2>Cómo se juega</h2>
+        <p>Las normas básicas del mus, sin las particularidades.</p>
+        <div class="g">
+          <div>
+            <h3>Para empezar</h3>
+            <ul>
+              <li>Dos contra dos, con tu pareja sentada enfrente. Baraja española de 40 cartas.</li>
+              <li>Cuatro cartas por cabeza. Se habla siempre hacia la derecha.</li>
+              <li>La <b>mano</b> es quien está a la derecha del que reparte. Habla primero y gana los empates.</li>
+              <li>La mano va pasando a la derecha en cada jugada.</li>
+              <li>Lo típico es contar con piedras y <b>amarracos</b>, que son 5 puntos. Aquí se usa marcador.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Mus o no hay mus</h3>
+            <ul>
+              <li>Por turno, cada uno dice «mus» si quiere cambiar cartas.</li>
+              <li>Si los cuatro quieren, cada uno tira las que quiera, una como mínimo, y recibe otras tantas.</li>
+              <li>Se repite hasta que alguien dice «no hay mus». Ahí se corta y se apuesta.</li>
+              <li>Si se acaba la baraja, se barajan los descartes y se sigue.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>1. Grande</h3>
+            <ul>
+              <li>Ganan las cartas más altas. Se compara la mejor carta, luego la segunda, y así.</li>
+            </ul>
+            <ol class="gn">
+              <li>Rey y 3</li>
+              <li>Caballo</li>
+              <li>Sota</li>
+              <li>7</li>
+              <li>6</li>
+              <li>5</li>
+              <li>4</li>
+              <li>As y 2</li>
+            </ol>
+          </div>
+          <div>
+            <h3>2. Chica</h3>
+            <ul>
+              <li>Al revés: ganan las cartas más bajas.</li>
+            </ul>
+            <ol class="gn">
+              <li>As y 2</li>
+              <li>4</li>
+              <li>5</li>
+              <li>6</li>
+              <li>7</li>
+              <li>Sota</li>
+              <li>Caballo</li>
+              <li>Rey y 3</li>
+            </ol>
+          </div>
+          <div>
+            <h3>3. Pares</h3>
+            <ul>
+              <li>Cada uno dice en voz alta si tiene pares o no.</li>
+              <li>Solo se apuesta si las dos parejas tienen.</li>
+              <li>A igual jugada, gana la de cartas más altas.</li>
+            </ul>
+            <ol class="gn">
+              <li>Duples: dos parejas</li>
+              <li>Medias: trío</li>
+              <li>Par</li>
+            </ol>
+          </div>
+          <div>
+            <h3>4. Juego</h3>
+            <ul>
+              <li>Tienes juego si sumas 31 o más. Reyes, treses, caballos y sotas valen 10. Ases y doses, 1. El resto, su número.</li>
+              <li>Cada uno dice si tiene o no, y solo se apuesta si tienen las dos parejas.</li>
+            </ul>
+            <ol class="gn">
+              <li>31</li>
+              <li>32</li>
+              <li>40</li>
+              <li>37</li>
+              <li>36</li>
+              <li>35</li>
+              <li>34</li>
+              <li>33</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Si nadie tiene juego: punto</h3>
+            <ul>
+              <li>Gana quien más se acerque a 30.</li>
+            </ul>
+            <ol class="gn">
+              <li>30</li>
+              <li>29</li>
+              <li>28</li>
+              <li>27</li>
+              <li>y bajando</li>
+            </ol>
+          </div>
+          <div>
+            <h3>Apostar</h3>
+            <ul>
+              <li><b>Paso:</b> no apuestas.</li>
+              <li><b>Envido:</b> apuestas 2 puntos, o los que digas.</li>
+              <li><b>Quiero:</b> aceptas. <b>No quiero:</b> te retiras de ese lance. También puedes subir.</li>
+              <li><b>Órdago:</b> te juegas el juego de 40 entero. Si lo quieren, se enseñan las cartas y se decide ahí.</li>
+              <li>Lo dicho en voz alta vale.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Lo que vale cada cosa</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Jugada</th>
+                  <th>Puntos</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Grande, chica o punto, si todos pasan</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Envite que no se quiere</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Envite subido que no se quiere</td>
+                  <td>Lo que había antes de subir</td>
+                </tr>
+                <tr>
+                  <td>Par</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <td>Medias (trío)</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Duples</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>Juego</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <td>Juego de 31</td>
+                  <td>3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Contar al final</h3>
+            <ul>
+              <li>Se enseñan las cartas y se cuenta en orden: grande, chica, pares y juego o punto.</li>
+              <li>En pares y juego, la pareja que gana suma lo suyo y lo de su compañero, además de lo apostado.</li>
+              <li>En pares, juego y punto, si no se quiso el envite, se cobra ese punto y también la jugada.</li>
+              <li>El primero en llegar a 40 gana el juego, aunque el otro fuera a sumar después.</li>
+              <li>Si os faltan 4 puntos o menos, se avisa: «estamos dentro».</li>
+              <li>No se recogen las cartas hasta que las dos parejas estén de acuerdo.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Si alguien se equivoca</h3>
+            <ul>
+              <li>Si cantas mal pares o juego, lo corriges antes de que se apueste.</li>
+              <li>Si no lo corriges, no puedes ganar ese lance.</li>
+              <li>
+                Si tienes cartas de más o de menos, avisa antes de acabar la grande. Después, esa jugada no juegas y tu pareja sigue sola.
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Palabras que vas a oír</h3>
+            <dl>
+              <dt>Vaca</dt>
+              <dd>Al mejor de tres juegos de 40: la gana quien se lleva dos.</dd>
+              <dt>Postre</dt>
+              <dd>El que reparte, último en hablar.</dd>
+              <dt>Cerdos y pitos</dt>
+              <dd>Reyes (y treses) y ases (y doses).</dd>
+              <dt>Deje</dt>
+              <dd>El punto que te llevas cuando no te quieren el envite.</dd>
+              <dt>Servido</dt>
+              <dd>Quedarte con tus cuatro cartas sin cambiar.</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div id="vmarcador" hidden>
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="vk" viewBox="0 0 48 44">
+          <path
+            d="M13 12C7 11 5 6 7 1c3 4 7 5 11 6zM35 12c6-1 8-6 6-11-3 4-7 5-11 6z"
+            fill="#ffe9b0"
+            stroke="#2a1215"
+            stroke-width="1.500"
+          />
+          <path d="M12 14C6 11 1 13 1 17c0 4 6 6 11 4zM36 14c6-3 11-1 11 3 0 4-6 6-11 4z" fill="#2a1215" />
+          <path d="M24 5c10 0 14 6 14 14 0 7-4 13-14 13S10 26 10 19C10 11 14 5 24 5z" fill="#fff" stroke="#2a1215" stroke-width="1.500" />
+          <path d="M25 5.800c9 .4 12.300 6 12.300 13 0 3-.8 5.500-2.300 7.500-7-1-10-6-10-11z" fill="#2a1215" />
+          <circle cx="18" cy="17" r="2.600" fill="#2a1215" />
+          <circle cx="31" cy="17" r="2.600" fill="#fff" />
+          <ellipse cx="24" cy="33" rx="14" ry="9.500" fill="#ff9fb0" stroke="#2a1215" stroke-width="1.500" />
+          <ellipse cx="19" cy="32" rx="2" ry="2.700" fill="#2a1215" />
+          <ellipse cx="29" cy="32" rx="2" ry="2.700" fill="#2a1215" />
+          <path d="M19 38q5 2.500 10 0" fill="none" stroke="#2a1215" stroke-width="1.500" stroke-linecap="round" />
+        </symbol>
+      </svg>
+      <div id="mar">
+        <div id="mi">
+          <div id="mb">
+            <button id="mv">Volver</button><button id="mf" hidden>Pantalla completa</button><span id="mt" role="status"></span
+            ><button id="mz">De cero</button><button id="mu" class="main">Deshacer</button>
+          </div>
+          <div id="mk"></div>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="dn" aria-labelledby="dh">
+      <form id="df">
+        <h2 id="dh" tabindex="-1" autofocus>Configurar la partida</h2>
+        <div class="dg">
+          <div>
+            <fieldset class="pq">
+              <legend>Pareja roja</legend>
+              <select id="q00" aria-label="Pareja roja, primera persona"></select
+              ><select id="q01" aria-label="Pareja roja, segunda persona"></select>
+            </fieldset>
+            <fieldset class="pq">
+              <legend>Pareja azul</legend>
+              <select id="q10" aria-label="Pareja azul, primera persona"></select
+              ><select id="q11" aria-label="Pareja azul, segunda persona"></select>
+            </fieldset>
+            <label class="lu"
+              >Nombre<span
+                ><input
+                  type="text"
+                  id="dno"
+                  maxlength="40"
+                  list="nombresL"
+                  placeholder="El bar, la casa..."
+                  autocomplete="off" /></span></label
+            ><label class="lu"
+              >Ciudad<span
+                ><input type="text" id="dlu" maxlength="40" placeholder="Escribe la ciudad" autocomplete="off" /><button
+                  type="button"
+                  id="dlub"
+                  aria-label="Usar mi ubicación"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 22s7-7 7-13a7 7 0 0 0-14 0c0 6 7 13 7 13z" />
+                    <circle cx="12" cy="9" r="2.500" />
+                  </svg></button></span
+            ></label>
+            <div class="cs" id="dlus"></div>
+            <p id="dq">Rellénalo todo para que se guarde. En blanco, es solo el marcador.</p>
+          </div>
+          <div>
+            <fieldset>
+              <legend>Puntos de cada juego</legend>
+              <label><input type="radio" name="cm" id="cm30" value="30" /><span>30</span></label
+              ><label><input type="radio" name="cm" id="cm40" value="40" /><span>40</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Juegos para ganar la vaca</legend>
+              <label
+                ><input type="radio" name="cj" id="cj1" value="1" /><span>1<i class="bo"></i></span></label
+              ><label
+                ><input type="radio" name="cj" id="cj2" value="2" /><span>2<i class="bo"></i></span></label
+              ><label
+                ><input type="radio" name="cj" id="cj3" value="3" /><span>3<i class="bo"></i></span></label
+              ><label
+                ><input type="radio" name="cj" id="cj4" value="4" /><span>4<i class="bo"></i></span
+              ></label>
+            </fieldset>
+            <fieldset>
+              <legend>Vacas para ganar la partida</legend>
+              <label
+                ><input type="radio" name="cv" id="cv1" value="1" /><span
+                  >1<svg><use href="#vk" /></svg></span></label
+              ><label
+                ><input type="radio" name="cv" id="cv2" value="2" /><span
+                  >2<svg><use href="#vk" /></svg></span></label
+              ><label
+                ><input type="radio" name="cv" id="cv3" value="3" /><span
+                  >3<svg><use href="#vk" /></svg></span></label
+              ><label
+                ><input type="radio" name="cv" id="cv4" value="4" /><span
+                  >4<svg><use href="#vk" /></svg></span
+              ></label>
+            </fieldset>
+          </div>
+        </div>
+        <p id="dr"></p>
+        <p id="da" hidden>Al cambiar esto, la partida empieza de cero.</p>
+        <div class="row">
+          <p id="dqe" role="alert"></p>
+          <button type="button" id="dx">Cancelar</button><button class="main" id="dgu">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="vpartida" hidden>
+      <section id="ps">
+        <h2>Partida suelta</h2>
+        <p>Para jugar cuando queráis, sin torneo.</p>
+        <div id="pvs"></div>
+        <p id="pno"></p>
+        <p id="pfr"></p>
+        <div class="gr">
+          <button id="pgo" class="main"></button><button id="pcf">Configurar</button>
+          <div class="g2"><button id="pnu">Nueva</button><button id="prp">Repetir anterior</button></div>
+        </div>
+        <p id="pin"></p>
+      </section>
+      <section id="pul" hidden>
+        <h3>Últimas partidas</h3>
+        <div id="pll"></div>
+        <button id="pve">Ver todos los resultados</button>
+      </section>
+    </div>
+
+    <div id="vhistorial" data-s="inicio" hidden>
+      <div class="tb"><button id="hvo">Volver</button><b id="hti"></b></div>
+      <section id="hb">
+        <h2>Historial</h2>
+        <div id="hre"></div>
+        <div class="ti" id="hmn"></div>
+      </section>
+      <section id="hc">
+        <h3>Clasificación</h3>
+        <div id="hcl"></div>
+      </section>
+      <section id="hct">
+        <h3>Visitas a la app</h3>
+        <div id="ctu" class="od" role="img" aria-label="0 visitas"><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i></div>
+        <p>Entre todos los grupos. Es un recuento aproximado y anónimo.</p>
+        <p id="cti" hidden></p>
+      </section>
+      <section id="hy">
+        <div class="pf"><span id="pfi"></span><button id="pfb">Editar perfil</button></div>
+        <div id="hyo"></div>
+      </section>
+      <section id="hg" hidden></section>
+      <section id="hp">
+        <div class="fl">
+          <label
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.500" cy="10.500" r="6.500" />
+              <path d="M15.500 15.500L21 21" /></svg
+            ><input
+              id="fiq"
+              type="search"
+              placeholder="Buscar por nombre o persona"
+              aria-label="Buscar por nombre o persona"
+              autocomplete="off" /></label
+          ><label
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21c5-6 7-9 7-12a7 7 0 0 0-14 0c0 3 2 6 7 12z" />
+              <circle cx="12" cy="9" r="2.500" /></svg
+            ><select id="fic" aria-label="Ciudad"></select></label
+          ><label
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3v5M16 3v5" /></svg
+            ><select id="fid" aria-label="Fecha"></select
+          ></label>
+        </div>
+        <div class="fr">
+          <p id="finu" role="status"></p>
+          <button id="fix">Quitar filtros</button>
+        </div>
+        <div id="hli"></div>
+      </section>
+      <section id="hw"><div id="hta"></div></section>
+      <section id="hz"><div id="hma"></div></section>
+      <section id="hs">
+        <div class="cj">
+          <h3>Copia de seguridad</h3>
+          <p id="hst"></p>
+          <p id="huc"></p>
+          <div class="da"><button id="hex" class="main">Guardar copia</button><button id="him">Restaurar copia</button></div>
+          <input type="file" id="hfi" accept=".json,application/json" hidden />
+          <p id="hme" role="status"></p>
+        </div>
+        <h3>Gestionar</h3>
+        <button id="hu" style="margin-top: 12px" hidden>Recuperar lo borrado</button>
+        <details>
+          <summary>Resultados</summary>
+          <div id="gpa"></div>
+        </details>
+        <details>
+          <summary>Personas</summary>
+          <button id="gcr" class="tod2">Crear persona</button>
+          <div id="gge"></div>
+        </details>
+      </section>
+    </div>
+
+    <dialog id="dper" aria-labelledby="pet">
+      <form id="dpf">
+        <h2 id="pet" tabindex="-1" autofocus></h2>
+        <div class="fo1">
+          <div class="rt" id="pei"></div>
+          <div style="flex: 1; display: grid; gap: 8px">
+            <button type="button" id="pecb">Hacer foto</button><button type="button" id="pep">Elegir foto</button
+            ><button type="button" id="peq">Quitar foto</button>
+          </div>
+        </div>
+        <input type="file" id="pef" accept="image/*" hidden /><input type="file" id="pecf" accept="image/*" capture="user" hidden /><label
+          >Nombre<input type="text" id="pen" maxlength="24" autocomplete="off"
+        /></label>
+        <p id="pem" role="alert"></p>
+        <div class="row">
+          <button class="main">Guardar</button><button type="button" id="pex">Cancelar</button
+          ><button type="button" id="ped">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
+    <datalist id="nombresL"></datalist><datalist id="nombresT"></datalist>
+    <dialog id="dqu" aria-labelledby="quh">
+      <div id="quf"></div>
+      <h2 id="quh" tabindex="-1" autofocus></h2>
+      <button id="quv" class="main">Ver perfil</button><button id="que">Editar perfil</button><button id="qux">Cerrar</button>
+    </dialog>
+    <dialog id="dres" aria-labelledby="rt">
+      <h2 id="rt" tabindex="-1" autofocus></h2>
+      <div id="rl"></div>
+      <p id="rw" role="alert" style="color: #a81522; font-weight: 700"></p>
+      <div class="row"><button id="rq">Quitar resultado</button><button id="rx">Cancelar</button></div>
+    </dialog>
+    <dialog id="fin" aria-labelledby="fh">
+      <div id="rayos"></div>
+      <div id="conf" aria-hidden="true"></div>
+      <div>
+        <span id="ft"></span>
+        <div id="ff"></div>
+        <h2 id="fh">¡Campeones!</h2>
+        <p id="fq"></p>
+        <p id="fb"><strong id="fe"></strong><span id="fc"></span></p>
+        <button id="fx">Terminar</button>
+      </div>
+    </dialog>
+
+    <script src="js/players.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/bracket.js"></script>
+    <script src="js/groups.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/tournament.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/scoreboard.js"></script>
+    <script src="js/match-setup.js"></script>
+    <script src="js/photos.js"></script>
+    <script src="js/cities.js"></script>
+    <script src="js/map-data.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/records.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/people.js"></script>
+    <script src="js/results.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/android.js"></script>
+    <script src="js/counter.js"></script>
+  </body>
+</html>

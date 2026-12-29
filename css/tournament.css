@@ -1,0 +1,749 @@
+/* Torneo. */
+
+header {
+  position: relative;
+  overflow: hidden;
+  background: var(--rojo);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(150px, 36vw, 330px);
+  align-items: end;
+  gap: 0 16px;
+  padding-bottom: 0;
+}
+header h1 {
+  font-size: clamp(19px, 4.6vw, 34px);
+}
+header h1 b {
+  display: block;
+  font-weight: 400;
+  font-size: clamp(62px, 17vw, 170px);
+  line-height: 0.95;
+  color: #ffd02e;
+  text-shadow: 0.04em 0.04em 0 #7d0d18;
+}
+.tig {
+  display: inline-block;
+  margin: 12px 0 0;
+  background: var(--cink);
+  color: #ffd02e;
+  padding: 4px 14px;
+  border-radius: 6px;
+  font:
+    400 clamp(17px, 4vw, 26px)/1.3 "Alfa Slab One",
+    Rockwell,
+    serif;
+  transform: rotate(-2deg);
+}
+#sum {
+  padding-bottom: 26px;
+}
+header svg {
+  width: 100%;
+  display: block;
+}
+#bote {
+  background: #ffd02e;
+  color: var(--cink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 14px max(5vw, 16px);
+}
+#bote strong {
+  font:
+    400 clamp(38px, 9vw, 60px)/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+#conf {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#conf i {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  animation: cae 4s linear 3 both;
+}
+@keyframes cae {
+  to {
+    transform: translateY(110vh) rotate(900deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #conf {
+    display: none;
+  }
+}
+
+.tb {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cink);
+  padding: 8px max(3vw, 10px);
+}
+.tb button {
+  border-radius: 99px;
+  min-height: 42px;
+  background: #ffffff1c;
+  border: 0;
+}
+.tb b {
+  font:
+    400 18px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  overflow-wrap: anywhere;
+}
+.js #vtorneo[data-s="inicio"] :is(.tb, #bote, #cuadro, #setup, #tc, #go, #pas),
+.js #vtorneo[data-s="crear"] :is(header, #ini, #cuadro, #pas),
+.js #vtorneo[data-s="cuadro"] :is(header, #ini, #setup, #tc, #go, #pas),
+.js #vtorneo[data-s="pasado"] :is(header, #ini, #bote, #cuadro, #setup, #tc, #go) {
+  display: none;
+}
+#ini section {
+  padding-block: 24px;
+}
+#ihoy {
+  background: #ffd02e;
+  color: var(--cink);
+}
+#ihoy p {
+  margin: 4px 0 14px;
+}
+#ihoy button {
+  background: var(--cink);
+  color: #fff;
+  font-weight: 700;
+  width: 100%;
+  max-width: 460px;
+  min-height: 54px;
+  font-size: 18px;
+}
+#icr {
+  background: var(--bg);
+}
+#icr .g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 620px;
+}
+#icr .g button {
+  min-height: 112px;
+  border-radius: 16px;
+  font:
+    400 19px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  color: #fff;
+  box-shadow: 0 5px 0 #00000055;
+}
+#tnew {
+  background: linear-gradient(160deg, #d8283b, #8d0f20);
+}
+#iper {
+  background: linear-gradient(200deg, #2d70dc, #123d8a);
+}
+#icr svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: #ffd02e;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#iul {
+  background: var(--deep);
+}
+#ilt {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+#ilt button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: #fff6e6;
+  color: var(--cink);
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  --z: 46px;
+}
+#ilt b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.2;
+}
+#ilt small {
+  display: block;
+  font-size: 14px;
+  color: #6b4a40;
+  margin-top: 3px;
+}
+#iga {
+  background: var(--verde);
+}
+#igl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 14px 8px;
+  margin-top: 16px;
+}
+#igl button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#igl .rt {
+  --z: 62px;
+}
+#pas {
+  background: var(--bg);
+  padding: 0 0 28px;
+}
+#pas > div:not(.brp),
+#pas > p {
+  padding-inline: max(5vw, 16px);
+}
+.brp {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 16px;
+  padding: 18px max(5vw, 16px);
+}
+.brp .m span {
+  justify-content: space-between;
+  color: var(--cink);
+}
+.brp .m .w {
+  color: var(--t);
+}
+.brp .m .w::after {
+  content: none;
+}
+.brp .m .l {
+  color: #806a62;
+}
+#pas .cam {
+  background: #ffd02e;
+  color: var(--cink);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 18px;
+  --z: 62px;
+}
+#pas .cam b {
+  display: block;
+  font:
+    400 25px/1.15 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+#dper {
+  border: 0;
+  border-radius: 16px;
+  padding: 22px 20px;
+  width: min(92vw, 420px);
+  background: #fff6e6;
+  color: var(--cink);
+}
+#dper::backdrop {
+  background: #270519cc;
+}
+#dper h2 {
+  font-size: 23px;
+  outline: 0;
+}
+#dper .fo1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0;
+  --z: 92px;
+}
+#dper form {
+  display: block;
+  margin: 0;
+  max-width: none;
+}
+#dper label {
+  font-weight: 700;
+}
+#dper input[type="text"] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  background: #fff;
+  border: 2px solid #cbb291;
+}
+#dper button:not(.main) {
+  color: #fff;
+}
+#dper .fo1 button {
+  width: 100%;
+}
+#dper .row button {
+  flex: 1 1 40%;
+}
+#pem {
+  color: #a81522;
+  font-weight: 700;
+  min-height: 1.5em;
+}
+
+#cuadro {
+  padding-inline: 0;
+}
+#cuadro > div,
+#cuadro > p {
+  padding-inline: max(5vw, 16px);
+}
+#br {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: 16px;
+  padding-block: 18px;
+}
+.col {
+  flex: 1 0 min(76vw, 250px);
+  max-width: 340px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+.col h3 {
+  margin: 0 0 12px;
+  font:
+    400 18px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  background: var(--c);
+  color: var(--t);
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+.k0 {
+  --c: #ffd02e;
+  --t: #2a1215;
+}
+.k1 {
+  --c: var(--rojo);
+  --t: #fff;
+}
+.k2 {
+  --c: var(--azul);
+  --t: #fff;
+}
+.k3,
+.k4 {
+  --c: var(--verde);
+  --t: #fff;
+}
+.ms {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 14px;
+}
+.m {
+  background: var(--card);
+  color: var(--cink);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 var(--deep);
+}
+.m button,
+.m span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  overflow-wrap: anywhere;
+  opacity: 1;
+}
+.m > * + * {
+  border-top: 1px solid #dcc9b0 !important;
+}
+.m span {
+  color: #806a62;
+}
+.m button:focus-visible {
+  outline-offset: -3px;
+  outline-color: #c9252d;
+}
+.m .w {
+  background: var(--c);
+  color: var(--t);
+  font-weight: 700;
+}
+.m .w::after {
+  content: "Gana";
+  font-size: 13px;
+}
+.m .j {
+  background: var(--deep);
+  color: #fff6e6;
+  min-height: 44px;
+  font-size: 15px;
+  justify-content: center;
+  text-align: center;
+}
+.m .jj {
+  display: flex;
+}
+.m .jj button + button {
+  border-left: 1px solid var(--line);
+}
+.m .l {
+  text-decoration: line-through;
+  color: #806a62;
+}
+#champ {
+  background: var(--gold);
+  color: var(--cink);
+  padding-block: 22px;
+  font:
+    400 clamp(26px, 6vw, 44px)/1.15 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+
+.chip {
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--cink);
+  font-weight: 500;
+}
+.chip.off {
+  background: none;
+  color: var(--soft);
+}
+.chip.sel {
+  background: #ffd02e;
+}
+#pl {
+  background: #ffb61c;
+  color: var(--cink);
+}
+#pj {
+  background: var(--azul);
+}
+#pl .chip.off {
+  color: #5c3305;
+  border-color: #5c3305;
+}
+#pl #undo,
+#pl #todos {
+  background: var(--cink);
+  color: #fff;
+}
+#pj > .row > button:not(.chip) {
+  background: #0d2f6b;
+  border-color: #6f9be6;
+}
+form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  max-width: 460px;
+}
+form input {
+  flex: 1;
+  background: #fff6e6;
+  color: var(--cink);
+  border: 1px solid #5c3305;
+  padding: 8px 12px;
+}
+input::placeholder {
+  color: #765a50;
+}
+#pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+#pairs div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--card);
+  color: var(--cink);
+  border-radius: 9px;
+  padding: 6px 6px 6px 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+#pairs button {
+  background: none;
+  border: 0;
+  color: #9b1c25;
+  padding: 8px;
+}
+#go {
+  background: var(--verde);
+}
+.op {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  max-width: 560px;
+}
+.op button {
+  flex: 1 1 0;
+  min-width: 52px;
+  min-height: 52px;
+  border: 2px solid #ffffff66;
+  background: #0a5630;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  padding: 8px 10px;
+}
+.op button[aria-pressed="true"] {
+  background: #ffd02e;
+  border-color: #ffd02e;
+  color: var(--cink);
+}
+.op small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+#fgz button {
+  min-width: 118px;
+}
+:is(#fgo, #tpo) h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 18px 0 0;
+}
+#gh {
+  margin-top: 16px;
+}
+#fgr {
+  padding-block: 18px 6px;
+}
+#fgl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+  align-items: start;
+  margin: 14px 0;
+}
+#fgh {
+  font-size: 14px;
+  color: var(--soft);
+}
+#brt {
+  padding: 18px max(5vw, 16px) 0;
+  margin: 0;
+}
+.gru {
+  background: #fff6e6;
+  color: var(--cink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.gru summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--azul);
+  color: #fff;
+  padding: 12px 14px;
+  min-height: 50px;
+  cursor: pointer;
+  list-style: none;
+  font:
+    400 19px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+.gru summary::-webkit-details-marker {
+  display: none;
+}
+.gru summary small {
+  font:
+    500 15px/1.2 Rubik,
+    sans-serif;
+  margin-left: auto;
+}
+.gru summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+  flex: none;
+}
+.gru[open] summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+.gru table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.gru th {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b4a40;
+  text-align: center;
+  padding: 8px 4px 4px;
+}
+.gru td {
+  text-align: center;
+  padding: 9px 4px;
+  border-top: 1px solid #dcc9b0;
+}
+.gru :is(th, td):nth-child(2) {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.gru :is(th, td):first-child {
+  padding-left: 12px;
+  width: 34px;
+}
+.gru :is(th, td):last-child {
+  padding-right: 12px;
+}
+.gru td:nth-child(2) {
+  font-weight: 500;
+  line-height: 1.25;
+}
+.gru .pa td {
+  background: #ffe48a;
+  font-weight: 700;
+}
+.oc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.msg {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  background: var(--deep);
+  --c: #ffd02e;
+  --t: #2a1215;
+}
+.col .t3 {
+  --c: var(--rojo);
+  --t: #fff;
+  margin-top: 22px;
+}
+.t3m {
+  flex: 0 1 auto;
+}
+#champ small {
+  display: block;
+  font:
+    500 17px/1.4 Rubik,
+    sans-serif;
+  margin-top: 6px;
+}
+.kg {
+  --c: var(--azul);
+  --t: #fff;
+}
+#go .main {
+  font-size: 20px;
+  padding: 12px 28px;
+  margin-top: 16px;
+}
+
+#tc {
+  background: var(--deep);
+}
+#tc .g {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 12px;
+  margin-top: 14px;
+  max-width: 560px;
+}
+#tc label {
+  font-weight: 700;
+}
+#tc input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  background: #fff6e6;
+  color: var(--cink);
+  border: 0;
+  padding: 8px 12px;
+  font-weight: 500;
+}
+#tcf {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0 24px;
+  max-width: 860px;
+}
+#tc fieldset span {
+  border-color: var(--line);
+}
+#tc input:checked + span {
+  background: #ffd02e !important;
+  border-color: #ffd02e !important;
+  color: var(--cink) !important;
+}
+#tr {
+  font-weight: 700;
+  margin-top: 14px;
+}
+#tc input::placeholder {
+  color: #765a50;
+}

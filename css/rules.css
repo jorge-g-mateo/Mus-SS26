@@ -1,0 +1,313 @@
+/* Normas y señas. */
+
+#normas {
+  background: #fff6e6;
+  color: var(--cink);
+}
+#big {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+#big div {
+  padding: 16px 18px;
+  font-size: 17px;
+  border-radius: 9px;
+  color: #fff;
+  font-weight: 500;
+}
+#big b {
+  display: block;
+  font:
+    400 clamp(38px, 10vw, 46px)/1.1 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin-bottom: 4px;
+}
+#pec {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+#pec article {
+  border-radius: 12px;
+  padding: 18px;
+  color: #fff;
+}
+#pec h3,
+#jugar h3 {
+  font:
+    400 23px/1.15 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin: 0;
+}
+#normas ul,
+#jugar ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+#normas li,
+#jugar ul li {
+  margin-top: 7px;
+}
+#pec p {
+  font-weight: 700;
+  font-size: 17px;
+}
+.np0 {
+  display: block;
+  background: #ffd02e;
+  color: var(--cink);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0 10px;
+  text-align: center;
+  font:
+    400 clamp(30px, 8.4vw, 38px)/1.1 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+.np .so {
+  width: 70px;
+  font-size: 20px;
+  background: #ffd02e;
+}
+#normas #big .np {
+  padding: 0;
+  margin: 8px 0 12px;
+}
+.np {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.np i {
+  font:
+    400 24px/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+  background: #fff6e6;
+  color: var(--cink);
+  width: 44px;
+  height: 62px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+}
+
+#rep {
+  background: var(--verde);
+}
+#rep .g {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px 40px;
+  align-items: center;
+  margin-top: 14px;
+}
+#rep svg {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  display: block;
+}
+#rep ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: n;
+}
+#rep ol li {
+  counter-increment: n;
+  position: relative;
+  padding: 0 0 14px 50px;
+  min-height: 50px;
+}
+#rep ol li::before {
+  content: counter(n);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffd02e;
+  color: var(--cink);
+  display: grid;
+  place-items: center;
+  font:
+    400 18px/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+#rep ol b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.3;
+}
+#rep .av {
+  background: #ffd02e;
+  color: var(--cink);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 700;
+  margin-top: 6px;
+  max-width: none;
+}
+#normas .sb {
+  font:
+    400 21px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin: 28px 0 0;
+  color: #a81522;
+}
+.js #vnormas[data-s="normas"] :is(#jugar, #senas),
+.js #vnormas[data-s="senas"] :is(#rep, #normas, #jugar),
+.js #vnormas[data-s="jugar"] :is(#rep, #normas, #senas) {
+  display: none;
+}
+
+#senas {
+  background: var(--azul);
+}
+#senas ul {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
+  gap: 12px;
+}
+#senas .sr {
+  background: #ffd02e;
+  color: var(--cink);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-size: 17px;
+}
+#senas .sr b {
+  font-size: 20px;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+#senas .nt {
+  border: 2px solid #ffd02e;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 16px;
+  max-width: none;
+}
+#senas .nt b {
+  color: #ffd02e;
+}
+#senas .sl {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+#senas .sl li {
+  margin-top: 6px;
+}
+#senas .sl b {
+  display: inline;
+  font-size: inherit;
+}
+#senas ul li {
+  background: #fff6e6;
+  color: var(--cink);
+  border-radius: 10px;
+  padding: 14px 10px;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+#senas ul li svg {
+  width: 100px;
+  display: block;
+  margin: 0 auto 8px;
+}
+#senas ul b,
+#senas .sr b,
+#senas span,
+#senas ul li i {
+  display: block;
+}
+#senas ul b {
+  font-size: 18px;
+  line-height: 1.2;
+}
+#senas ul li i {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #6b4a40;
+  margin-top: 3px;
+}
+#senas span {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 8px;
+  color: #a81522;
+}
+
+#jugar {
+  background: #ffdf94;
+  color: var(--cink);
+}
+#jugar .g {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 30px 44px;
+  margin-top: 22px;
+}
+.gn {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.gn li {
+  background: var(--cink);
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-weight: 700;
+}
+.gn li:first-child {
+  background: #a81522;
+}
+#jugar table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 12px;
+}
+#jugar td,
+#jugar th {
+  border-bottom: 1px solid #b98a2c;
+  padding: 8px 8px 8px 0;
+  text-align: left;
+  vertical-align: top;
+}
+#jugar td:last-child,
+#jugar th:last-child {
+  text-align: right;
+  padding-right: 0;
+  font-weight: 700;
+}
+#jugar dl {
+  margin: 10px 0 0;
+}
+#jugar dt {
+  font-weight: 700;
+  margin-top: 9px;
+}
+#jugar dd {
+  margin: 0;
+}

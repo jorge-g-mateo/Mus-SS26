@@ -1,0 +1,759 @@
+/* Ventanas, fotos, ciudades, mapa y resultados. */
+
+#fin {
+  border: 0;
+  padding: 24px 18px;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: #7d0d18;
+  color: #fff6e6;
+  text-align: center;
+  overflow: hidden auto;
+}
+#fin::backdrop {
+  background: #270519;
+}
+#rayos {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  width: 240vmax;
+  height: 240vmax;
+  margin: -120vmax 0 0 -120vmax;
+  background: repeating-conic-gradient(#d01f2e 0 12deg, #a81522 12deg 24deg);
+  animation: gira 60s linear infinite;
+}
+@keyframes gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#fin > div:last-of-type {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#fin svg {
+  width: min(62vw, 300px);
+  height: auto;
+  border-radius: 50%;
+  background: #ffd02e;
+  border: 8px solid #fff6e6;
+  animation: bota 1s ease-out both;
+}
+@keyframes bota {
+  0% {
+    transform: scale(0) rotate(-25deg);
+  }
+  65% {
+    transform: scale(1.12) rotate(5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+#fin h2 {
+  font-size: clamp(28px, 8vw, 56px);
+  color: #ffd02e;
+}
+#fq {
+  font:
+    400 clamp(38px, 11.5vw, 92px)/1.05 "Alfa Slab One",
+    Rockwell,
+    serif;
+  overflow-wrap: anywhere;
+  margin: 0;
+  max-width: none;
+}
+#fb {
+  background: #ffd02e;
+  color: var(--cink);
+  border-radius: 12px;
+  padding: 12px 24px;
+  margin: 8px 0;
+  max-width: none;
+  animation: late 1.2s ease-in-out infinite alternate;
+}
+#fb strong {
+  display: block;
+  font:
+    400 clamp(44px, 13vw, 84px)/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+@keyframes late {
+  to {
+    transform: scale(1.06);
+  }
+}
+#fin button {
+  background: var(--cink);
+  border-color: var(--cink);
+}
+#champ button {
+  display: block;
+  margin-top: 10px;
+  background: var(--cink);
+  color: #fff;
+  font:
+    500 16px Rubik,
+    system-ui,
+    sans-serif;
+}
+
+#dres {
+  border: 0;
+  border-radius: 14px;
+  padding: 20px;
+  width: min(92vw, 460px);
+  background: #fff6e6;
+  color: var(--cink);
+}
+#dres::backdrop {
+  background: #270519cc;
+}
+#dres h2 {
+  font-size: 23px;
+  outline: 0;
+}
+#rl > div {
+  margin-top: 18px;
+}
+#rl .row {
+  margin-top: 8px;
+  gap: 8px;
+}
+#rl button {
+  flex: 1 1 60px;
+  background: none;
+  border: 2px solid #cbb291;
+  font-weight: 700;
+  padding: 6px;
+}
+#rl button[aria-pressed="true"] {
+  background: var(--cink);
+  color: #ffd02e;
+  border-color: var(--cink);
+}
+#dres > .row button {
+  flex: 1;
+  color: #fff;
+}
+.fc {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.chip .fc {
+  margin: -4px 7px -4px -8px;
+}
+.pf {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+.pf .fo0,
+.pf img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 4px solid #ffd02e;
+  object-fit: cover;
+  flex: none;
+}
+.pf .fo0 {
+  display: grid;
+  place-items: center;
+  background: #0a5630;
+  font:
+    400 34px/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+.pf .row {
+  margin: 0;
+}
+#ff {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+#ff img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ffd02e;
+}
+
+.lu {
+  display: block;
+  font-weight: 700;
+  margin-top: 14px;
+  max-width: 560px;
+}
+.lu span {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.lu #tlu,
+.lu #dlu,
+.lu #dno {
+  flex: 1;
+  margin: 0 !important;
+  color: var(--cink);
+  font-weight: 500;
+}
+.lu #dlu,
+.lu #dno {
+  background: #fff;
+  border: 2px solid #cbb291;
+}
+.lu button {
+  flex: none;
+  width: 52px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #ffd02e !important;
+  border: 0;
+}
+.lu svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #2a1215;
+  stroke-width: 2;
+}
+.lu button.bu svg {
+  animation: sube 1s infinite;
+}
+#mapa {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 6px auto 0;
+  touch-action: manipulation;
+}
+#mapa path {
+  fill: #ead9bb;
+  stroke: #fff6e6;
+  stroke-width: 0.8;
+}
+#mapa .pa {
+  fill: #e0c594;
+}
+#mapa .ju {
+  fill: #f5b82e;
+  cursor: pointer;
+}
+.bola[data-m] {
+  cursor: pointer;
+}
+.fi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #dcc9b0;
+  border-radius: 0;
+  padding: 8px 2px;
+  color: var(--cink);
+  text-align: left;
+}
+.fi b {
+  overflow-wrap: anywhere;
+}
+.fi span {
+  flex: none;
+  font-size: 15px;
+  color: #6b4a40;
+}
+.fi span::after {
+  content: "\203A";
+  margin-left: 10px;
+  font-size: 20px;
+}
+#hma p {
+  margin: 12px 0 6px;
+}
+#hma h3 {
+  font:
+    400 19px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin: 26px 0 4px;
+}
+#dn select {
+  background: #fff6e6
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a1215' stroke-width='2'/%3E%3C/svg%3E")
+    no-repeat right 10px center/12px;
+  padding-right: 28px;
+}
+dialog input {
+  color-scheme: light;
+}
+.mc,
+#hp details.to {
+  background: var(--deep);
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 10px;
+  max-width: 640px;
+}
+.mc {
+  border: 1px solid #ffffff14;
+}
+#hp details.to {
+  border: 1px solid #ffd02e55;
+  background: linear-gradient(135deg, #7d0d18, #3b0a2a);
+}
+#hp details.to .mc {
+  background: #270519b3;
+}
+.cb {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.cb .no {
+  margin: 0;
+  color: #ffd02e;
+  min-width: 0;
+}
+.cb span {
+  flex: none;
+  font-size: 14px;
+  color: var(--soft);
+}
+.due {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+  text-align: center;
+}
+.due > div:not(.ma) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.due .rt {
+  --z: 44px;
+}
+.due > div > b {
+  font-size: 15px;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  color: var(--soft);
+}
+.due .ga > b {
+  font-weight: 700;
+  color: #fff6e6;
+}
+.due .ga .rt > * {
+  border-color: #ffd02e;
+  border-width: 3px;
+}
+.due > div:last-child .rt {
+  opacity: 0.75;
+}
+.ma {
+  font-size: 14px;
+  color: var(--soft);
+}
+.ma strong {
+  display: block;
+  font:
+    400 28px/1.05 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+  white-space: nowrap;
+}
+.pi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.pi span {
+  background: #ffffff1f;
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-weight: 700;
+}
+.pi em {
+  font-style: normal;
+  color: var(--soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  overflow-wrap: anywhere;
+}
+.pi svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  fill: none;
+  stroke: #ffd02e;
+  stroke-width: 2;
+}
+#hp h4 {
+  font:
+    700 15px/1.3 Rubik,
+    system-ui,
+    sans-serif;
+  color: var(--soft);
+  margin: 18px 0 -2px;
+}
+#hp details.to summary {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+#hp details.to summary svg {
+  width: 52px;
+  height: 60px;
+}
+#hp details.to summary small b {
+  color: #fff6e6;
+}
+#hp details.mas {
+  background: none;
+  padding: 0;
+}
+#hp details.mas > summary {
+  background: var(--deep);
+  border-radius: 12px;
+  padding: 14px 40px 14px 16px;
+  font-weight: 700;
+}
+#hp details.mas > summary::after {
+  right: 16px;
+  top: 12px;
+}
+.fl label {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.fl label:first-child {
+  grid-column: 1/-1;
+}
+.fl label > svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: #8d0f20;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  pointer-events: none;
+  z-index: 1;
+}
+.fl input,
+.fl select {
+  min-height: 50px;
+  border-radius: 12px;
+  padding-left: 40px;
+}
+.fl .on input,
+.fl .on select {
+  background-color: #ffd02e;
+  font-weight: 700;
+}
+.fr p {
+  font:
+    400 22px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+}
+.ti svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+  margin-bottom: 8px;
+}
+.ti button {
+  color: #fff6e6;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #0003;
+}
+.ti b {
+  color: inherit;
+}
+.ti small {
+  color: inherit;
+  opacity: 0.92;
+}
+.ti .h-resultados {
+  background: linear-gradient(160deg, #d8283b, #8d0f20);
+}
+.ti .h-parejas {
+  background: linear-gradient(160deg, #ffd84d, #f0a91b);
+  color: var(--cink);
+}
+.ti .h-mapa {
+  background: linear-gradient(200deg, #2d70dc, #123d8a);
+}
+.ti .h-datos {
+  background: linear-gradient(160deg, #5a1743, #270519);
+}
+#hw {
+  padding: 0;
+}
+.bn {
+  padding: 26px max(5vw, 16px);
+}
+.b1 {
+  background: linear-gradient(160deg, #5c0a15, #2c0820);
+  color: #fff6e6;
+}
+.b2 {
+  background: #ffd02e;
+}
+#hw h3 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+.b1 h3 {
+  color: #ffd02e;
+}
+.b1 .co > div {
+  background: #ffffff12;
+  border: 1px solid #ffd02e66;
+}
+.b1 .vi {
+  margin: 0;
+}
+.b1 .vi button {
+  color: #fff6e6;
+  border-color: #ffffff2e;
+}
+.b2 .rec {
+  margin: 0;
+}
+.b2 .rec > div {
+  background: #fff6e6;
+  border: 0;
+  box-shadow: 0 3px 0 #b8790844;
+}
+.vac {
+  text-align: center;
+}
+.vac svg {
+  width: 96px;
+  height: 110px;
+}
+#hz {
+  background: var(--azul);
+  color: #fff6e6;
+}
+#hz .nu {
+  margin: 0 0 14px;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  max-width: 560px;
+}
+#hz .nu div {
+  background: #123d8a;
+}
+.mar2 {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #123d8a;
+  max-width: 640px;
+}
+.mar2 #mapa {
+  margin: 0;
+  max-width: none;
+}
+#mapa path {
+  fill: #dfe7f7;
+  stroke: #123d8a;
+  stroke-width: 0.7;
+}
+#mapa .ve {
+  fill: #3f68b5;
+  stroke: none;
+}
+#mapa .pa {
+  fill: #dfe7f7;
+}
+#mapa .ju {
+  fill: #ffd02e;
+}
+#mapa .ro {
+  fill: #2a1215;
+  stroke: #fff6e6;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.fi {
+  position: relative;
+  color: #fff6e6;
+  border: 0;
+  min-height: 60px;
+  padding: 8px 2px 16px;
+  max-width: 640px;
+}
+.fi span {
+  color: #d6e4ff;
+}
+.fi i {
+  position: absolute;
+  left: 0;
+  bottom: 7px;
+  height: 6px;
+  border-radius: 3px;
+  background: #ffd02e;
+}
+#hs {
+  background: var(--bg);
+}
+.cj,
+#hs details {
+  background: var(--deep);
+  border-radius: 16px;
+}
+.cj {
+  padding: 18px;
+  max-width: 640px;
+}
+.cj h3 {
+  margin: 0 !important;
+}
+.cj p {
+  margin: 6px 0 0;
+}
+#huc:empty,
+#hme:empty {
+  display: none;
+}
+#huc {
+  color: #ffd02e;
+  font-weight: 700;
+}
+#hs details {
+  max-width: 640px;
+  padding: 4px 16px 10px;
+}
+#hs details.mas {
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+.ge small {
+  color: var(--soft);
+}
+#pul {
+  background: var(--deep);
+}
+#pul h3 {
+  font:
+    400 22px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin: 0;
+}
+#pul .mc {
+  background: var(--bg);
+}
+#pve {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 14px;
+  min-height: 50px;
+}
+#vhistorial > #hz,
+#vhistorial > #hw,
+#vhistorial > #hs,
+#vhistorial > #hp {
+  min-height: calc(100dvh - 122px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+}
+#hw {
+  background: #2c0820;
+}
+#hw .bn:not(.b1, .b2) {
+  background: #fff6e6;
+}
+#hct {
+  text-align: center;
+  background: linear-gradient(160deg, #5c0a15, #2c0820);
+}
+#hct h3 {
+  font:
+    400 22px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin: 0;
+  color: #ffd02e;
+}
+#cti {
+  font-weight: 700;
+  color: #ffd02e !important;
+}
+#hct p {
+  font-size: 14px;
+  margin: 12px 0 0;
+  color: var(--soft);
+}
+.od {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px auto 4px;
+  max-width: 420px;
+}
+.od i {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 72px;
+  font:
+    400 clamp(30px, 11vw, 48px)/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+  text-align: center;
+  padding: 15px 0;
+  border-radius: 10px;
+  color: #fff6e6;
+  background: linear-gradient(#3a2226 0 49.5%, #12080a 49.5% 50.5%, #2a1215 50.5%);
+  border: 2px solid #ffd02e;
+  box-shadow: 0 3px 0 #0005;
+}

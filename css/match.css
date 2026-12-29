@@ -1,0 +1,131 @@
+/* Partida suelta. */
+
+#ps {
+  background: var(--bg);
+  padding-top: 24px;
+}
+#pvs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 16px;
+  position: relative;
+  text-align: center;
+}
+#pvs > div {
+  padding: 22px 12px 20px;
+  background: linear-gradient(160deg, #d8283b, #8d0f20);
+}
+#pvs > div + div {
+  background: linear-gradient(200deg, #2d70dc, #123d8a);
+}
+#pvs h3 span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#pvs h3 {
+  font:
+    400 21px/1.15 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin: 12px 0 4px;
+  overflow-wrap: anywhere;
+  min-height: 2.3em;
+}
+#pvs .n {
+  font:
+    400 46px/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+}
+#pvs > b {
+  position: absolute;
+  left: 50%;
+  top: 52px;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffd02e;
+  color: var(--cink);
+  display: grid;
+  place-items: center;
+  font:
+    400 17px/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+}
+#pno {
+  font:
+    400 20px/1.25 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+#pno small {
+  display: block;
+  font:
+    500 15px/1.4 Rubik,
+    system-ui,
+    sans-serif;
+  color: var(--soft);
+}
+#pvs .rt {
+  justify-content: center;
+  --z: 62px;
+}
+#ps .gr {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+#ps .g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#ps .gr button {
+  min-height: 52px;
+}
+#ps .g2 .si {
+  background: #c9252d;
+  font-weight: 700;
+}
+#ps .main {
+  min-height: 60px;
+  font-size: 20px;
+}
+.rt {
+  display: flex;
+}
+.rt > * {
+  width: var(--z, 34px);
+  height: var(--z, 34px);
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid #fff6e6;
+  object-fit: cover;
+  background: #fff6e6;
+}
+.rt > * + * {
+  margin-left: calc(var(--z, 34px) * -0.14);
+}
+.rt span {
+  display: grid;
+  place-items: center;
+  font:
+    400 calc(var(--z, 34px) * 0.46)/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: var(--cink);
+  background: #ffd9a0;
+}
+.rt span + span {
+  background: #ffd02e;
+}
