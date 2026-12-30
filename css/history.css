@@ -585,7 +585,8 @@
 #tc .cs [data-no] {
   color: #fff6e6 !important;
 }
-#ilt .rt {
+#ilt .rt,
+#lyo .rt {
   flex: none;
   margin-right: 6px;
 }
@@ -753,15 +754,6 @@
     Rockwell,
     serif;
   margin: 28px 0 0;
-}
-.da {
-  display: grid;
-  gap: 10px;
-  margin-top: 14px;
-  max-width: 460px;
-}
-.da button {
-  min-height: 52px;
 }
 #hs details {
   margin-top: 14px;

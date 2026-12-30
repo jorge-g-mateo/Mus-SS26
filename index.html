@@ -2,12 +2,22 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <!-- Qué puede cargar la página: sus archivos, Firebase y el contador. El sha256 es el del script de abajo: si se cambia, hay que recalcularlo.
+         127.0.0.1 es el emulador de Firebase, solo en el ordenador. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VvxtV30c7F1GmD81SBJtVeZJGvM2mnzhqA7eEUdjQKY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://mus-ss26.goatcounter.com; font-src 'self'; connect-src 'self' https://mus-ss26.goatcounter.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com http://127.0.0.1:9099 http://127.0.0.1:8080; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Torneos mus SS26</title>
     <meta name="description" content="App para jugar al mus: marcador, partidas, torneos, estadísticas y normas." />
 
     <script>
       document.documentElement.classList.add("js");
+      // antes de pintar: sin ?g= se ve la pantalla inicial; con ?g=rapida, la partida rápida
+      (function () {
+        var g = new URLSearchParams(location.search).get("g");
+        if (!g) document.documentElement.classList.add("ini");
+        else if (g === "rapida") document.documentElement.classList.add("rap");
+        else if (g === "cuenta") document.documentElement.classList.add("cta");
+      })();
     </script>
     <meta name="robots" content="noindex" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,11 +36,15 @@
     <link rel="stylesheet" href="css/match.css" />
     <link rel="stylesheet" href="css/history.css" />
     <link rel="stylesheet" href="css/dialogs.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/cuenta.css" />
     <script src="js/offline.js" defer></script>
   </head>
   <body>
     <nav aria-label="Secciones">
-      <a href="#torneo" aria-current="page"
+      <a href="?"
+        ><svg viewBox="0 0 28 28"><path d="M4 13 14 4l10 9M7 11v13h5v-7h4v7h5V11" /></svg>Inicio</a
+      ><a href="#torneo" aria-current="page"
         ><svg viewBox="0 0 28 28">
           <path class="f" d="M8 4h12v8a6 6 0 0 1-12 0z" />
           <path d="M8 6H4c0 5 2 7 5 7M20 6h4c0 5-2 7-5 7M14 18v5M9 24h10" /></svg
@@ -54,15 +68,206 @@
       <b>Esto es solo una vista previa</b>Aquí puedes leer las normas y las señas. Para el sorteo y el marcador, abre el archivo con un
       navegador, como Chrome, o usa el enlace.
     </div>
+    <div id="vinicio">
+      <header>
+        <div>
+          <h1>¿Echamos un&nbsp;mus? <b>SS26</b></h1>
+          <p>Elige cómo jugar.</p>
+        </div>
+        <svg viewBox="0 0 300 290" role="img" aria-label="Tigre con txapela y cartas de mus" id="ltg"><use href="#tgr" /></svg>
+        <div id="hfm" hidden>Desarrollada por Jorge García-Mateo</div>
+      </header>
+      <section id="lra">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z" /></svg>Jugar rápido</h2>
+        <p>Sin cuenta y sin internet. Escribes los nombres y no se guarda nada.</p>
+        <div class="g">
+          <a href="?g=rapida#partida" id="lrm"
+            ><svg viewBox="0 0 28 28" aria-hidden="true">
+              <rect x="4" y="6" width="12" height="17" rx="2" transform="rotate(-12 10 14)" />
+              <rect x="12" y="6" width="12" height="17" rx="2" transform="rotate(10 18 14)" /></svg
+            >Partida</a
+          ><a href="?g=rapida#torneo" id="lrt"
+            ><svg viewBox="0 0 28 28" aria-hidden="true">
+              <path d="M8 4h12v8a6 6 0 0 1-12 0zM8 6H4c0 5 2 7 5 7M20 6h4c0 5-2 7-5 7M14 18v5M9 24h10" /></svg
+            >Torneo</a
+          >
+        </div>
+        <a href="?g=rapida#normas" id="lrn">Normas y señas</a>
+      </section>
+      <section id="lmi">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" /></svg>Jugar online</h2>
+        <p>Con cuenta. Se guardan las partidas con tus amigos y podéis ver quién es el mejor.</p>
+        <div class="row"><button id="lse" class="main">Iniciar sesión</button></div>
+        <div id="lyo" hidden></div>
+      </section>
+      <section id="hct">
+        <h3>Visitas a la app</h3>
+        <div id="ctu" class="od" role="img" aria-label="0 visitas"><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i></div>
+        <p>Es un recuento aproximado y anónimo.</p>
+        <p id="cti" hidden></p>
+        <p>Versión 2.0</p>
+      </section>
+    </div>
+    <div id="vcuenta" data-s="carga">
+      <div class="tb"><button id="cvo" hidden>Volver</button><b>Jugar online</b><button id="cga" aria-label="Actualizar" title="Actualizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" /></svg></button></div>
+      <section id="cca"><p role="status">Cargando…</p></section>
+      <section id="cer">
+        <h2>Sin conexión</h2>
+        <p>Para entrar en tu cuenta hace falta internet. Prueba otra vez cuando tengas.</p>
+        <div class="row"><button class="main" id="cerr">Probar otra vez</button></div>
+      </section>
+      <section id="cen">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9" /></svg><span id="cet">Entrar</span></h2>
+        <p id="cei">Con tu correo y tu contraseña.</p>
+        <form id="cef" novalidate>
+          <label>Correo<input type="email" id="cec" maxlength="100" autocomplete="email" autocapitalize="off" spellcheck="false" /></label>
+          <label>Contraseña<input type="password" id="cep" maxlength="100" autocomplete="current-password" /></label>
+          <p class="aviso" id="cea" hidden>
+            Tu correo solo sirve para entrar y para recuperar la contraseña: no lo ve nadie. Se guardan tu nombre, tu foto si la pones, tus grupos, tus amigos y las partidas. Puedes borrar la cuenta cuando quieras.
+          </p>
+          <p id="cee" class="mal" role="alert"></p>
+          <div class="row"><button class="main" id="ceo">Entrar</button></div>
+          <button type="button" class="enl" id="cecm">No tengo cuenta: crear una</button>
+          <button type="button" class="enl" id="cerc">He olvidado la contraseña</button>
+        </form>
+      </section>
+      <section id="cve">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>Verifica tu correo</h2>
+        <p>Te hemos mandado un enlace a <b id="cvc"></b>. Ábrelo y vuelve aquí. Si no lo ves, mira en el correo no deseado.</p>
+        <div class="row"><button class="main" id="cvy">Ya lo he abierto</button><button id="cvr">Mandarlo otra vez</button></div>
+        <div class="row" id="cvpr" hidden><button id="cvp">Verificar ahora (solo en pruebas)</button></div>
+        <p id="cvm" role="status"></p>
+        <button class="enl" id="cvs">Salir y entrar con otra cuenta</button>
+      </section>
+      <section id="cpe">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>Tu perfil</h2>
+        <p>Tu nombre es solo tuyo y es el mismo en todos tus grupos. Quien lo escriba entero verá tu nombre y tu foto.</p>
+        <form id="cpf" novalidate>
+          <div class="cfo">
+            <div class="rt" id="cpi"></div>
+            <div class="cfb"><button type="button" id="cpp">Poner foto</button><button type="button" id="cpq">Quitar la foto</button></div>
+          </div>
+          <input type="file" id="cpa" accept="image/*" hidden />
+          <label>Nombre<input type="text" id="cpn" maxlength="24" autocomplete="nickname" /></label>
+          <p id="cpm" class="mal" role="alert"></p>
+          <div class="row"><button class="main">Guardar</button><button type="button" id="cpx">Cancelar</button></div>
+        </form>
+      </section>
+      <section id="cyo">
+        <div class="cyp">
+          <div class="rt" id="cyf"></div>
+          <div><b id="cyn"></b><small>Tu perfil</small></div>
+          <button id="cye">Editar</button>
+        </div>
+        <p id="cym" class="mal" role="alert"></p>
+      </section>
+      <section id="ces">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>Estadísticas e historial</h2>
+        <div id="cest"></div>
+      </section>
+      <section id="ccu">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Tu cuenta</h2>
+        <p><b id="ccc"></b></p>
+        <div class="row"><button id="ccs">Salir</button><button id="ccb">Borrar la cuenta</button></div>
+      </section>
+      <section id="cgr">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><circle cx="17" cy="9" r="2.5" /><path d="M2.5 20c.7-3.5 3.2-5.5 6.5-5.5s5.8 2 6.5 5.5M15.5 14.2c2.8-.3 5.2 1.5 6 4.8" /></svg>Tus grupos</h2>
+        <div class="row"><button id="cgb" data-v="busca">Buscar un grupo</button><button id="cgn" data-v="nuevo">Crear un grupo</button></div>
+        <p id="cgm" class="mal" role="alert"></p>
+        <div id="cav" class="lis"></div>
+        <div id="cgl" class="lis"></div>
+        <p id="cgv">Aún no estás en ningún grupo.</p>
+      </section>
+      <section id="cnu">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v8M8 12h8" /></svg>Crear un grupo</h2>
+        <p>Con un nombre que no tenga otro grupo. Serás el admin: aceptas a quien pida entrar, añades a quien no tiene cuenta e invitas a quien quieras.</p>
+        <form id="cnf" novalidate>
+          <label>Nombre del grupo<input type="text" id="cnn" maxlength="40" autocomplete="off" /></label>
+          <p id="cnm" class="mal" role="alert"></p>
+          <div class="row"><button class="main">Crear el grupo</button></div>
+        </form>
+      </section>
+      <section id="cbu">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 5 5" /></svg>Buscar un grupo</h2>
+        <p>Escribe su nombre entero. Da igual con mayúsculas o sin acentos.</p>
+        <form id="cbf2" novalidate>
+          <label>Nombre del grupo<input type="search" id="cbn" maxlength="40" autocomplete="off" /></label>
+          <p id="cbm2" class="mal" role="alert"></p>
+          <div class="row"><button class="main">Buscar</button></div>
+        </form>
+      </section>
+      <section id="cgp">
+        <div class="cyp">
+          <div class="rt" id="cgpf"></div>
+          <div><b id="cgph"></b><small id="cgpa"></small></div>
+          <button id="cgpe" data-v="editag" hidden>Editar</button>
+        </div>
+        <p id="cgpd"></p>
+        <div class="row" id="cgpg" hidden><button class="main">Jugar en el grupo</button></div>
+        <p id="cgpi"></p>
+        <div id="cgps"></div>
+        <div class="cab"><h3>Jugadores</h3><div id="cgpb"></div></div>
+        <p id="cgpm" class="mal" role="alert"></p>
+        <div id="cgpj" class="lis"></div>
+        <div id="cgpx" class="row"></div>
+      </section>
+      <section id="cge">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><circle cx="17" cy="9" r="2.5" /><path d="M2.5 20c.7-3.5 3.2-5.5 6.5-5.5s5.8 2 6.5 5.5M15.5 14.2c2.8-.3 5.2 1.5 6 4.8" /></svg>Editar el grupo</h2>
+        <form id="cgf" novalidate>
+          <div class="cfo">
+            <div class="rt" id="cgfi"></div>
+            <div class="cfb"><button type="button" id="cgfp">Poner foto</button><button type="button" id="cgfq">Quitar la foto</button></div>
+          </div>
+          <input type="file" id="cgfa" accept="image/*" hidden />
+          <label>Nombre del grupo<input type="text" id="cgfn" maxlength="40" autocomplete="off" /></label>
+          <label>Descripción<textarea id="cgfd" maxlength="200" rows="3"></textarea></label>
+          <p id="cgfm" class="mal" role="alert"></p>
+          <div class="row"><button class="main">Guardar</button><button type="button" id="cgfx">Cancelar</button></div>
+        </form>
+      </section>
+      <section id="cqp">
+        <div id="cqb">
+          <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 5 5" /></svg><span id="cqh">Buscar a alguien</span></h2>
+          <p id="cqt"></p>
+          <form id="cpaf" novalidate>
+            <label>Su nombre entero<input type="search" id="cpan" maxlength="24" autocomplete="off" /></label>
+            <div class="row"><button class="main">Buscar</button></div>
+          </form>
+        </div>
+        <p id="cpam" class="mal" role="alert"></p>
+        <div id="cpar"></div>
+        <p id="cpas" role="status"></p>
+      </section>
+      <section id="cfr">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>Tus amigos</h2>
+        <div class="row"><button data-v="persona">Añadir un amigo</button></div>
+        <div id="cfrl" class="lis"></div>
+        <div id="cfrc"></div>
+        <p id="cfrv">Aún no tienes amigos. Toca «Añadir un amigo» y busca a alguien por su nombre.</p>
+        <p id="cfrm" class="mal" role="alert"></p>
+      </section>
+      <nav id="cnav" aria-label="Jugar online">
+        <a href="?" id="cni"
+          ><svg viewBox="0 0 28 28"><path d="M4 13 14 4l10 9M7 11v13h5v-7h4v7h5V11" /></svg>Inicio</a
+        ><a href="?g=cuenta" id="cng" data-t="grupos"
+          ><svg viewBox="0 0 28 28"><circle class="f" cx="10.5" cy="9" r="4" /><circle cx="20" cy="10.5" r="3" /><path d="M3 24c.8-4.2 3.7-6.5 7.5-6.5s6.7 2.3 7.5 6.5M18 16.8c3.4-.4 6.2 1.8 7 5.7" /></svg>Grupos<b class="nb" id="cngb" hidden></b></a
+        ><a href="?g=cuenta" id="cna" data-t="amigos"
+          ><svg viewBox="0 0 28 28"><path class="f" d="M14 24s-9-5.5-9-12.5a5 5 0 0 1 9-3 5 5 0 0 1 9 3C23 18.5 14 24 14 24z" /></svg>Amigos<b class="nb" id="cnab" hidden></b></a
+        ><a href="?g=cuenta" id="cnp" data-t="dentro"
+          ><svg viewBox="0 0 28 28"><circle class="f" cx="14" cy="9" r="5" /><path d="M4 25c1-5 5-8 10-8s9 3 10 8" /></svg>Perfil</a
+        >
+      </nav>
+    </div>
     <main id="vtorneo" data-s="inicio">
       <div class="tb"><button id="tvo">Volver</button><b id="tti"></b></div>
 
       <header>
         <div>
-          <h1>Torneos mus <b>SS26</b></h1>
+          <h1><span id="lnm">Torneos mus</span> <b>SS26</b></h1>
           <p id="sum">Cargando…</p>
         </div>
         <svg viewBox="0 0 300 290" role="img" aria-label="Tigre con txapela y cartas de mus">
+          <g id="tgr">
           <g fill="#ffd02e">
             <circle cx="22" cy="60" r="6" />
             <circle cx="280" cy="40" r="7" />
@@ -120,15 +325,26 @@
           </g>
           <path d="M72 290c0-22 20-28 46-22 14 4 20 12 18 22z" fill="#f28a1c" />
           <path d="M92 268v12M110 268v12" stroke="#2a1215" stroke-width="5" stroke-linecap="round" />
+          </g>
         </svg>
       </header>
 
       <div id="ini">
+        <section id="tsu">
+          <h2>Torneo suelto</h2>
+          <p>Parejas, sorteo y cuadro. No se guarda nada.</p>
+          <div id="tvs"></div>
+          <div class="gr">
+            <button id="tgo" class="main"></button><button id="tcg">Configurar</button>
+            <div class="g2"><button id="tnu">Nuevo</button><button id="trp">Repetir anterior</button></div>
+          </div>
+        </section>
         <section id="ihoy" hidden>
           <h2 id="ihn"></h2>
           <p id="iht"></p>
           <button id="ihb">Seguir el torneo</button>
         </section>
+        <section id="iot" hidden></section>
         <section id="icr">
           <div class="g">
             <button id="tnew">
@@ -158,17 +374,21 @@
       <div id="bote" hidden><strong id="eur"></strong><span id="bt"></span></div>
 
       <section id="cuadro" hidden>
+        <p id="tmi"></p>
         <div id="champ" hidden></div>
         <div>
           <p id="cr" style="font-weight: 700; margin-top: 14px"></p>
-          <p>Si juegas la partida aquí, dale a Marcador. Si se juega en otra mesa, dale a Resultado y apunta cómo quedaron.</p>
+          <ul class="pun mini">
+            <li><b>Marcador</b>: si la partida se juega en este móvil.</li>
+            <li><b>Resultado</b>: si se juega en otra mesa, para apuntar cómo quedaron.</li>
+          </ul>
         </div>
         <div id="fgr" hidden>
           <h2>Fase de grupos</h2>
           <p id="fgt"></p>
           <div id="fgl"></div>
           <p id="fgh">
-            Orden: partidas ganadas, diferencia y el partido entre las empatadas. Si apuntas «No lo sé», la diferencia no suma.
+            Orden: partidas ganadas, diferencia y el partido entre las empatadas. Si solo se apunta quién ganó, la diferencia no suma.
           </p>
         </div>
         <h2 id="brt" hidden>Eliminatoria</h2>
@@ -182,13 +402,22 @@
 
       <div id="setup" hidden>
         <section id="pl">
-          <h2>Quién juega</h2>
+          <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>Quién juega</h2>
           <p id="chp">Toca a quien vaya a jugar. Los que están en claro, juegan.</p>
+          <form class="row" id="pla">
+            <input id="pln" maxlength="24" placeholder="Escribe un nombre" aria-label="Nombre" autocomplete="off" /><button
+              class="main"
+            >
+              Añadir
+            </button>
+          </form>
+          <p id="ple" role="alert"></p>
           <div class="row" id="chips"></div>
           <div class="row"><button id="todos"></button><button id="undo" hidden></button></div>
+          <p class="tot" id="plc"></p>
         </section>
         <section id="pj">
-          <h2>Parejas</h2>
+          <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><circle cx="17" cy="9.5" r="2.8" /><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 13.6c.3 0 .7-.1 1-.1 2.8 0 5 2.3 5 5.2" /></svg>Parejas</h2>
           <p id="ph"></p>
           <div class="row" id="free"></div>
           <div class="row">
@@ -196,10 +425,11 @@
             ><button id="undo2" hidden></button>
           </div>
           <div id="pairs"></div>
+          <p class="tot" id="pjc"></p>
         </section>
       </div>
       <section id="tc" hidden>
-        <h2>El torneo</h2>
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2.2" /><circle cx="8" cy="17" r="2.2" /></svg>El torneo</h2>
         <p>Ponle nombre y ciudad, y elige a qué se juega.</p>
         <div class="g">
           <label>Nombre<input id="tnom" maxlength="40" list="nombresT" placeholder="Escribe el nombre" autocomplete="off" /></label
@@ -257,23 +487,27 @@
         <p id="tr"></p>
       </section>
       <section id="go" hidden>
-        <h2>Formato y sorteo</h2>
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6v14H3M9 12h6M15 8h6v8h-6z" /></svg><span>Formato y sorteo</span></h2>
         <div class="op" id="fgf" role="group" aria-label="Formato">
           <button type="button" id="fg0">Solo eliminatoria</button><button type="button" id="fg1">Con fase de grupos</button>
         </div>
+        <div id="fgfn"></div>
         <div id="fgo" hidden>
           <h3>¿Cuántos grupos?</h3>
           <div class="op" id="fgg"></div>
+          <div id="fggn"></div>
           <h3>¿Hasta dónde pasan?</h3>
           <div class="op" id="fgz"></div>
+          <div id="fgzn"></div>
         </div>
         <div id="tpo" hidden>
           <h3>¿Partido por el tercer puesto?</h3>
           <div class="op" role="group" aria-label="Tercer puesto">
             <button type="button" id="tp0">No</button><button type="button" id="tp1">Sí</button>
           </div>
+          <div id="tpon"></div>
         </div>
-        <p id="gh"></p>
+        <div id="gh"></div>
         <button id="draw" class="main">Hacer el sorteo</button>
         <p id="dfa" role="alert" style="font-weight: 700"></p>
       </section>
@@ -329,19 +563,19 @@
               <text x="180" y="287" font-size="13" fill="#2a1215">tú</text>
             </g>
             <g text-anchor="middle">
-              <rect x="128" y="7" width="104" height="44" rx="22" fill="#fff6e6" />
-              <text x="180" y="27" font-size="16" font-weight="700" fill="#2a1215">Tu pareja</text>
-              <text x="180" y="43" font-size="13" fill="#2a1215">enfrente</text>
+              <rect x="128" y="7" width="104" height="44" rx="22" fill="#3b0a2a" />
+              <text x="180" y="27" font-size="16" font-weight="700" fill="#fff6e6">Tu pareja</text>
+              <text x="180" y="43" font-size="13" fill="#fff6e6">enfrente</text>
             </g>
             <g text-anchor="middle">
-              <rect x="2" y="91" width="104" height="44" rx="22" fill="#fff6e6" />
-              <text x="54" y="111" font-size="16" font-weight="700" fill="#2a1215">Corta</text>
-              <text x="54" y="127" font-size="13" fill="#2a1215">a tu izquierda</text>
+              <rect x="2" y="91" width="104" height="44" rx="22" fill="#3b0a2a" />
+              <text x="54" y="111" font-size="16" font-weight="700" fill="#fff6e6">Corta</text>
+              <text x="54" y="127" font-size="13" fill="#fff6e6">a tu izquierda</text>
             </g>
             <g text-anchor="middle">
-              <rect x="254" y="71" width="104" height="44" rx="22" fill="#fff6e6" />
-              <text x="306" y="91" font-size="16" font-weight="700" fill="#2a1215">Mano</text>
-              <text x="306" y="107" font-size="13" fill="#2a1215">a tu derecha</text>
+              <rect x="254" y="71" width="104" height="44" rx="22" fill="#3b0a2a" />
+              <text x="306" y="91" font-size="16" font-weight="700" fill="#fff6e6">Mano</text>
+              <text x="306" y="107" font-size="13" fill="#fff6e6">a tu derecha</text>
             </g>
           </svg>
           <ol>
@@ -358,12 +592,12 @@
         <p class="av">Si quien reparte hace algo mal, es mus visto. Si quien corta lo hace mal, se corta otra vez.</p>
       </section>
       <section id="normas">
-        <h2>Normas establecidas</h2>
+        <h2>Normas establecidas en SS26</h2>
         <p>A cuántos juegos y puntos se juega se elige en cada partida o torneo. Aquí, lo normal es a 2 juegos de 40.</p>
         <h3 class="sb">Las cartas</h3>
         <div id="big">
-          <div style="background: var(--verde)"><b>8 reyes</b>Y 8 ases: el tres es rey y el dos es as.</div>
-          <div style="background: var(--cink)">
+          <div><b>8 reyes</b>Y 8 ases: el tres es rey y el dos es as.</div>
+          <div>
             <b>Con la real</b>
             <div class="np" role="img" aria-label="Siete, siete, siete y sota"><i>7</i><i>7</i><i>7</i><i class="so">Sota</i></div>
             Tres sietes y una sota, de cualquier palo. Gana a las demás 31, aunque el otro sea mano. Con rey, tres o caballo es una 31
@@ -372,7 +606,7 @@
         </div>
         <h3 class="sb">En la mesa</h3>
         <div id="pec">
-          <article style="background: #a81522">
+          <article>
             <h3>Mus corrido</h3>
             <p>La primera mano de la partida. Sin señas en toda la mano.</p>
             <ul>
@@ -383,7 +617,7 @@
               <li>Quien corta el mus es mano.</li>
             </ul>
           </article>
-          <article style="background: var(--verde)">
+          <article>
             <h3>Pedrete</h3>
             <div class="np" aria-hidden="true"><i>4</i><i>5</i><i>6</i><i>7</i></div>
             <strong class="np0">Da 1 punto</strong>
@@ -397,7 +631,7 @@
               <li>Una vez por jugada: si lo tiras y te vuelve a salir 4, 5, 6 y 7, te lo quedas.</li>
             </ul>
           </article>
-          <article style="background: var(--azul)">
+          <article>
             <h3>Mus visto</h3>
             <p>Si quien reparte hace algo mal, la otra pareja elige si hay mus.</p>
             <ul>
@@ -797,21 +1031,6 @@
               </li>
             </ul>
           </div>
-          <div>
-            <h3>Palabras que vas a oír</h3>
-            <dl>
-              <dt>Vaca</dt>
-              <dd>Al mejor de tres juegos de 40: la gana quien se lleva dos.</dd>
-              <dt>Postre</dt>
-              <dd>El que reparte, último en hablar.</dd>
-              <dt>Cerdos y pitos</dt>
-              <dd>Reyes (y treses) y ases (y doses).</dd>
-              <dt>Deje</dt>
-              <dd>El punto que te llevas cuando no te quieren el envite.</dd>
-              <dt>Servido</dt>
-              <dd>Quedarte con tus cuatro cartas sin cambiar.</dd>
-            </dl>
-          </div>
         </div>
       </section>
     </div>
@@ -838,7 +1057,7 @@
       <div id="mar">
         <div id="mi">
           <div id="mb">
-            <button id="mv">Volver</button><button id="mf" hidden>Pantalla completa</button><span id="mt" role="status"></span
+            <button id="mv">Volver</button><button id="mcf" aria-label="Configurar la partida" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2.2" /><circle cx="8" cy="17" r="2.2" /></svg></button><button id="mf" hidden>Pantalla completa</button><span id="mt" role="status"></span
             ><button id="mz">De cero</button><button id="mu" class="main">Deshacer</button>
           </div>
           <div id="mk"></div>
@@ -930,6 +1149,7 @@
       </form>
     </dialog>
     <div id="vpartida" hidden>
+      <div class="tb"><button id="pvo">Volver</button><b>Partida</b></div>
       <section id="ps">
         <h2>Partida suelta</h2>
         <p>Para jugar cuando queráis, sin torneo.</p>
@@ -960,14 +1180,8 @@
         <h3>Clasificación</h3>
         <div id="hcl"></div>
       </section>
-      <section id="hct">
-        <h3>Visitas a la app</h3>
-        <div id="ctu" class="od" role="img" aria-label="0 visitas"><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i></div>
-        <p>Entre todos los grupos. Es un recuento aproximado y anónimo.</p>
-        <p id="cti" hidden></p>
-      </section>
       <section id="hy">
-        <div class="pf"><span id="pfi"></span><button id="pfb">Editar perfil</button></div>
+        <div class="pf"><span id="pfi"></span><button id="pfb">Editar perfil</button><p id="pfc"></p></div>
         <div id="hyo"></div>
       </section>
       <section id="hg" hidden></section>
@@ -1002,15 +1216,7 @@
       <section id="hw"><div id="hta"></div></section>
       <section id="hz"><div id="hma"></div></section>
       <section id="hs">
-        <div class="cj">
-          <h3>Copia de seguridad</h3>
-          <p id="hst"></p>
-          <p id="huc"></p>
-          <div class="da"><button id="hex" class="main">Guardar copia</button><button id="him">Restaurar copia</button></div>
-          <input type="file" id="hfi" accept=".json,application/json" hidden />
-          <p id="hme" role="status"></p>
-        </div>
-        <h3>Gestionar</h3>
+        <p id="hme" role="status"></p>
         <button id="hu" style="margin-top: 12px" hidden>Recuperar lo borrado</button>
         <details>
           <summary>Resultados</summary>
@@ -1044,6 +1250,22 @@
         </div>
       </form>
     </dialog>
+    <dialog id="dcb" aria-labelledby="cbh">
+      <form id="cbf" novalidate>
+        <h2 id="cbh" tabindex="-1" autofocus>Borrar la cuenta</h2>
+        <p>Sales de tus grupos y se borran tu cuenta, tu perfil y tus amistades, sin vuelta atrás. Si eres admin de un grupo con más gente, antes haz admin a otro. Para confirmarlo, escribe tu contraseña.</p>
+        <label>Contraseña<input type="password" id="cbp" maxlength="100" autocomplete="current-password" /></label>
+        <p id="cbm" class="mal" role="alert"></p>
+        <div class="row"><button class="si" id="cbo">Borrar para siempre</button><button type="button" id="cbx">Cancelar</button></div>
+      </form>
+    </dialog>
+    <dialog id="dcj" aria-labelledby="cjh">
+      <h2 id="cjh" tabindex="-1" autofocus></h2>
+      <p id="cjp"></p>
+      <input type="text" id="cjn" maxlength="40" autocomplete="off" hidden />
+      <div id="cjb"></div>
+      <button type="button" id="cjx">Cancelar</button>
+    </dialog>
     <datalist id="nombresL"></datalist><datalist id="nombresT"></datalist>
     <dialog id="dqu" aria-labelledby="quh">
       <div id="quf"></div>
@@ -1051,10 +1273,45 @@
       <button id="quv" class="main">Ver perfil</button><button id="que">Editar perfil</button><button id="qux">Cerrar</button>
     </dialog>
     <dialog id="dres" aria-labelledby="rt">
-      <h2 id="rt" tabindex="-1" autofocus></h2>
-      <div id="rl"></div>
+      <h2 id="rt" tabindex="-1" autofocus>¿Cómo quedaron?</h2>
+      <div class="op" id="rmo" role="group" aria-label="Cómo apuntarlo" hidden>
+        <button type="button" data-m="v">Vaca a vaca</button><button type="button" data-m="t">Solo las vacas</button>
+      </div>
+      <p id="rs"></p>
+      <form id="rf">
+        <div id="rl"></div>
+        <button class="main" id="rok">Guardar</button>
+      </form>
+      <p id="rnt">Si no sabes cómo quedaron, toca quién ganó:</p>
+      <div class="row" id="rn"></div>
       <p id="rw" role="alert" style="color: #a81522; font-weight: 700"></p>
       <div class="row"><button id="rq">Quitar resultado</button><button id="rx">Cancelar</button></div>
+    </dialog>
+    <dialog id="dy" aria-labelledby="yh">
+      <form id="yf">
+        <h2 id="yh" tabindex="-1" autofocus></h2>
+        <p>Antes de empezar, elegid a cuánto se juega.</p>
+        <fieldset>
+          <legend>Juegos para ganar la vaca</legend>
+          <label><input type="radio" name="yj" id="yj1" value="1" /><span>1<i class="bo"></i></span></label
+          ><label><input type="radio" name="yj" id="yj2" value="2" /><span>2<i class="bo"></i></span></label
+          ><label><input type="radio" name="yj" id="yj3" value="3" /><span>3<i class="bo"></i></span></label
+          ><label><input type="radio" name="yj" id="yj4" value="4" /><span>4<i class="bo"></i></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Vacas para ganar la partida</legend>
+          <label
+            ><input type="radio" name="yv" id="yv1" value="1" /><span>1<svg><use href="#vk" /></svg></span></label
+          ><label
+            ><input type="radio" name="yv" id="yv2" value="2" /><span>2<svg><use href="#vk" /></svg></span></label
+          ><label
+            ><input type="radio" name="yv" id="yv3" value="3" /><span>3<svg><use href="#vk" /></svg></span></label
+          ><label
+            ><input type="radio" name="yv" id="yv4" value="4" /><span>4<svg><use href="#vk" /></svg></span></label>
+        </fieldset>
+        <p id="yr"></p>
+        <div class="row"><button type="button" id="yx">Cancelar</button><button class="main" id="yo">Empezar</button></div>
+      </form>
     </dialog>
     <dialog id="fin" aria-labelledby="fh">
       <div id="rayos"></div>
@@ -1069,11 +1326,11 @@
       </div>
     </dialog>
 
-    <script src="js/players.js"></script>
     <script src="js/state.js"></script>
     <script src="js/bracket.js"></script>
     <script src="js/groups.js"></script>
     <script src="js/storage.js"></script>
+    <script src="js/grupo.js"></script>
     <script src="js/tournament.js"></script>
     <script src="js/scoring.js"></script>
     <script src="js/scoreboard.js"></script>
@@ -1088,6 +1345,8 @@
     <script src="js/results.js"></script>
     <script src="js/history.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/cuenta.js"></script>
     <script src="js/android.js"></script>
     <script src="js/counter.js"></script>
   </body>

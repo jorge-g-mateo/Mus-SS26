@@ -1,12 +1,11 @@
 // Historial de partidas.
 
-// Historial: una ficha por partida terminada. Se agrupa por nombre para poder juntar copias.
-const KH = 'mus-historial',
-  leeH = () => saneaH(lee(KH));
-H = leeH();
-const enLocal = () => mete(KH, H);
+// Historial: una ficha por partida terminada, con la gente por nombre. Solo en un grupo: sale de sus partidas
+// en la nube (js/grupo.js). La partida rápida no se guarda en ningún historial.
+H = GID ? hDe() : {};
 const gente = () => S.players.map((p) => p.n);
 const guarda = (id, x) => {
+  if (!GID) return;
   const y = H[id];
   if (x) {
     x.t = y?.t || Date.now();
@@ -16,7 +15,7 @@ const guarda = (id, x) => {
     if (!y) return;
     delete H[id];
   }
-  if (!enLocal()) $('hme').textContent = 'Este navegador no deja guardar el historial.';
+  cola(id, x);
   historial();
 };
 const ficha = (p, c, w, cfg, mas) => ({
@@ -45,11 +44,13 @@ const archivaSuelta = () => {
       : null,
   );
 };
-const archivaTorneo = (antes, acabado) => {
+// solo: la única partida que se archiva (en un grupo, la del torneo de otro que lleva este móvil)
+const archivaTorneo = (antes, acabado, solo) => {
   const d = S.draw,
     vale = new Set();
   if (d)
     for (const [k, ro] of claves()) {
+      if (solo && k !== solo) continue;
       const q = partida(k),
         w = d.w[k];
       if (w == null || !q.t.includes(w)) continue;
@@ -58,6 +59,7 @@ const archivaTorneo = (antes, acabado) => {
         id = 't' + d.id + '_' + k,
         i = q.t.indexOf(w);
       vale.add(id);
+      if (d.e?.[k]) continue; // la cerró otro móvil del grupo: su ficha, con el punto a punto, la sube él
       guarda(
         id,
         ficha(
@@ -67,6 +69,7 @@ const archivaTorneo = (antes, acabado) => {
           R,
           {
             ...(tanteo(k, R) && { r: tanteo(k, R) }),
+            ...(c.win !== i && d.r?.[k]?.w === w && d.r[k].v && { rv: d.r[k].v }),
             ...(lim(S.lu) && { lu: lim(S.lu) }),
             tor: d.id,
             tn: nomT(),
@@ -75,10 +78,12 @@ const archivaTorneo = (antes, acabado) => {
         ),
       );
     }
+  if (solo) return d && !vale.has('t' + d.id + '_' + solo) && guarda('t' + d.id + '_' + solo, null);
   const pre = d?.id || (!acabado && antes);
+  // en un grupo, las fichas que subió otro (sus partidas de este torneo) no se tocan desde aquí
   if (pre)
     Object.keys(H).forEach((id) => {
-      if (id.startsWith('t' + pre + '_') && !vale.has(id)) guarda(id, null);
+      if (id.startsWith('t' + pre + '_') && !vale.has(id) && (!GID || !NU.d[id] || NU.d[id].a === YO)) guarda(id, null);
     });
 };
 let borrado = null;

@@ -36,12 +36,13 @@ const otraP = (id, rep) => {
       ? {
           l: [],
           n: mano(),
-          q: a.q.map((l) => l.map((n) => (ex.has(n) ? n : ''))),
+          q: a.q.map((l) => l.map((n) => (RAPIDA || ex.has(n) ? n : ''))),
           ...(a.c && { c: a.c }),
           ...lu,
         }
       : { l: [], n: mano(), ...(a && { ant: a }) };
-  mete('mus-suelto', libre);
+  mete(KS, libre);
+  if (GID) sSync(); // la que se deja a medias ya no está en juego
   visto = -1;
   cur = 'libre';
   tablero();
@@ -58,15 +59,18 @@ const partidaV = () => {
     q
       .map(
         (l, i) =>
-          `<div>${retratos(l.length ? l : ['+', '+'])}<h3>${dos(l, ['Nosotros', 'Ellos'][i])}</h3>${hay ? `<div class="n">${m[i]}</div>${R.v > 1 ? 'vacas' : 'juegos'}` + (c.win == null ? `, ${c.p[i]} puntos` : '') : ''}</div>`,
+          `<div>${retratos(l.length ? l : ['+', '+'])}<h3>${RAPIDA && l.length ? l.map((x) => `<button data-n="${esc(x)}">${esc(x)}</button>`).join('') : dos(l, ['Nosotros', 'Ellos'][i])}</h3>${hay ? `<div class="n">${m[i]}</div>${R.v > 1 ? 'vacas' : 'juegos'}` + (c.win == null ? `, ${c.p[i]} puntos` : '') : ''}</div>`,
       )
       .join('') + '<b>VS</b>';
   $('pno').innerHTML = libre.nom
     ? esc(libre.nom) + (libre.lu?.n ? `<small>${esc(libre.lu.n)}</small>` : '')
     : '';
   $('pfr').textContent = frase(R);
+  // en un grupo, como el torneo: sin configurar, solo «Configurar la partida»
+  const sinC = GID && !hay && !completa();
   $('pgo').textContent =
-    c.win != null ? 'Ver el resultado' : hay ? 'Seguir la partida' : 'Empezar la partida';
+    c.win != null ? 'Ver el resultado' : hay ? 'Seguir la partida' : sinC ? 'Configurar la partida' : 'Empezar la partida';
+  $('pcf').hidden = sinC;
   $('prp').disabled = !anterior();
   [
     ['pnu', 'Nueva'],
@@ -82,9 +86,17 @@ const partidaV = () => {
     .slice(0, 3);
   $('pul').hidden = !ul.length;
   $('pll').innerHTML = ul.map(una).join('');
-  $('pin').textContent = q.flat().length
-    ? 'Al terminar se guarda sola en el historial' + '.'
-    : 'Así es solo el marcador y no se guarda. Para que quede en el historial, dale a Configurar.';
+  $('pin').textContent = GID
+    ? q.flat().length
+      ? 'Al terminar se guarda sola en el historial del grupo.'
+      : 'Para empezar, dale a Configurar y elige quién juega.'
+    : RAPIDA
+    ? q.flat().length
+      ? 'Toca un nombre para ponerle foto.'
+      : 'Para poner los nombres y a cuánto se juega, dale a Configurar.'
+    : q.flat().length
+      ? 'Al terminar se guarda sola en el historial' + '.'
+      : 'Así es solo el marcador y no se guarda. Para que quede en el historial, dale a Configurar.';
 };
 const tablero = () => {
   if ($('vmarcador').hidden) return;
@@ -104,7 +116,7 @@ const tablero = () => {
   $('mt').textContent =
     !off && c.fin
       ? (c.fin.vaca ? 'Vaca' : 'Juego') + ' para ' + nom[c.fin.q] + (c.fin.o ? ', por órdago' : '')
-      : (q ? (q.g != null ? letraG(q.g) : q.tp ? rname(9) : rname(rounds() - 1 - q.r)) : 'Partida suelta') +
+      : (q ? (q.g != null ? letraG(q.g) : q.tp ? rname(9) : rname(rounds() - 1 - q.r)) : GID ? 'Partida' : 'Partida suelta') +
         (h ? ' (' + h + ')' : '');
   const dentro = (i) => c.p[i] >= R.m - 4,
     nueva = !off && Math.max(...c.g) >= R.j,
@@ -165,6 +177,7 @@ const tablero = () => {
   $('mu').textContent = 'Deshacer';
   segM = false;
   $('mv').textContent = q ? 'Al cuadro' : 'Salir';
+  $('mcf').hidden = !!q; // en la partida suelta se configura desde dentro; en el torneo, no
   if (act && act !== document.activeElement?.id) $(act)?.focus({ preventScroll: true });
 };
 on('mk', (e) => {
@@ -189,7 +202,8 @@ on('mk', (e) => {
       const p = partes(x.n);
       if (p.length) {
         x.l.push('m' + p.join(','));
-        x.n = mano();
+        // los lances con puntos y sin ganador se quedan en medio, para ver que falta darlos (Jorge, 30-12-2026)
+        x.n = x.n.map((y) => (y.w == null ? y : { e: 0, w: null }));
       }
     });
   else if (b.id === 'mwn') {
@@ -198,11 +212,12 @@ on('mk', (e) => {
   } else if (b.id === 'mw') {
     if (cur === 'libre' && !hayAlgo()) {
       libre = { l: [], n: mano(), ...(libre.c && { c: libre.c }), ...(libre.ant && { ant: libre.ant }) };
-      mete('mus-suelto', libre);
+      mete(KS, libre);
+      if (GID) sSync();
       visto = -1;
       tablero();
     } else if (cur === 'libre') otraP('prp', true);
-    else ver('torneo', true);
+    else ver('torneo', MIRA ? 'mira' : true);
   }
 });
 on('mu', () => {
@@ -220,16 +235,18 @@ on('mz', () =>
     x.n = mano();
   }),
 );
-on('mv', () => (cur === 'libre' ? ver('partida') : ver('torneo', true)));
+on('pvo', () => ver('torneo')); // en un grupo, de la partida a Jugar
+on('mv', () => (cur === 'libre' ? ver('partida') : ver('torneo', MIRA ? 'mira' : true)));
 const hayAlgo = () => !!(libre.nom || libre.lu?.n || (libre.q || []).flat().some(Boolean)),
-  completa = () => !!libre.nom && !!libre.lu?.n && (libre.q || []).flat().filter(Boolean).length === 4;
+  completa = () => RAPIDA || (!!libre.nom && !!libre.lu?.n && (libre.q || []).flat().filter(Boolean).length === 4);
 let sigue = false;
-on('pgo', () => {
+on('pgo', async () => {
   cur = 'libre';
-  if (hayAlgo() && !completa() && !libre.l.length) {
-    nombres(true);
+  if ((hayAlgo() || GID) && !completa() && !libre.l.length) {
+    nombres(!GID); // en un grupo es «Configurar la partida»: Guardar y luego Empezar
     return;
   }
+  if (GID && !libre.l.length && !(await cabeS())) return; // como mucho 3 partidas sueltas a la vez en el grupo
   ver('marcador');
 });
 on('pcf', () => {

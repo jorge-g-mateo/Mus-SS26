@@ -39,7 +39,7 @@ const rname = (k) =>
     ? letraG(k - 10)
     : k === 9
       ? '3.er y 4.º puesto'
-      : ['Final', 'Semifinales', 'Cuartos', 'Octavos', 'Dieciseisavos'][k] || 'Ronda previa';
+      : ['Final', 'Semifinales', 'Cuartos', 'Octavos', 'Dieciseisavos', 'Treintaidosavos'][k] || 'Ronda previa';
 
 const fiesta = (c) => {
   const q = ['#ffd02e', '#1b57b8', '#0f7a45', '#fff6e6', '#f28a1c'],

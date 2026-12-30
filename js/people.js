@@ -23,6 +23,12 @@ const inicio = () => {
     ts = torneos(),
     n = Object.keys(H).length;
   $('ihoy').hidden = !d || fin;
+  if (GID) {
+    otrosT();
+    // un torneo cada vez en el grupo: con uno en juego (el suyo o el de otro), solo se puede ir a ese (Jorge, 30-12-2026)
+    $('tnew').hidden = (d && !fin) || OTROS;
+    if ($('tnew').hidden) $('tnt').textContent = 'Con un torneo en juego no se puede crear otro.';
+  }
   if (d && !fin) {
     const tot = totalP(),
       h = claves().filter(([k]) => d.w[k] != null).length;
@@ -41,11 +47,13 @@ const inicio = () => {
       )
       .join('') || '<p>Cuando acabe un torneo, se quedará guardado aquí.</p>';
   $('igp').textContent = gente().length
-    ? 'Toca a alguien para ver o editar su perfil.'
+    ? GID
+      ? 'Toca a alguien para ver su perfil.' // en un grupo, la gente la lleva el admin en Jugar online
+      : 'Toca a alguien para ver o editar su perfil.'
     : 'Aún no hay nadie. Toca «Crear persona» y añade a tu grupo.';
   $('igl').innerHTML = [...gente()]
     .sort(orden)
-    .map((x) => `<button data-n="${esc(x)}">${retratos([x])}${esc(x)}</button>`)
+    .map((x) => `<button data-n="${esc(x)}">${retratos([x])}<span>${esc(x)}${conCuenta(x) ? VF : ''}</span></button>`)
     .join('');
 };
 const abreTorneo = (k) => {
@@ -91,7 +99,7 @@ const perfil = (n) => {
   $('pet').textContent = n ? 'Editar perfil' : 'Crear persona';
   $('pen').value = n || '';
   $('pem').textContent = '';
-  $('ped').hidden = !n;
+  $('ped').hidden = !n || (RAPIDA && !gente().includes(n)); // los del marcador rápido se cambian en Configurar
   $('ped').textContent = 'Eliminar';
   caraP();
   $('dper').showModal();
@@ -154,7 +162,7 @@ $('dpf').addEventListener('submit', (e) => {
         ...(libre.q && { q: libre.q.map(c) }),
         ...(libre.ant && { ant: { ...libre.ant, q: libre.ant.q.map(c) } }),
       };
-      mete('mus-suelto', libre);
+      mete(KS, libre);
     }
     change(() => {
       const p = S.players.find((p) => p.n === v);
@@ -182,7 +190,7 @@ on('quv', () => {
 on('ped', () => {
   if ($('ped').textContent === 'Eliminar') {
     $('ped').textContent = 'Sí, eliminar';
-    $('pem').textContent = 'Sus partidas siguen en el historial.';
+    $('pem').textContent = RAPIDA ? '' : 'Sus partidas siguen en el historial.';
     return;
   }
   const m = quitaPersona(pq);

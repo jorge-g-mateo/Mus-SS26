@@ -21,19 +21,6 @@ header h1 b {
   color: #ffd02e;
   text-shadow: 0.04em 0.04em 0 #7d0d18;
 }
-.tig {
-  display: inline-block;
-  margin: 12px 0 0;
-  background: var(--cink);
-  color: #ffd02e;
-  padding: 4px 14px;
-  border-radius: 6px;
-  font:
-    400 clamp(17px, 4vw, 26px)/1.3 "Alfa Slab One",
-    Rockwell,
-    serif;
-  transform: rotate(-2deg);
-}
 #sum {
   padding-bottom: 26px;
 }
@@ -112,14 +99,18 @@ header svg {
 #ini section {
   padding-block: 24px;
 }
-#ihoy {
+#ihoy,
+#iot {
   background: #ffd02e;
   color: var(--cink);
 }
-#ihoy p {
+:is(#ihoy, #iot) p {
   margin: 4px 0 14px;
 }
-#ihoy button {
+#iot :is(button, p) + h2 {
+  margin-top: 24px;
+}
+:is(#ihoy, #iot) button {
   background: var(--cink);
   color: #fff;
   font-weight: 700;
@@ -128,16 +119,22 @@ header svg {
   min-height: 54px;
   font-size: 18px;
 }
-#icr {
+#icr,
+#lra {
   background: var(--bg);
 }
-#icr .g {
+#icr .g,
+#lra .g {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   max-width: 620px;
 }
-#icr .g button {
+#tnew[hidden] + #iper {
+  grid-column: 1 / -1;
+}
+#icr .g button,
+#lra .g a {
   min-height: 112px;
   border-radius: 16px;
   font:
@@ -153,13 +150,16 @@ header svg {
   color: #fff;
   box-shadow: 0 5px 0 #00000055;
 }
-#tnew {
+#tnew,
+#lrt {
   background: linear-gradient(160deg, #d8283b, #8d0f20);
 }
-#iper {
+#iper,
+#lrm {
   background: linear-gradient(200deg, #2d70dc, #123d8a);
 }
-#icr svg {
+#icr svg,
+#lra svg {
   width: 36px;
   height: 36px;
   fill: none;
@@ -168,16 +168,19 @@ header svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#iul {
+#iul,
+#lmi {
   background: var(--deep);
 }
-#ilt {
+#ilt,
+#lyo {
   display: grid;
   gap: 10px;
   margin-top: 14px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
 }
-#ilt button {
+#ilt button,
+#lyo a {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -189,12 +192,14 @@ header svg {
   padding: 12px 14px;
   --z: 46px;
 }
-#ilt b {
+#ilt b,
+#lyo b {
   display: block;
   font-size: 18px;
   line-height: 1.2;
 }
-#ilt small {
+#ilt small,
+#lyo small {
   display: block;
   font-size: 14px;
   color: #6b4a40;
@@ -224,6 +229,11 @@ header svg {
 }
 #igl .rt {
   --z: 62px;
+}
+#igl .vf {
+  width: 15px;
+  height: 15px;
+  margin-left: 4px;
 }
 #pas {
   background: var(--bg);
@@ -355,22 +365,20 @@ header svg {
   padding: 8px 14px;
   border-radius: 8px;
 }
-.k0 {
+/* Cuadro: un solo estilo para todas las rondas. Quien gana, en dorado; la cabecera, granate, y la de la final, dorada */
+.col {
   --c: #ffd02e;
   --t: #2a1215;
 }
-.k1 {
-  --c: var(--rojo);
-  --t: #fff;
+.col h3 {
+  background: var(--deep);
+  color: #ffd02e;
+  border: 1px solid var(--line);
 }
-.k2 {
-  --c: var(--azul);
-  --t: #fff;
-}
-.k3,
-.k4 {
-  --c: var(--verde);
-  --t: #fff;
+.col.k0 > h3:not(.t3) {
+  background: #ffd02e;
+  color: var(--cink);
+  border-color: #ffd02e;
 }
 .ms {
   flex: 1;
@@ -432,8 +440,15 @@ header svg {
 .m .jj {
   display: flex;
 }
-.m .jj button + button {
+.m .jj button + button,
+.m .jj .en + button {
   border-left: 1px solid var(--line);
+}
+/* en un grupo: la partida que lleva otro móvil, con cómo va */
+.m .jj .en {
+  background: var(--gold);
+  color: var(--cink);
+  font-weight: 700;
 }
 .m .l {
   text-decoration: line-through;
@@ -462,25 +477,14 @@ header svg {
 .chip.sel {
   background: #ffd02e;
 }
-#pl {
-  background: #ffb61c;
-  color: var(--cink);
+/* Configurar: los dos granates de la app, alternos como en la pantalla inicial, y el dorado para lo elegido */
+#pl,
+#tc {
+  background: var(--bg);
 }
-#pj {
-  background: var(--azul);
-}
-#pl .chip.off {
-  color: #5c3305;
-  border-color: #5c3305;
-}
-#pl #undo,
-#pl #todos {
-  background: var(--cink);
-  color: #fff;
-}
-#pj > .row > button:not(.chip) {
-  background: #0d2f6b;
-  border-color: #6f9be6;
+#pj,
+#go {
+  background: var(--deep);
 }
 form {
   display: flex;
@@ -522,9 +526,6 @@ input::placeholder {
   color: #9b1c25;
   padding: 8px;
 }
-#go {
-  background: var(--verde);
-}
 .op {
   display: flex;
   flex-wrap: wrap;
@@ -536,8 +537,8 @@ input::placeholder {
   flex: 1 1 0;
   min-width: 52px;
   min-height: 52px;
-  border: 2px solid #ffffff66;
-  background: #0a5630;
+  border: 2px solid var(--line);
+  background: var(--bg);
   color: #fff;
   font-weight: 700;
   font-size: 17px;
@@ -595,8 +596,8 @@ input::placeholder {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--azul);
-  color: #fff;
+  background: var(--deep);
+  color: #ffd02e;
   padding: 12px 14px;
   min-height: 50px;
   cursor: pointer;
@@ -614,6 +615,7 @@ input::placeholder {
     500 15px/1.2 Rubik,
     sans-serif;
   margin-left: auto;
+  color: var(--ink);
 }
 .gru summary::after {
   content: "";
@@ -679,8 +681,6 @@ input::placeholder {
   --t: #2a1215;
 }
 .col .t3 {
-  --c: var(--rojo);
-  --t: #fff;
   margin-top: 22px;
 }
 .t3m {
@@ -703,9 +703,6 @@ input::placeholder {
   margin-top: 16px;
 }
 
-#tc {
-  background: var(--deep);
-}
 #tc .g {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 120px;
@@ -746,4 +743,66 @@ input::placeholder {
 }
 #tc input::placeholder {
   color: #765a50;
+}
+
+/* Cifras grandes y detalle en puntos: parejas, formato y cuadro */
+.cif {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  max-width: 560px;
+}
+.cif > div {
+  background: #00000038;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.cif b {
+  display: block;
+  font:
+    400 32px/1.1 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+}
+.pun {
+  margin: 14px 0 0;
+  padding-left: 1.2em;
+  max-width: 62ch;
+}
+.pun li + li {
+  margin-top: 4px;
+}
+.pun.mini {
+  font-size: 14px;
+  color: var(--soft);
+  margin-top: 8px;
+}
+/* Al final de «Quién juega» y de «Parejas»: el total, con la cifra grande */
+.tot {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.tot b {
+  font:
+    400 30px/1 "Alfa Slab One",
+    Rockwell,
+    serif;
+  margin-right: 4px;
+}
+/* Grupos: filas vacías para que las partidas de todos empiecen a la misma altura; solo con grupos en columnas */
+#fgl {
+  container-type: inline-size;
+}
+.gru .hu td {
+  border-top-color: transparent;
+}
+@container (max-width: 653px) {
+  .gru .hu {
+    display: none;
+  }
 }

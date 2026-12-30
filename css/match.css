@@ -80,24 +80,24 @@
   justify-content: center;
   --z: 62px;
 }
-#ps .gr {
+:is(#ps, #tsu) .gr {
   display: grid;
   gap: 10px;
   margin-top: 18px;
 }
-#ps .g2 {
+:is(#ps, #tsu) .g2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-#ps .gr button {
+:is(#ps, #tsu) .gr button {
   min-height: 52px;
 }
-#ps .g2 .si {
+:is(#ps, #tsu) .g2 .si {
   background: #c9252d;
   font-weight: 700;
 }
-#ps .main {
+:is(#ps, #tsu) .main {
   min-height: 60px;
   font-size: 20px;
 }

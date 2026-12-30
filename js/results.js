@@ -13,7 +13,10 @@ const PIN =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c5-6 7-9 7-12a7 7 0 0 0-14 0c0 3 2 6 7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>';
 // Tarjeta de una partida: a la izquierda, siempre quien gana
 const una = (x) => {
-  const js = x.j.map((z) => (x.w ? z.split('-').reverse().join('-') : z)),
+  // los juegos del marcador o, si se apuntó a mano vaca a vaca, los juegos de cada vaca; siempre quien gana primero
+  const js = (x.j.length ? x.j : (x.rv || []).map((v) => v.join('-'))).map((z) =>
+      x.w ? z.split('-').reverse().join('-') : z,
+    ),
     m = marca(x),
     l = (i) => {
       const q = x.p[i],

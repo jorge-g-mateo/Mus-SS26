@@ -58,6 +58,11 @@ const numeros = (n, ps) => {
       d.jg[0] += x.r[i];
       d.jg[1] += x.r[1 - i];
     }
+    if (!js.length && x.rv)
+      x.rv.forEach((v) => {
+        d.jg[0] += v[i];
+        d.jg[1] += v[1 - i];
+      });
     if (g && js.length && js[0][0] < js[0][1]) d.re++;
     [i, 1 - i].forEach((q, k) => {
       d.od[k] += x.o[q];
@@ -147,6 +152,36 @@ const seis = (d) => {
     '</div>'
   );
 };
+// Los logros: cuáles tiene (una lista de sí o no, la que va también a sus amigos) y cómo se ven
+const LOGROS = [
+  ['🥇', 'Primera victoria', 'Gana una partida'],
+  ['🏆', 'Campeón', 'Gana un torneo'],
+  ['🔥', 'En racha', 'Gana 3 seguidas'],
+  ['🌋', 'Imparable', 'Gana 5 seguidas'],
+  ['💪', 'Remontada', 'Pierde el primer juego y gana'],
+  ['🧹', 'Paliza', 'Gana un juego por 25 puntos'],
+  ['🎲', 'Valiente', 'Gana 10 órdagos'],
+  ['🤝', 'Buena pareja', 'Gana con 5 compañeros'],
+  ['🃏', 'Veterano', 'Juega 50 partidas'],
+];
+const logrosDe = (d) => [
+  d.g > 0,
+  d.tg > 0,
+  d.mejor > 2,
+  d.mejor > 4,
+  d.re > 0,
+  d.pm >= 25,
+  d.od[0] > 9,
+  Object.values(d.co).filter((x) => x[0]).length > 4,
+  d.pj > 49,
+];
+const logros = (ok) =>
+  '<div class="lo">' +
+  LOGROS.map(
+    ([i, n, c], k) =>
+      `<div class="${ok[k] ? 's' : ''}"><i aria-hidden="true">${i}</i><b>${n}</b>${c}${ok[k] ? '<span hidden>, conseguido</span>' : ''}</div>`,
+  ).join('') +
+  '</div>';
 const cajas = (l) => '<div class="nu">' + l.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join('') + '</div>';
 const mesT = (k) =>
   new Date(Math.floor(k / 12), k % 12, 1).toLocaleDateString('es', { month: 'short' }).replace('.', '');

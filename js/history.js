@@ -1,11 +1,11 @@
-// Pantallas del historial, copias y borrado.
+// Pantallas del historial y lo de gestionar: corregir, borrar y recuperar partidas.
 
 const HT = {
   inicio: '',
   resultados: 'Resultados',
   parejas: 'Parejas y récords',
   mapa: 'Dónde jugamos',
-  datos: 'Copias y borrar',
+  datos: 'Gestionar',
 };
 const historial = () => {
   inicio();
@@ -19,6 +19,7 @@ const historial = () => {
   if ($('vhistorial').dataset.s === 'jugador' && !vivo && !todas.some((x) => x.p.flat().includes(pj)))
     trozo('historial', 'inicio');
   $('pfb').hidden = !vivo;
+  $('pfc').innerHTML = !GID ? '' : conCuenta(pj) ? 'Con cuenta' + VF : 'Sin cuenta'; // en un grupo, si tiene su cuenta unida
   $('pfi').innerHTML = esFoto(F[pj])
     ? `<img src="${F[pj]}" alt="Foto de ${esc(pj)}">`
     : `<span class="fo0">${esc((pj || '?')[0])}</span>`;
@@ -53,24 +54,9 @@ const historial = () => {
       '<div><h3>Contra quién juega</h3>' +
       LEY +
       barras(d.ri, 1) +
-      '</div><div><h3>Logros</h3><div class="lo">' +
-      [
-        ['🥇', 'Primera victoria', 'Gana una partida', d.g > 0],
-        ['🏆', 'Campeón', 'Gana un torneo', d.tg > 0],
-        ['🔥', 'En racha', 'Gana 3 seguidas', d.mejor > 2],
-        ['🌋', 'Imparable', 'Gana 5 seguidas', d.mejor > 4],
-        ['💪', 'Remontada', 'Pierde el primer juego y gana', d.re > 0],
-        ['🧹', 'Paliza', 'Gana un juego por 25 puntos', d.pm >= 25],
-        ['🎲', 'Valiente', 'Gana 10 órdagos', d.od[0] > 9],
-        ['🤝', 'Buena pareja', 'Gana con 5 compañeros', Object.values(d.co).filter((x) => x[0]).length > 4],
-        ['🃏', 'Veterano', 'Juega 50 partidas', d.pj > 49],
-      ]
-        .map(
-          ([i, n, c, ok]) =>
-            `<div class="${ok ? 's' : ''}"><i aria-hidden="true">${i}</i><b>${n}</b>${c}${ok ? '<span hidden>, conseguido</span>' : ''}</div>`,
-        )
-        .join('') +
-      '</div></div></div>';
+      '</div><div><h3>Logros</h3>' +
+      logros(logrosDe(d)) +
+      '</div></div>';
     if ($('hev')) evolucion(d);
     if ($('hms')) meses(d);
   }
@@ -126,11 +112,11 @@ const historial = () => {
     ['resultados', 'Los torneos y las partidas sueltas'],
     ['parejas', 'Quién juega mejor con quién'],
     ['mapa', 'Los sitios en los que se ha jugado'],
-    ['datos', 'Guardar, restaurar o borrar'],
+    ['datos', 'Corregir o borrar partidas'],
   ]
     .map(
       ([k, t]) =>
-        `<button data-h="${k}" class="h-${k}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="${{ resultados: 'M4 6h20v16H4zM14 6v16M8 11v6M18 11h3v6h-3z', parejas: 'M8 4h12v8a6 6 0 0 1-12 0zM8 6H4c0 5 2 7 5 7M20 6h4c0 5-2 7-5 7M14 18v5M9 24h10', mapa: 'M14 25c6-7 8-11 8-14a8 8 0 0 0-16 0c0 3 2 7 8 14zM14 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6', datos: 'M14 4v12M9 11l5 5 5-5M4 18v6h20v-6' }[k]}"/></svg><b>${HT[k]}</b><small>${esc(t)}</small></button>`,
+        `<button data-h="${k}" class="h-${k}"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="${{ resultados: 'M4 6h20v16H4zM14 6v16M8 11v6M18 11h3v6h-3z', parejas: 'M8 4h12v8a6 6 0 0 1-12 0zM8 6H4c0 5 2 7 5 7M20 6h4c0 5-2 7-5 7M14 18v5M9 24h10', mapa: 'M14 25c6-7 8-11 8-14a8 8 0 0 0-16 0c0 3 2 7 8 14zM14 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6', datos: 'M5 23l1.5-6L19 4.5a3 3 0 0 1 4.2 4.2L10.8 21.2zM16.8 6.8l4.2 4.2' }[k]}"/></svg><b>${HT[k]}</b><small>${esc(t)}</small></button>`,
     )
     .join('');
   $('hcl').innerHTML = sel.length
@@ -198,7 +184,8 @@ const historial = () => {
   const enM = S.draw && win(rounds() - 1, 0) == null ? S.draw.id : 0,
     fila = (d, t, m) =>
       `<div class="ge"><span>${t}<small>${m}</small></span><button ${d}>Borrar</button></div>`,
-    gt = tn.filter((x) => x.tor !== enM);
+    gt = tn.filter((x) => x.tor !== enM && (!GID || grupoPuede(x.id))),
+    su3 = GID ? su2.filter((x) => grupoPuede(x.id)) : su2; // en un grupo, las suyas (el admin, todas)
   $('gpa').innerHTML =
     (gt.length
       ? '<h4>Torneos</h4>' +
@@ -206,14 +193,14 @@ const historial = () => {
           .map((x) => fila(`data-t="${x.tor}"`, esc(x.tn || 'Torneo'), fecha(x.tor) + esc(enSitio(x))))
           .join('')
       : '') +
-      (su2.length
+      (su3.length
         ? '<h4>Partidas sueltas</h4>' +
           ((z) =>
             z.slice(0, 12).join('') +
             (z.length > 12
               ? `<details class="mas"><summary>Ver ${z.length - 12} más</summary>${z.slice(12).join('')}</details>`
               : ''))(
-            su2.map((x) =>
+            su3.map((x) =>
               fila(
                 `data-x="${esc(x.id)}"`,
                 esc(x.n || 'Partida suelta'),
@@ -225,7 +212,7 @@ const historial = () => {
             ),
           )
         : '') +
-      (gt.length + su2.length > 1
+      (gt.length + su3.length > 1 && !GID
         ? '<button class="tod" data-all="1">Borrar todos los resultados</button>'
         : '') || '<p>No hay nada guardado.</p>';
   $('gge').innerHTML = [...gente()]
@@ -235,14 +222,6 @@ const historial = () => {
         `<div class="ge">${retratos([n])}<span>${esc(n)}</span><button data-p="${esc(n)}">Borrar</button></div>`,
     )
     .join('');
-  const uc = lee('mus-copia');
-  $('huc').textContent = uc
-    ? 'Última copia: ' + fecha(uc) + '.'
-    : todas.length
-      ? 'Todavía no has hecho ninguna copia.'
-      : '';
-  $('hst').textContent =
-    todas.length + (todas.length === 1 ? ' partida guardada ' : ' partidas guardadas ') + 'en este móvil.';
 };
 on('pve', () => {
   cam = [{ tab: 'partida', y: scrollY }];
@@ -286,7 +265,7 @@ const quitaPersona = (n) => {
       cuenta(libre.l, reglas('libre')).win != null
         ? { l: [], n: mano(), ant: anterior() }
         : { ...libre, q: libre.q.map((l) => l.map((x) => (x === n ? '' : x))) };
-    mete('mus-suelto', libre);
+    mete(KS, libre);
   }
   change(() => {
     if (S.draw && win(rounds() - 1, 0) != null) {
@@ -328,7 +307,7 @@ on('hs', (e) => {
   borrado = ids.map((i) => [i, H[i]]);
   if (ids.includes(libre.id)) {
     libre = { l: [], n: mano(), ant: anterior() };
-    mete('mus-suelto', libre);
+    mete(KS, libre);
   }
   ids.forEach((i) => guarda(i, null));
   $('hme').textContent = '';
@@ -343,78 +322,5 @@ on('hu', () => {
     guarda(i, x);
   });
   historial();
-});
-on('hex', async () => {
-  const tx = JSON.stringify({ app: 'mus-ss26', S, H, F }),
-    nf = 'Copia mus ' + new Date().toLocaleDateString('sv') + '.json',
-    f = new File([tx], nf, { type: 'application/json' });
-  try {
-    if (navigator.canShare?.({ files: [f] }) && matchMedia('(pointer:coarse)').matches) {
-      await navigator.share({ files: [f] });
-      $('hme').textContent = 'Copia hecha.';
-      mete('mus-copia', Date.now());
-      historial();
-      return;
-    }
-  } catch (e) {
-    if (e.name === 'AbortError') return;
-  }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(f);
-  a.download = nf;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 9000);
-  $('hme').textContent = 'Copia guardada en Descargas.';
-  mete('mus-copia', Date.now());
-  historial();
-});
-on('him', () => $('hfi').click());
-$('hfi').addEventListener('change', async (e) => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (d.app !== 'mus-ss26' || !d.H || !esObj(d.S)) throw 0;
-    const dS = saneaS(d.S);
-    if (!dS) throw 0;
-    d.S = dS;
-    let n = 0;
-    for (const [id, x] of Object.entries(saneaH(d.H)))
-      if (!H[id] && /^[\w-]+$/.test(id)) {
-        H[id] = x;
-        n++;
-      }
-    if (n) enLocal();
-    for (const [k, x] of Object.entries(d.F || {})) if (!F[k] && esFoto(x)) F[k] = x;
-    guardaF();
-    change(() => {
-      const ya = new Set(gente().map((x) => x.toLowerCase()));
-      if (!S.draw && d.S.draw) {
-        S.players = [
-          ...d.S.players,
-          ...S.players.filter(
-            (q) => !d.S.players.some((z) => z.id === q.id || z.n.toLowerCase() === q.n.toLowerCase()),
-          ),
-        ];
-        if (d.S.lu) S.lu = d.S.lu;
-        S.pairs = d.S.pairs;
-        S.draw = d.S.draw;
-        if (d.S.nom != null) S.nom = d.S.nom;
-        if (d.S.cuota != null) S.cuota = d.S.cuota;
-        if (d.S.cfg) S.cfg = d.S.cfg;
-        if (d.S.fg) S.fg = d.S.fg;
-        if (d.S.tp) S.tp = true;
-      } else
-        d.S.players.forEach((q) => {
-          if (!ya.has(q.n.toLowerCase()))
-            S.players.push({ ...q, id: 'j' + Math.random().toString(36).slice(2), on: false });
-        });
-    });
-    $('hme').textContent = n === 1 ? 'Recuperada 1 partida.' : 'Recuperadas ' + n + ' partidas.';
-    historial();
-  } catch (x) {
-    $('hme').textContent = 'Ese archivo no es una copia de esta página.';
-  }
 });
 navigator.storage?.persist?.().catch(() => {});

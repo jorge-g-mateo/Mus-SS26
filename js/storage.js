@@ -6,7 +6,7 @@ const mete = (k, v) => {
     localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v));
     return true;
   } catch (e) {
-    say('El móvil no deja guardar más datos. Haz una copia y quita alguna foto.');
+    say('El móvil no deja guardar más datos: libera espacio.');
     return false;
   }
 };
@@ -84,8 +84,16 @@ const saneaS = (d) => {
       ? { ...w, w: esObj(w.w) ? w.w : {} }
       : null;
   if (o.draw) {
-    for (const k of ['m', 'r']) if (o.draw[k] && !esObj(o.draw[k])) delete o.draw[k];
+    for (const k of ['m', 'r', 'c', 'e']) if (o.draw[k] && !esObj(o.draw[k])) delete o.draw[k];
+    // en un grupo, las partidas que cerró otro móvil: de quién es su ficha (js/grupo.js)
+    for (const [k, u] of Object.entries(o.draw.e || {})) if (!texto(u)) delete o.draw.e[k];
+    // reglas propias de la final y del tercer puesto
+    for (const [k, c] of Object.entries(o.draw.c || {}))
+      if (/^(t_0|\d+_[01])$/.test(k) && saneaR(c)) o.draw.c[k] = saneaR(c);
+      else delete o.draw.c[k];
     for (const m of Object.values(o.draw.m || {})) if (esObj(m)) m.l = saneaLog(m.l);
+    // resultado a mano vaca a vaca: los juegos de cada vaca, por pareja
+    for (const x of Object.values(o.draw.r || {})) if (esObj(x) && x.v != null && !vacasOk(x.v)) delete x.v;
     for (const [k, m] of Object.entries(o.draw.m || {})) if (!esObj(m)) delete o.draw.m[k];
   }
   if (typeof d.nom === 'string') o.nom = d.nom;
@@ -123,6 +131,8 @@ const saneaL = (x) => {
   }
   return o;
 };
+const vacasOk = (v) =>
+  Array.isArray(v) && v.length > 1 && v.every((f) => Array.isArray(f) && f.length === 2 && f.every(Number.isInteger));
 const valeH = (x) =>
   esObj(x) &&
   +x.t > 0 &&
@@ -140,6 +150,7 @@ const valeH = (x) =>
   x.o.length === 2 &&
   x.o.every(Number.isFinite) &&
   (!x.r || (Array.isArray(x.r) && x.r.every(Number.isInteger))) &&
+  (!x.rv || vacasOk(x.rv)) &&
   (!x.tor || (Number.isInteger(x.tor) && Number.isInteger(x.ro))) &&
   (!x.lu || !!saneaLu(x.lu)) &&
   (!x.n || typeof x.n === 'string') &&
@@ -148,13 +159,16 @@ const saneaH = (h) => (esObj(h) ? Object.fromEntries(Object.entries(h).filter((z
 const save = () => mete(KEY, S);
 const change = (fn, w, t) => {
   if (!ready) return;
+  if (MIRA) return juegaC(fn); // el torneo de otro, en un grupo: solo la partida que lleva este móvil
   back = w ? { s: copy(S), w, t } : null;
   const v = S.rev || 0,
     dId = S.draw?.id,
-    dFin = !!S.draw && win(rounds() - 1, 0) != null;
+    dFin = !!S.draw && win(rounds() - 1, 0) != null,
+    wA = { ...S.draw?.w };
   fn();
   S.rev = v + 1;
   archivaTorneo(dId, dFin);
   render();
   save();
+  if (GID) tCola(dId, dFin, wA);
 };

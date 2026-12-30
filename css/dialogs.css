@@ -108,7 +108,8 @@
     sans-serif;
 }
 
-#dres {
+#dres,
+#dy {
   border: 0;
   border-radius: 14px;
   padding: 20px;
@@ -116,31 +117,127 @@
   background: #fff6e6;
   color: var(--cink);
 }
-#dres::backdrop {
+#dres::backdrop,
+#dy::backdrop {
   background: #270519cc;
 }
-#dres h2 {
+#dres h2,
+#dy h2 {
   font-size: 23px;
   outline: 0;
 }
-#rl > div {
-  margin-top: 18px;
+#rl {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
 }
-#rl .row {
+#rl label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+#rl label span {
+  flex: 1;
+}
+#rl input {
+  flex: 0 0 84px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #cbb291;
+  color: var(--cink);
+}
+#rf .main {
+  width: 100%;
+  margin-top: 14px;
+}
+/* a más de una vaca: vaca a vaca o solo las vacas */
+#dres #rmo {
+  margin-top: 12px;
+}
+#dres #rmo button {
+  min-height: 44px;
+  background: none;
+  border-color: #cbb291;
+  color: var(--cink);
+  font-size: 15px;
+}
+#dres #rmo button[aria-pressed="true"] {
+  background: var(--cink);
+  border-color: var(--cink);
+  color: #ffd02e;
+}
+#rv {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8px 6px;
+  margin: 0 -8px;
+  table-layout: fixed;
+}
+#rv th {
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#rv thead td,
+#rv tbody th {
+  width: 26%;
+  text-align: left;
+}
+#rv input {
+  width: 100%;
+  min-height: 48px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  background: #fff;
+  border: 2px solid #cbb291;
+  color: var(--cink);
+  padding: 4px;
+}
+#rnt {
+  margin-top: 20px;
+  font-size: 14px;
+}
+#rn {
   margin-top: 8px;
   gap: 8px;
 }
-#rl button {
-  flex: 1 1 60px;
+#dres #rn button {
+  flex: 1 1 130px;
   background: none;
   border: 2px solid #cbb291;
+  color: var(--cink);
   font-weight: 700;
-  padding: 6px;
 }
-#rl button[aria-pressed="true"] {
+#dres #rn button[aria-pressed="true"] {
   background: var(--cink);
   color: #ffd02e;
   border-color: var(--cink);
+}
+/* el estilo general de form los pone en fila */
+#dy form,
+#rf {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+#yr {
+  font-weight: 500;
+  margin-top: 14px;
+}
+#dy .row {
+  margin-top: 16px;
+  gap: 8px;
+}
+#dy .row button {
+  flex: 1;
+}
+#dy .row button:not(.main) {
+  color: #fff;
 }
 #dres > .row button {
   flex: 1;
@@ -183,6 +280,10 @@
 }
 .pf .row {
   margin: 0;
+}
+#pfc {
+  margin: 0;
+  font-weight: 600;
 }
 #ff {
   display: flex;
@@ -647,28 +748,12 @@ dialog input {
 #hs {
   background: var(--bg);
 }
-.cj,
 #hs details {
   background: var(--deep);
   border-radius: 16px;
 }
-.cj {
-  padding: 18px;
-  max-width: 640px;
-}
-.cj h3 {
-  margin: 0 !important;
-}
-.cj p {
-  margin: 6px 0 0;
-}
-#huc:empty,
 #hme:empty {
   display: none;
-}
-#huc {
-  color: #ffd02e;
-  font-weight: 700;
 }
 #hs details {
   max-width: 640px;
@@ -713,47 +798,44 @@ dialog input {
 #hw .bn:not(.b1, .b2) {
   background: #fff6e6;
 }
+/* Visitas y firma: abajo del todo y en pequeño, sin darle importancia */
 #hct {
   text-align: center;
-  background: linear-gradient(160deg, #5c0a15, #2c0820);
+  background: var(--bg);
+  padding-top: 22px;
+  padding-bottom: 22px;
 }
 #hct h3 {
-  font:
-    400 22px/1.2 "Alfa Slab One",
-    Rockwell,
-    serif;
+  font-size: 13px;
+  font-weight: 700;
   margin: 0;
-  color: #ffd02e;
+  color: var(--soft);
 }
 #cti {
   font-weight: 700;
   color: #ffd02e !important;
 }
 #hct p {
-  font-size: 14px;
-  margin: 12px 0 0;
+  font-size: 12px;
+  margin: 6px 0 0;
   color: var(--soft);
 }
 .od {
   display: flex;
   justify-content: center;
-  gap: 6px;
-  margin: 16px auto 4px;
-  max-width: 420px;
+  gap: 4px;
+  margin: 8px auto 4px;
 }
 .od i {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 72px;
+  width: 24px;
   font:
-    400 clamp(30px, 11vw, 48px)/1 "Alfa Slab One",
+    400 16px/1 "Alfa Slab One",
     Rockwell,
     serif;
   text-align: center;
-  padding: 15px 0;
-  border-radius: 10px;
+  padding: 5px 0;
+  border-radius: 5px;
   color: #fff6e6;
   background: linear-gradient(#3a2226 0 49.5%, #12080a 49.5% 50.5%, #2a1215 50.5%);
-  border: 2px solid #ffd02e;
-  box-shadow: 0 3px 0 #0005;
+  border: 1px solid #ffd02e;
 }

@@ -1,15 +1,30 @@
 // Configurar una partida.
 
 const elige = () => Object.fromEntries(['m', 'j', 'v'].map((k) => [k, +$('df').elements['c' + k].value]));
+// Juegos o vacas a mitad de partida: se sigue con lo nuevo si no cambia nada de lo ya jugado.
+// Los puntos no: cambiarían dónde acabó cada juego.
+const sigueCon = (a, n) => {
+  if (n.m !== a.m || !libre.l.length) return false;
+  const x = cuenta(libre.l, a),
+    y = cuenta(libre.l, n);
+  return (
+    (n.j === a.j || a.v === 1 || x.vs[0] + x.vs[1] === 0) &&
+    y.todo.length === x.todo.length &&
+    y.p.join() === x.p.join()
+  );
+};
 const resumen = () => {
   const e = elige(),
     a = reglas('libre'),
     igual = ['m', 'j', 'v'].every((k) => e[k] === a[k]),
-    otra = cuenta(libre.l, a).win != null && (!igual || otros());
+    sigueR = !igual && sigueCon(a, e),
+    otra = cuenta(libre.l, a).win != null && ((!igual && !sigueR) || otros());
   $('dr').textContent = frase(e);
   $('da').textContent = otra
     ? 'La partida terminada se queda guardada y esta será nueva.'
-    : 'Al cambiar esto, la partida empieza de cero.';
+    : sigueR
+      ? 'La partida sigue como va, con esto nuevo.'
+      : 'Al cambiar esto, la partida empieza de cero.';
   $('da').hidden = !otra && (!libre.l.length || igual);
 };
 // Cambiar la gente de una partida terminada y guardada es empezar otra, no reescribir aquella
@@ -18,7 +33,16 @@ const otros = () => {
   return a.some(Boolean) && QS.some((q, i) => $(q).value !== (a[i] || ''));
 };
 const QS = ['q00', 'q01', 'q10', 'q11'];
+// Partida rápida: no hay gente guardada, así que en vez de elegir se escriben los nombres
+if (RAPIDA)
+  QS.forEach((q) => {
+    const i = Object.assign(document.createElement('input'), { id: q, maxLength: 24, placeholder: 'Nombre' });
+    i.autocomplete = 'off';
+    i.setAttribute('aria-label', $(q).getAttribute('aria-label'));
+    $(q).replaceWith(i);
+  });
 const listaQ = (v) => {
+  if (RAPIDA) return QS.forEach((q, i) => ($(q).value = v[i] || ''));
   const ns = [...new Set([...gente(), ...v.filter(Boolean)])].sort((a, b) => a.localeCompare(b, 'es'));
   QS.forEach((q, i) => {
     $(q).innerHTML =
@@ -67,7 +91,13 @@ const aviso = (t) => {
   $('dq').className = t ? 'mal' : '';
   $('dq').textContent =
     t ||
-    (gente().length < 4
+    (RAPIDA
+      ? 'Los nombres son opcionales. No se guarda nada.'
+      : GID
+      ? gente().length < 4
+        ? 'Hacen falta 4 jugadores en el grupo. Añádelos en Jugar online.'
+        : 'Rellénalo todo: la partida se guarda en el historial del grupo.'
+      : gente().length < 4
       ? 'Para elegir parejas, crea antes a la gente en Torneo. En blanco, es solo el marcador.'
       : 'Rellénalo todo para que se guarde. En blanco, es solo el marcador.');
 };
@@ -79,6 +109,7 @@ $('df').addEventListener('change', (e) => {
   aviso(repe() ? 'Has puesto a la misma persona dos veces.' : '');
 });
 on('dx', () => $('dn').close());
+on('mcf', () => nombres());
 $('df').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (repe()) {
@@ -89,7 +120,7 @@ $('df').addEventListener('submit', async (e) => {
     ci = $('dlu').value.trim(),
     qs = QS.map((q) => $(q).value);
   // todo en blanco (o solo lo que ya venía sugerido): marcador a secas, no se guarda
-  if (!qs.some(Boolean) && t === ($('dno').dataset.p || '') && ci === ($('dlu').dataset.p || '') && !sigue) {
+  if (!GID && !qs.some(Boolean) && t === ($('dno').dataset.p || '') && ci === ($('dlu').dataset.p || '') && !sigue) {
     const n = elige(),
       a = reglas('libre');
     $('dn').close();
@@ -99,25 +130,28 @@ $('df').addEventListener('submit', async (e) => {
       delete x.lu;
       delete x.q;
       if (['m', 'j', 'v'].some((k) => n[k] !== a[k])) {
+        const sigueR = sigueCon(a, n);
         x.c = n;
-        x.l = [];
-        x.n = mano();
-        x.id = null;
+        if (!sigueR) {
+          x.l = [];
+          x.n = mano();
+          x.id = null;
+        }
       }
     });
     return;
   }
-  if (falta(['dno', !t], ['dlu', !ci], ...QS.map((q, i) => [q, !qs[i]]))) {
+  if (!RAPIDA && falta(['dno', !t], ['dlu', !ci], ...QS.map((q, i) => [q, !qs[i]]))) {
     $('dqe').textContent = ROJO;
     $('df').querySelector('.falta').scrollIntoView({ block: 'center' });
     return;
   }
   if (e.target.dataset.va) return;
   e.target.dataset.va = 1;
-  const lu = await ciD.mira();
+  const lu = RAPIDA ? null : await ciD.mira();
   delete e.target.dataset.va;
   if (!$('dn').open) return;
-  if (!lu) {
+  if (!lu && !RAPIDA) {
     falta(['dlu', true]);
     $('dqe').textContent = 'Revisa la ciudad.';
     $('dlu').scrollIntoView({ block: 'center' });
@@ -127,7 +161,9 @@ $('df').addEventListener('submit', async (e) => {
   const v = QS.map((q) => $(q).value),
     n = elige(),
     a = reglas('libre'),
-    otra = (cuenta(libre.l, a).win != null && otros()) || ['m', 'j', 'v'].some((k) => n[k] !== a[k]);
+    cambia = ['m', 'j', 'v'].some((k) => n[k] !== a[k]),
+    sigueR = cambia && sigueCon(a, n),
+    otra = (cuenta(libre.l, a).win != null && otros()) || (cambia && !sigueR);
   $('dn').close();
   cur = 'libre';
   anota((x) => {
@@ -140,7 +176,7 @@ $('df').addEventListener('submit', async (e) => {
       x.l = [];
       x.n = mano();
       x.id = null;
-    }
+    } else if (sigueR) x.c = n;
   });
   if (sigue) ver('marcador');
 });
@@ -160,4 +196,4 @@ if (document.fullscreenEnabled) {
     () => ($('mf').textContent = document.fullscreenElement ? 'Salir de completa' : 'Pantalla completa'),
   );
 }
-libre = saneaL(lee('mus-suelto'));
+libre = saneaL(lee(KS));

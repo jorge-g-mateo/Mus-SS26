@@ -123,6 +123,8 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !$('vmarcador').hidden) enciende();
 }); // al volver de otra app, el móvil suelta la pantalla
 const ver = (v, cuadro) => {
+  // se sale del torneo de otro que se estaba mirando (js/grupo.js), salvo para jugar la partida que lleva este móvil
+  if (MIRA && cuadro !== 'mira' && !(v === 'marcador' && JG?.t === MIRA)) deja();
   if (v === 'senas' || v === 'jugar') {
     trozo('normas', v);
     v = 'normas';
@@ -133,14 +135,12 @@ const ver = (v, cuadro) => {
   document
     .querySelectorAll('nav a')
     .forEach((a) =>
-      a.hash === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'),
+      a.hash === '#' + (GID && v === 'partida' ? 'torneo' : v) // en un grupo, la partida se abre desde Jugar
+        ? a.setAttribute('aria-current', 'page')
+        : a.removeAttribute('aria-current'),
     );
-  if (!window.MUS && location.hash !== '#' + v && (location.hash || v !== 'torneo'))
-    try {
-      history.replaceState(null, '', '#' + v);
-    } catch (e) {}
   if (v === 'torneo') {
-    tv = cuadro === 'crear' ? 'crear' : cuadro ? 'cuadro' : 'inicio';
+    tv = cuadro === 'crear' ? 'crear' : cuadro === 'previa' ? 'previa' : cuadro ? 'cuadro' : 'inicio';
     render();
   }
   antesP = {};
@@ -154,10 +154,11 @@ const ver = (v, cuadro) => {
     luz?.release?.();
     luz = null;
   }
+  if (GID) escucha(); // el torneo en directo, solo mientras se ve su pantalla
 };
 document.querySelector('nav').addEventListener('click', (e) => {
   const a = e.target.closest('a');
-  if (a) {
+  if (a?.hash) {
     e.preventDefault();
     const v = a.hash.slice(1),
       c = v === 'torneo' && tv === 'crear';
@@ -223,9 +224,11 @@ const vacio = () => {
   delete S.fg;
   delete S.tp;
   S.players.forEach((p) => (p.on = false));
+  if (RAPIDA) S.players = []; // en la partida rápida, cada torneo con sus nombres
 };
 let salir = 0;
 on('tnew', () => {
+  if (GID) return ver('torneo', 'previa'); // en un grupo, como en Jugar rápido: la vista previa y sus botones
   const d = S.draw,
     medias = d && win(rounds() - 1, 0) == null;
   if (!ready) return;
@@ -246,7 +249,11 @@ on('tnew', () => {
 });
 on('ihb', () => ver('torneo', true));
 on('tvo', () => {
-  if (tv === 'crear') {
+  // en un grupo: de crear o del cuadro, a la vista previa; de ahí, a la pantalla del grupo
+  if (MIRA) return ver('torneo');
+  if (GID) return ver('torneo', ['crear', 'cuadro'].includes(tv) ? 'previa' : undefined);
+  // en el torneo suelto, Volver no borra: lo configurado se queda para la vista previa
+  if (tv === 'crear' && !RAPIDA) {
     if (S.pairs.length && Date.now() - salir > 5000) {
       salir = Date.now();
       $('tvo').textContent = '¿Salir y perderlo?';
@@ -270,11 +277,11 @@ on('igl', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   quien = b.dataset.n;
-  $('quh').textContent = quien;
+  $('quh').innerHTML = esc(quien) + (conCuenta(quien) ? VF : '');
   $('quf').innerHTML = retratos([quien]);
   $('dqu').showModal();
 });
-on('iper', () => perfil(null));
+on('iper', () => (GID ? ver('partida') : perfil(null))); // en un grupo es «Crear partida»
 on('redo', () => ask(true));
 on('redoNo', () => ask(false));
 on('redoYes', () => {
@@ -293,5 +300,4 @@ const local = (t) => {
     navigator.storage?.persist?.()?.catch?.(() => {});
   } catch (e) {}
 };
-S = window.MUS;
 local('');

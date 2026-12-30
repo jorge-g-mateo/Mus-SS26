@@ -1,0 +1,584 @@
+/* Pantalla inicial y partida rápida. El resto lo comparte con la pantalla del torneo. */
+
+#vinicio {
+  display: none;
+}
+.ini #vinicio {
+  display: block;
+}
+.ini :is(#vtorneo, nav) {
+  display: none !important;
+}
+.ini body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+#vinicio header p {
+  padding-bottom: 26px;
+}
+#lra .g a,
+#lyo a,
+#lrn {
+  text-decoration: none;
+}
+#lra .g {
+  margin: 16px 0 12px;
+}
+#lrn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 620px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--ink);
+  font-weight: 500;
+}
+#lmi .row button {
+  flex: 1 1 auto;
+  max-width: 460px;
+}
+
+/* Partida rápida: sin historial, sin perfiles y sin sitio; los nombres se escriben */
+#pla,
+#ple {
+  display: none;
+}
+.rap #pla {
+  display: flex;
+}
+.rap #ple {
+  display: block;
+  font-weight: 700;
+}
+#pla input {
+  flex: 1 1 160px;
+  max-width: 320px;
+  background: #fff6e6;
+  color: var(--cink);
+  border: 2px solid var(--line);
+  padding: 8px 12px;
+}
+.rap #dn .pq input {
+  /* deshace lo que esconde los botones de puntos, que también son input dentro de un fieldset */
+  position: static;
+  opacity: 1;
+  height: auto;
+  cursor: text;
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--cink);
+  background: #fff6e6;
+  color: var(--cink);
+  padding: 6px 10px;
+}
+.rap :is(nav a[href="#historial"], #iul, #quv, #todos, #iper, #iga, #tc > p, #tc .lu, #tlus, #dn .lu, #dlus),
+.rap #tc label:has(#tnom) {
+  display: none !important;
+}
+.rap #tc .g {
+  grid-template-columns: 120px;
+}
+.rap #pvs h3 button {
+  all: unset;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rap #pvs h3 button:focus-visible {
+  outline: 2px solid #ffd02e;
+}
+.rap #pvs .rt {
+  cursor: pointer;
+}
+/* Torneo suelto: con el mismo aire que la partida suelta, sin la cabecera grande */
+#tsu {
+  display: none;
+}
+.rap #tsu {
+  display: block;
+  background: var(--bg);
+  padding-bottom: 0;
+}
+.rap #vtorneo > header {
+  display: none;
+}
+/* Torneo suelto: la vista previa y los botones, como en la partida suelta */
+.rap :is(#ihoy, #icr) {
+  display: none !important;
+}
+.rap #tsu {
+  padding-bottom: 28px;
+}
+#tvs > :first-child {
+  margin-top: 16px;
+}
+.tvr {
+  font-weight: 700;
+  color: #ffd02e;
+  margin-top: 18px;
+}
+.tvc {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 22px 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #d8283b, #8d0f20);
+}
+.tvc .rt {
+  --z: 84px;
+}
+.tvc > span {
+  font:
+    400 22px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+  margin-top: 12px;
+}
+.tvc > b {
+  font:
+    400 26px/1.15 "Alfa Slab One",
+    Rockwell,
+    serif;
+  overflow-wrap: anywhere;
+}
+.tvc > small {
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 6px;
+}
+/* Sin configurar: cuadro de ejemplo con el trofeo en medio */
+.tbk {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 18px auto 0;
+  font-family: Rubik, sans-serif;
+}
+.tbk rect {
+  fill: var(--deep);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.tbk text {
+  fill: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+.tbk .tbe {
+  fill: var(--soft);
+  font-size: 12px;
+  text-anchor: middle;
+}
+.tbk .tb1 {
+  fill: #ffd8a0;
+}
+.tbk .tb2 {
+  fill: #ffd02e;
+  stroke: var(--deep);
+  stroke-width: 2;
+}
+.tbk .tbl {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.tbk .tbp {
+  fill: #ffd02e1f;
+  stroke: #ffd02e;
+  stroke-width: 2;
+}
+.tbk .tbc {
+  fill: none;
+  stroke: #ffd02e;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tbk .tbf {
+  fill: #ffd02e;
+  font: 400 15px "Alfa Slab One", Rockwell, serif;
+  text-anchor: middle;
+}
+/* Configurado: las rondas en orden; entre una y otra, una flecha que dice quién pasa */
+.flu {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  max-width: 460px;
+}
+.flu > li:not(.fla) {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+}
+.flu > li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+.flu b {
+  font:
+    400 17px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+}
+.flu li > div > span {
+  margin-left: auto;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.flc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 2px;
+}
+/* cada partida, un cuadradito con las dos parejas */
+.flc i {
+  width: 30px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line);
+  background:
+    radial-gradient(circle at 32% 50%, #ffd8a0 4px, transparent 4.5px),
+    radial-gradient(circle at 68% 50%, #ffd02e 4px, transparent 4.5px);
+}
+.flc .flg {
+  width: auto;
+  height: auto;
+  background: var(--bg);
+  padding: 4px 10px;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.flc .flg b {
+  display: block;
+  font-size: 18px;
+}
+.flu .fla {
+  position: relative;
+  padding: 8px 0 10px 44px;
+  min-height: 34px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.flu .fla::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 3px;
+  bottom: 5px;
+  border-left: 2px solid var(--soft);
+}
+.flu .fla::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--soft);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.flu > .flf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-color: #ffd02e;
+}
+.flf > div {
+  flex: 1;
+}
+.flf small {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--soft);
+}
+/* la misma copa que en el cuadro de ejemplo */
+.cop {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #ffd02e;
+  background: #ffd02e1f;
+}
+.cop svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #ffd02e;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flb span {
+  font:
+    400 22px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+}
+#tvs .pun {
+  margin-top: 18px;
+}
+.tvf {
+  margin-top: 12px;
+}
+/* Empezado, en grupos: cada grupo con sus parejas en el orden en que van */
+.tgr {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.tgr > div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--deep);
+  padding: 10px 12px 12px;
+}
+.tgr h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font:
+    400 17px/1.2 "Alfa Slab One",
+    Rockwell,
+    serif;
+  color: #ffd02e;
+}
+.tgr h3 small {
+  font: 500 13px Rubik, sans-serif;
+  color: var(--soft);
+}
+.tgr ol {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+}
+.tgr li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.tgr .rt {
+  --z: 26px;
+}
+.tgr li span {
+  flex: 1 1 60px;
+}
+.tgr li small {
+  flex-basis: 100%;
+  padding-left: 46px;
+  font-size: 12px;
+  color: var(--soft);
+}
+/* Empezado, en la eliminatoria: la ronda en la que van, como un trozo del cuadro */
+.tbr {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 12px 30px;
+  margin-top: 8px;
+}
+.tm {
+  position: relative;
+  margin-right: 24px;
+  background: var(--card);
+  color: var(--cink);
+  border-radius: 10px;
+}
+.tm > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.tm > div + div {
+  border-top: 1px solid #dcc9b0;
+}
+.tm .rt {
+  --z: 28px;
+}
+.tm .w {
+  background: #ffd02e;
+  font-weight: 700;
+}
+.tm > .w:first-child {
+  border-radius: 10px 10px 0 0;
+}
+.tm > .w:last-child {
+  border-radius: 0 0 10px 10px;
+}
+.tm .l {
+  color: #806a62;
+  text-decoration: line-through;
+}
+.tm::before,
+.tm::after {
+  content: "";
+  position: absolute;
+  border: solid var(--line);
+}
+.tm::before {
+  right: -14px;
+  top: 25%;
+  bottom: 25%;
+  width: 12px;
+  border-width: 2px 2px 2px 0;
+  border-radius: 0 6px 6px 0;
+}
+.tm::after {
+  right: -24px;
+  top: 50%;
+  width: 10px;
+  border-width: 2px 0 0;
+}
+/* Iconos de la pantalla inicial y del marcador */
+h2 .ic {
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.1em;
+  margin-right: 10px;
+  fill: none;
+  stroke: #ffd02e;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#lra h2 .ic {
+  fill: #ffd02e;
+  stroke: none;
+}
+#mcf svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* deslizar hacia abajo actualiza (en un grupo, en Jugar, y en Jugar online; js/grupo.js): sin recargar la página
+   como hace el navegador */
+html:is(.grp, .cta) {
+  overscroll-behavior-y: contain;
+}
+/* la pestaña del grupo, con su nombre: si no cabe, con «…» */
+.grp nav a {
+  min-width: 0;
+}
+#ngf {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+#ngf:not([hidden]) + svg {
+  display: none;
+}
+#ngr {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* En un grupo (?g=<id>): la gente la lleva el admin en Jugar online.
+   Abajo, Inicio, Grupos, Jugar e Historial: la partida se abre con «Crear partida» y las normas están en la inicial */
+.grp :is(#gcr, #gge, #que, #pfb),
+.grp #hs details:has(#gcr),
+.grp nav a:is([href="#partida"], [href="#normas"]) {
+  display: none !important;
+}
+/* «Crear partida»: con Volver arriba, como el torneo; fuera de un grupo la partida es una pestaña */
+#vpartida > .tb {
+  display: none;
+}
+.grp #vpartida > .tb {
+  display: flex;
+}
+/* «Crear torneo» lleva a la vista previa del torneo, como en Jugar rápido */
+.grp #vtorneo[data-s="previa"] :is(header, #bote, #cuadro, #setup, #tc, #go, #pas, #ihoy, #iot, #icr, #iul, #iga) {
+  display: none !important;
+}
+.grp #vtorneo[data-s="previa"] #tsu {
+  display: block;
+  background: var(--bg);
+  padding-bottom: 28px;
+}
+
+/* El torneo de otro del grupo: se mira y, con «Jugar esta partida», se coge una (js/grupo.js) */
+#tmi,
+.mira #cuadro > .row,
+.mira #cuadro .pun,
+.mira .jj [data-j]:not(.ac) {
+  display: none;
+}
+.mira #tmi {
+  display: block;
+  font-weight: 700;
+  margin-top: 14px;
+}
+.mira :is(#br, #fgl) button:not(.ac) {
+  pointer-events: none;
+}
+
+/* La firma: un bocadillo del tigre mientras se mantiene el dedo encima, justo por encima del dedo */
+#ltg {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#hfm {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff6e6;
+  color: var(--cink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 28px));
+  box-shadow: 0 4px 14px #0006;
+  pointer-events: none;
+}
+#hfm::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  margin-left: -7px;
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top-color: #fff6e6;
+}
+

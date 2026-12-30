@@ -58,7 +58,8 @@ const cuenta = (log, c = TOR) => {
   }
   return { g, vs, p, hist, win, fin, todo, od, lan };
 };
-const reglas = (k) => (k === 'libre' ? { ...TOR, ...libre.c } : { ...TOR, ...S.cfg });
+// En el torneo, las del torneo; semifinales, final y tercer puesto pueden llevar las suyas (draw.c)
+const reglas = (k) => (k === 'libre' ? { ...TOR, ...libre.c } : { ...TOR, ...S.cfg, ...S.draw?.c?.[k] });
 const frase = (e) => {
   const pl = (n, t) => n + ' ' + t + (n > 1 ? 's' : '');
   return (
@@ -121,40 +122,80 @@ const pisa = (k) => {
 const corta = (k) => {
   if (k[0] === 'g') return;
   let [r, m] = k.split('_').map(Number);
-  if (r < rounds() - 1) for (const o of ['w', 'r', 'm']) delete S.draw[o]?.t_0;
+  if (r < rounds() - 1) for (const o of ['w', 'r', 'm', 'e']) delete S.draw[o]?.t_0;
   while (++r < rounds()) {
     m >>= 1;
-    for (const o of ['w', 'r', 'm']) delete S.draw[o]?.[r + '_' + m];
+    for (const o of ['w', 'r', 'm', 'e']) delete S.draw[o]?.[r + '_' + m];
   }
 };
 let kr = null,
   segR = null,
-  segM = false;
+  segM = false,
+  modoR = 'v';
+// Cómo quedaron, a mano. Se escribe el marcador: con muchos juegos, un botón por resultado serían demasiados.
+// A más de una vaca, vaca a vaca con sus juegos, o solo las vacas.
+const pintaR = () => {
+  const q = partida(kr),
+    R = reglas(kr),
+    vv = R.v > 1 && modoR === 'v',
+    n = R.v > 1 ? R.v : R.j,
+    ya = tanteo(kr, R),
+    x = S.draw.r?.[kr];
+  $('rw').textContent = '';
+  $('rmo').hidden = R.v < 2;
+  $('rmo')
+    .querySelectorAll('button')
+    .forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === (vv ? 'v' : 't')));
+  $('rs').textContent = vv
+    ? 'Los juegos de cada vaca: la gana quien llegue a ' + R.j + '. La partida, a ' + R.v + ' vacas.'
+    : (R.v > 1 ? 'En vacas' : 'En juegos') + '. Gana la que llegue a ' + n + '.';
+  $('rl').innerHTML = vv
+    ? `<table id="rv"><thead><tr><td></td>${q.t.map((y) => `<th scope="col">${esc(pn(y))}</th>`).join('')}</tr></thead><tbody>` +
+      [...Array(2 * R.v - 1).keys()]
+        .map(
+          (i) =>
+            `<tr><th scope="row">${i + 1}.ª vaca</th>${q.t.map((y, j) => `<td><input type="number" inputmode="numeric" min="0" max="${R.j}" aria-label="${i + 1}.ª vaca, ${esc(pn(y))}" value="${x?.v?.[i]?.[j] ?? ''}" /></td>`).join('')}</tr>`,
+        )
+        .join('') +
+      '</tbody></table>'
+    : q.t
+        .map(
+          (y, i) =>
+            `<label><span>${esc(pn(y))}</span><input type="number" inputmode="numeric" min="0" max="${n}" data-x="${y}" value="${ya ? ya[i] : ''}" /></label>`,
+        )
+        .join('');
+};
 const resultado = (k) => {
   kr = k;
   segR = null;
-  $('rw').textContent = '';
   const q = partida(k),
-    R = reglas(k),
-    n = R.v > 1 ? R.v : R.j,
-    ya = tanteo(k, R),
     w = S.draw.w[k];
-  $('rt').textContent = '¿Cómo quedaron en ' + (R.v > 1 ? 'vacas' : 'juegos') + '?';
-  $('rl').innerHTML = q.t
+  // vaca a vaca, salvo si ya está apuntado solo con las vacas o salió del marcador
+  modoR = tanteo(k, reglas(k)) && !S.draw.r?.[k]?.v ? 't' : 'v';
+  pintaR();
+  $('rn').innerHTML = q.t
     .map(
-      (x, i) =>
-        `<div><b>Gana ${esc(pn(x))}</b><div class="row">${[...Array(n).keys()].map((l) => `<button type="button" data-w="${x}" data-l="${l}" aria-pressed="${w === x && !!ya && ya[1 - i] === l}">${n}-${l}</button>`).join('')}<button type="button" data-w="${x}" data-l="" aria-pressed="${w === x && !ya}">No lo sé</button></div></div>`,
+      (x) =>
+        `<button type="button" data-w="${x}" aria-pressed="${w === x && !tanteo(k, reglas(k))}">${esc(pn(x))}</button>`,
     )
     .join('');
   $('rq').hidden = w == null;
   $('dres').showModal();
 };
-const ponRes = (w, l) => {
+on('rmo', (e) => {
+  const m = e.target.closest('button')?.dataset.m;
+  if (m) {
+    modoR = m;
+    pintaR();
+  }
+});
+const ponRes = (w, l, vs) => {
   const k = kr,
-    v = S.draw.w[k];
+    v = S.draw.w[k],
+    sg = w + ':' + l + ':' + (vs || '');
   const gg = k[0] === 'g';
-  if (v != null && (gg || w !== v) && pisa(k) && segR !== w + ':' + l) {
-    segR = w + ':' + l;
+  if (v != null && (gg || w !== v) && pisa(k) && segR !== sg) {
+    segR = sg;
     $('rw').textContent = gg
       ? 'La eliminatoria ya ha empezado. Si con esto cambian los cruces, se borrará. Toca otra vez para seguir.'
       : 'Cambia quien pasa de ronda y se borrará lo jugado después. Toca otra vez para seguir.';
@@ -163,20 +204,63 @@ const ponRes = (w, l) => {
   $('dres').close();
   change(() => {
     if (v != null && w !== v) corta(k);
+    delete S.draw.e?.[k]; // si la cerró otro móvil del grupo, ahora la corrige quien organiza
     delete S.draw.m?.[k];
     S.draw.r = S.draw.r || {};
     delete S.draw.r[k];
     if (w == null) delete S.draw.w[k];
     else {
       S.draw.w[k] = w;
-      if (l != null) S.draw.r[k] = { w, l };
+      if (l != null) S.draw.r[k] = { w, l, ...(vs && { v: vs }) };
     }
     limpia();
   });
 };
-on('rl', (e) => {
+// Vaca a vaca: en orden y sin huecos; en cada una, una llega a los juegos y la otra no; y hasta que alguien gana la partida
+const vacasR = (f, R) => {
+  const u = f.map((v) => v.some((x) => x != null)).lastIndexOf(true),
+    vs = [0, 0];
+  if (u < 0) return 'Apunta los juegos de cada vaca.';
+  for (let i = 0; i <= u; i++) {
+    const v = f[i],
+      g = v.indexOf(R.j);
+    if (v.some((x) => x == null)) return 'Apunta los juegos de las dos parejas en cada vaca, en orden.';
+    if (g < 0 || !Number.isInteger(v[1 - g]) || v[1 - g] < 0 || v[1 - g] >= R.j)
+      return 'En cada vaca, una tiene que llegar a ' + R.j + ' juegos y la otra quedarse por debajo.';
+    if (Math.max(...vs) === R.v) return 'Sobra la ' + (i + 1) + '.ª vaca: la partida ya estaba ganada.';
+    vs[g]++;
+  }
+  return Math.max(...vs) < R.v ? 'Faltan vacas: ninguna pareja ha llegado a ' + R.v + '.' : vs;
+};
+$('rf').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const R = reglas(kr),
+    q = partida(kr);
+  if (R.v > 1 && modoR === 'v') {
+    const f = [...$('rl').querySelectorAll('tbody tr')].map((tr) =>
+        [...tr.querySelectorAll('input')].map((i) => (i.value.trim() === '' ? null : +i.value)),
+      ),
+      vs = vacasR(f, R);
+    if (typeof vs === 'string') return ($('rw').textContent = vs);
+    const g = vs.indexOf(R.v);
+    return ponRes(q.t[g], vs[1 - g], f.slice(0, vs[0] + vs[1]));
+  }
+  const n = R.v > 1 ? R.v : R.j,
+    is = [...$('rl').querySelectorAll('input')],
+    v = is.map((i) => (i.value.trim() === '' ? NaN : +i.value)),
+    g = v.indexOf(n),
+    l = v[1 - g];
+  if (v.some(isNaN) || g < 0 || !Number.isInteger(l) || l < 0 || l >= n) {
+    $('rw').textContent = v.some(isNaN)
+      ? 'Escribe cuánto hizo cada pareja.'
+      : 'Una tiene que llegar a ' + n + ' y la otra quedarse por debajo.';
+    return;
+  }
+  ponRes(+is[g].dataset.x, l);
+});
+on('rn', (e) => {
   const b = e.target.closest('button');
-  if (b) ponRes(+b.dataset.w, b.dataset.l === '' ? null : +b.dataset.l);
+  if (b) ponRes(+b.dataset.w, null);
 });
 on('rq', () => ponRes(null));
 on('rx', () => $('dres').close());
@@ -188,6 +272,7 @@ const limpia = () => {
   }
   if (S.draw.w.t_0 != null && !partida('t_0')?.t.includes(S.draw.w.t_0)) delete S.draw.w.t_0;
   for (const [k, x] of Object.entries(S.draw.r || {})) if (S.draw.w[k] !== x.w) delete S.draw.r[k];
+  for (const k of Object.keys(S.draw.e || {})) if (S.draw.w[k] == null) delete S.draw.e[k];
   for (const [k, x] of Object.entries(S.draw.m || {})) {
     const q = partida(k);
     if (!q || q.t[0] !== x.a || q.t[1] !== x.b) delete S.draw.m[k];
@@ -202,7 +287,8 @@ const anota = (fn) => {
     if (cuenta(libre.l, reglas(cur)).fin && libre.l.length > largo) libre.n = mano();
     libre.id = libre.id || 's' + Date.now();
     archivaSuelta();
-    mete('mus-suelto', libre);
+    mete(KS, libre);
+    if (GID) sSync(); // en un grupo, cómo va, para que la vean los demás
     tablero();
     partidaV();
     return;

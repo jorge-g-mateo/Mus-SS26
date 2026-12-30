@@ -1,8 +1,16 @@
-/* Normas y señas. */
+/* Normas y señas: las tres pestañas como «Cómo se juega», en claro para leer bien; tarjetas blancas con el título en rojo */
 
-#normas {
-  background: #fff6e6;
+#vnormas > section {
+  background: var(--card);
   color: var(--cink);
+}
+#big > div,
+#pec article,
+#senas ul li,
+#senas .nt {
+  background: #fff;
+  border: 1px solid #ead8bd;
+  box-shadow: 0 2px 0 #ead8bd;
 }
 #big {
   display: grid;
@@ -10,11 +18,10 @@
   gap: 10px;
   margin-top: 16px;
 }
-#big div {
+#big > div {
   padding: 16px 18px;
   font-size: 17px;
   border-radius: 9px;
-  color: #fff;
   font-weight: 500;
 }
 #big b {
@@ -24,6 +31,7 @@
     Rockwell,
     serif;
   margin-bottom: 4px;
+  color: #a81522;
 }
 #pec {
   display: grid;
@@ -34,7 +42,9 @@
 #pec article {
   border-radius: 12px;
   padding: 18px;
-  color: #fff;
+}
+#pec h3 {
+  color: #a81522;
 }
 #pec h3,
 #jugar h3 {
@@ -74,6 +84,7 @@
   width: 70px;
   font-size: 20px;
   background: #ffd02e;
+  color: var(--cink);
 }
 #normas #big .np {
   padding: 0;
@@ -89,8 +100,8 @@
     400 24px/1 "Alfa Slab One",
     Rockwell,
     serif;
-  background: #fff6e6;
-  color: var(--cink);
+  background: var(--cink);
+  color: var(--card);
   width: 44px;
   height: 62px;
   border-radius: 6px;
@@ -98,9 +109,6 @@
   place-items: center;
 }
 
-#rep {
-  background: var(--verde);
-}
 #rep .g {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -171,9 +179,6 @@
   display: none;
 }
 
-#senas {
-  background: var(--azul);
-}
 #senas ul {
   list-style: none;
   padding: 0;
@@ -196,14 +201,13 @@
   margin-bottom: 4px;
 }
 #senas .nt {
-  border: 2px solid #ffd02e;
   border-radius: 10px;
   padding: 12px 16px;
   margin-top: 16px;
   max-width: none;
 }
 #senas .nt b {
-  color: #ffd02e;
+  color: #a81522;
 }
 #senas .sl {
   margin: 14px 0 0;
@@ -218,8 +222,6 @@
   font-size: inherit;
 }
 #senas ul li {
-  background: #fff6e6;
-  color: var(--cink);
   border-radius: 10px;
   padding: 14px 10px;
   text-align: center;
@@ -255,10 +257,6 @@
   color: #a81522;
 }
 
-#jugar {
-  background: #ffdf94;
-  color: var(--cink);
-}
 #jugar .g {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
@@ -301,13 +299,21 @@
   padding-right: 0;
   font-weight: 700;
 }
-#jugar dl {
-  margin: 10px 0 0;
+/* Títulos más grandes y una línea entre cada cosa, para que no vaya todo seguido */
+#vnormas > section > h2 {
+  font-size: clamp(28px, 7.6vw, 38px);
 }
-#jugar dt {
-  font-weight: 700;
-  margin-top: 9px;
+#vnormas > section + section {
+  border-top: 2px solid #e2cba6;
 }
-#jugar dd {
-  margin: 0;
+#normas .sb {
+  border-top: 1px solid #e2cba6;
+  padding-top: 20px;
+}
+#jugar .g {
+  gap: 0 44px;
+}
+#jugar .g > div {
+  border-top: 1px solid #e2cba6;
+  padding: 18px 0 22px;
 }

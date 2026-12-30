@@ -1,0 +1,432 @@
+/* «Jugar online» (en el código, «Mi cuenta»): entrar, crear la cuenta, verificar el correo y el perfil. Con el estilo de la pantalla inicial. */
+
+#vcuenta {
+  display: none;
+}
+.cta #vcuenta {
+  display: block;
+}
+.cta :is(body > nav, #vinicio, #vtorneo, #vpartida, #vhistorial, #vnormas, #vmarcador) {
+  display: none !important;
+}
+/* Cada momento enseña lo suyo */
+#vcuenta > section {
+  display: none;
+  background: var(--bg);
+}
+#vcuenta[data-s="carga"] #cca,
+#vcuenta[data-s="error"] #cer,
+#vcuenta[data-s="fuera"] #cen,
+#vcuenta[data-s="verifica"] #cve,
+#vcuenta[data-s="perfil"] #cpe,
+#vcuenta[data-s="dentro"] :is(#cyo, #ces, #ccu),
+#vcuenta[data-s="grupos"] #cgr,
+#vcuenta[data-s="nuevo"] #cnu,
+#vcuenta[data-s="busca"] #cbu,
+#vcuenta[data-s="grupo"] #cgp,
+#vcuenta[data-s="editag"] #cge,
+#vcuenta:is([data-s="persona"], [data-s="invita"]) #cqp,
+#vcuenta[data-s="amigos"] #cfr {
+  display: block;
+}
+#vcuenta #ces {
+  background: var(--deep);
+}
+/* Las pestañas de abajo y Actualizar, solo con la sesión iniciada */
+#cnav,
+#cga {
+  display: none;
+}
+#vcuenta:not([data-s="carga"], [data-s="error"], [data-s="fuera"], [data-s="verifica"], [data-s="perfil"]) #cnav {
+  display: flex;
+}
+#vcuenta:is([data-s="dentro"], [data-s="grupos"], [data-s="grupo"], [data-s="persona"], [data-s="amigos"]) #cga {
+  display: block;
+}
+#cga {
+  margin-left: auto;
+  padding: 8px 10px;
+}
+/* en el móvil se actualiza deslizando hacia abajo (js/grupo.js); el botón, solo en el ordenador */
+@media (pointer: coarse) {
+  #vcuenta[data-s] #cga {
+    display: none;
+  }
+}
+#cga svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#cnav a {
+  position: relative;
+}
+/* cuántos avisos hay en esa pestaña */
+.nb {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 8px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ffd02e;
+  color: var(--cink);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 700;
+}
+/* el grupo: «Jugadores» con sus botones al lado */
+.cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+}
+.cab h3 {
+  margin: 0 !important;
+}
+#cgpb {
+  display: flex;
+  gap: 8px;
+}
+#cgpb button {
+  min-height: 38px;
+  padding: 4px 14px;
+}
+#cgpd {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#cgpd:empty,
+#cgpi:empty {
+  display: none;
+}
+/* verificado: el jugador tiene su cuenta unida */
+.vf {
+  width: 18px;
+  height: 18px;
+  margin-left: 6px;
+  vertical-align: -2px;
+}
+.vf circle {
+  fill: var(--gold);
+}
+.vf path {
+  fill: none;
+  stroke: var(--cink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#vcuenta h3 {
+  margin: 24px 0 0;
+  font-size: 19px;
+}
+
+/* Listas de grupos, gente y avisos: tarjetas claras, como en la pantalla inicial */
+.lis {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.lis:empty {
+  display: none;
+}
+.it {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  width: 100%;
+  text-align: left;
+  background: #fff6e6;
+  color: var(--cink);
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  --z: 46px;
+}
+.it > span {
+  flex: 1;
+  min-width: 0;
+}
+.it b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.it small {
+  display: block;
+  font-size: 14px;
+  color: #6b4a40;
+}
+.it small:empty {
+  display: none;
+}
+/* tocando la cara y el nombre se ve el perfil */
+.ver {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+}
+.ver > span {
+  flex: 1;
+  min-width: 0;
+}
+.ver::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border: solid #6b4a40;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.cyp small:empty {
+  display: none;
+}
+#cpar {
+  margin-top: 18px;
+}
+#cpar .row {
+  margin-top: 14px;
+}
+.acc {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.acc button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 6px 12px;
+  color: #fff;
+}
+.acc .main {
+  color: var(--cink);
+}
+#cpas {
+  font-weight: 700;
+}
+
+/* el estilo general de form los pone en fila */
+#vcuenta form,
+#cbf {
+  display: block;
+  max-width: 460px;
+}
+#vcuenta label {
+  display: block;
+  font-weight: 700;
+  margin-top: 14px;
+}
+#vcuenta label :is(input, textarea),
+#dcb input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  background: #fff6e6;
+  color: var(--cink);
+  border: 0;
+  padding: 8px 12px;
+  font-weight: 500;
+}
+#vcuenta .row button {
+  flex: 1 1 40%;
+  max-width: 460px;
+}
+.enl {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mal {
+  color: #ffb4a8;
+  font-weight: 700;
+}
+.mal:empty {
+  display: none;
+}
+.aviso {
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 14px;
+}
+#cvm {
+  font-weight: 700;
+}
+
+/* Foto y nombre */
+.cfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  --z: 92px;
+}
+.cfb {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  max-width: 240px;
+}
+.cyp {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  --z: 72px;
+}
+.cyp > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.cyp b {
+  display: block;
+  font:
+    400 clamp(20px, 6.5vw, 26px) / 1.15 "Alfa Slab One",
+    Rockwell,
+    serif;
+  overflow-wrap: break-word;
+}
+.cyp > button {
+  flex: none;
+}
+@media (max-width: 360px) {
+  .cyp {
+    gap: 12px;
+    --z: 60px;
+  }
+}
+.cyp small {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+/* Borrar la cuenta y los de elegir: en claro, como los demás diálogos */
+#dcb,
+#dcj {
+  border: 0;
+  border-radius: 16px;
+  padding: 22px 20px;
+  width: min(92vw, 420px);
+  background: #fff6e6;
+  color: var(--cink);
+}
+#dcb::backdrop,
+#dcj::backdrop {
+  background: #270519cc;
+}
+#dcb h2,
+#dcj h2 {
+  font-size: 23px;
+  outline: 0;
+  overflow-wrap: anywhere;
+}
+#dcb label {
+  display: block;
+  font-weight: 700;
+  margin-top: 14px;
+}
+#dcb input {
+  background: #fff;
+  border: 2px solid #cbb291;
+}
+#dcb .mal {
+  color: #a81522;
+}
+#dcb .row button {
+  flex: 1 1 40%;
+  color: #fff;
+}
+#dcb .si {
+  background: #c9252d;
+  border-color: #c9252d;
+  font-weight: 700;
+}
+#dcj input {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  background: #fff;
+  color: var(--cink);
+  border: 2px solid #cbb291;
+  padding: 8px 12px;
+}
+#dcj button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  color: #fff;
+}
+#dcj .main {
+  color: var(--cink);
+}
+#dcj .si {
+  background: #c9252d;
+  border-color: #c9252d;
+  font-weight: 700;
+}
+#dcj #cjx {
+  background: none;
+  color: var(--cink);
+  border-color: #cbb291;
+}
+#vcuenta textarea {
+  font: inherit;
+  border-radius: 8px;
+  resize: vertical;
+}
+/* los nombres de grupo, en mayúsculas */
+#cnn,
+#cgfn {
+  text-transform: uppercase;
+}
+
+
+/* Perfil: sus estadísticas e historial de todos sus grupos; y las de un amigo (las de la v1.2, js/stats.js) */
+#vcuenta {
+  --si: #1b57b8;
+  --no: #c9252d;
+}
+#vcuenta :is(h3, p) + :is(.s6, .lo, .nu, .cba) {
+  margin-top: 12px;
+}
+#vcuenta .cba {
+  background: var(--card);
+  color: var(--cink);
+  border-radius: 16px;
+  padding: 12px 16px 4px;
+}
+#vcuenta .cba .du:last-child {
+  border-bottom: 0;
+}
+#vcuenta .cxg {
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}

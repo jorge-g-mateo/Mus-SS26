@@ -12,9 +12,12 @@ const jornadas = (l) => {
   }
   return o;
 };
-// Pasan z parejas en total, siempre un cuadro completo: las mejores de cada grupo y, si no cuadra, las mejores siguientes
+// Pasan z parejas en total, siempre un cuadro completo: las mejores de cada grupo y, si no cuadra, las mejores siguientes.
+// Pasa al menos una de cada grupo, hay parejas para las mejores siguientes y ningún grupo pasa entero seguro.
 const pasanG = (n, g) =>
-  [2, 4, 8, 16, 32].filter((z) => z < n && z >= g && Math.ceil(z / g) <= Math.floor(n / g));
+  [2, 4, 8, 16, 32].filter(
+    (z) => z < n && z >= g && Math.ceil(z / g) <= Math.floor(n / g) && Math.floor(z / g) < Math.floor(n / g),
+  );
 const gruposG = (n) =>
   [...Array(Math.min(8, Math.floor(n / GMIN))).keys()].map((i) => i + 1).filter((g) => pasanG(n, g).length);
 const formato = (n) => {
@@ -128,7 +131,7 @@ const cuadra = () => {
   const n = cruces();
   if (JSON.stringify(n) === JSON.stringify(d.slots)) return;
   d.slots = n;
-  for (const o of ['w', 'r', 'm']) for (const k of Object.keys(d[o] || {})) if (k[0] !== 'g') delete d[o][k];
+  for (const o of ['w', 'r', 'm', 'e']) for (const k of Object.keys(d[o] || {})) if (k[0] !== 'g') delete d[o][k];
 };
 // Todas las partidas del torneo que ya tienen a sus dos parejas
 const claves = () => {
