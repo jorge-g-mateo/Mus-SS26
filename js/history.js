@@ -19,7 +19,7 @@ const historial = () => {
   if ($('vhistorial').dataset.s === 'jugador' && !vivo && !todas.some((x) => x.p.flat().includes(pj)))
     trozo('historial', 'inicio');
   $('pfb').hidden = !vivo;
-  $('pfc').innerHTML = !GID ? '' : conCuenta(pj) ? 'Con cuenta' + VF : 'Sin cuenta'; // en un grupo, si tiene su cuenta unida
+  $('pfc').innerHTML = !GID ? '' : conCuenta(pj) ? conVF('Con cuenta') : 'Sin cuenta'; // en un grupo, si tiene su cuenta unida
   $('pfi').innerHTML = esFoto(F[pj])
     ? `<img src="${F[pj]}" alt="Foto de ${esc(pj)}">`
     : `<span class="fo0">${esc((pj || '?')[0])}</span>`;
@@ -130,7 +130,7 @@ const historial = () => {
   mapaL = sitiosL(sel);
   pintaMapa();
   const rec = (e, t, v, ns, m) =>
-      `<div><i aria-hidden="true">${e}</i><span>${t}</span><strong>${v ?? '–'}</strong>${ns?.length ? retratos(ns) + `<b>${esc(ns.join(' y '))}</b>` : ''}${ns && m ? `<span>${m}</span>` : ''}</div>`,
+      `<div><i aria-hidden="true">${dib(e)}</i><span>${t}</span><strong>${v ?? '–'}</strong>${ns?.length ? retratos(ns) + `<b>${esc(ns.join(' y '))}</b>` : ''}${ns && m ? `<span>${m}</span>` : ''}</div>`,
     par = (n) => n.split(FIN_);
   $('hta').innerHTML = !sel.length
     ? '<div class="bn b1 vac">' +
@@ -156,17 +156,17 @@ const historial = () => {
           '</div>'
         : '<p style="margin-bottom:26px">La primera copa está por ganar.</p>') +
       '</div><div class="bn b2"><h3>Récords</h3><div class="rec">' +
-      rec('🔥', 'Mejor racha', rk?.[1] > 1 ? rk[1] : null, rk?.[1] > 1 && par(rk[0]), 'victorias seguidas') +
+      rec('llama', 'Mejor racha', rk?.[1] > 1 ? rk[1] : null, rk?.[1] > 1 && par(rk[0]), 'victorias seguidas') +
       rec(
-        '🤝',
+        'pareja',
         'Mejor pareja',
         mp ? Math.round((100 * mp[1][0]) / mp[1][1]) + '%' : null,
         mp && par(mp[0]),
         mp && mp[1][0] + '-' + (mp[1][1] - mp[1][0]),
       ) +
-      rec('💥', 'Más órdagos ganados', ok?.[1] || null, ok?.[1] && par(ok[0])) +
+      rec('estallido', 'Más órdagos ganados', ok?.[1] || null, ok?.[1] && par(ok[0])) +
       rec(
-        '🧹',
+        'escoba',
         'Mayor paliza',
         pal ? pal.z.join('-') : null,
         pal && (pal.x.p[pal.q].length ? pal.x.p[pal.q] : [eq(pal.x, pal.q)]),

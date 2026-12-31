@@ -105,12 +105,12 @@
         <div id="ctu" class="od" role="img" aria-label="0 visitas"><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i></div>
         <p>Es un recuento aproximado y anónimo.</p>
         <p id="cti" hidden></p>
-        <p>Versión 2.0</p>
+        <p>Versión 2.1</p>
       </section>
     </div>
     <div id="vcuenta" data-s="carga">
       <div class="tb"><button id="cvo" hidden>Volver</button><b>Jugar online</b><button id="cga" aria-label="Actualizar" title="Actualizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4" /></svg></button></div>
-      <section id="cca"><p role="status">Cargando…</p></section>
+      <section id="cca"><div class="baraja" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p role="status">Cargando…</p></section>
       <section id="cer">
         <h2>Sin conexión</h2>
         <p>Para entrar en tu cuenta hace falta internet. Prueba otra vez cuando tengas.</p>
@@ -206,7 +206,7 @@
         <div class="row" id="cgpg" hidden><button class="main">Jugar en el grupo</button></div>
         <p id="cgpi"></p>
         <div id="cgps"></div>
-        <div class="cab"><h3>Jugadores</h3><div id="cgpb"></div></div>
+        <div class="cab"><h3>Jugadores <small id="cgpn"></small></h3><div id="cgpb"></div></div>
         <p id="cgpm" class="mal" role="alert"></p>
         <div id="cgpj" class="lis"></div>
         <div id="cgpx" class="row"></div>
@@ -1062,6 +1062,7 @@
           </div>
           <div id="mk"></div>
         </div>
+        <div id="sello" aria-hidden="true">¡Órdago!</div>
       </div>
     </div>
 
@@ -1218,7 +1219,7 @@
       <section id="hs">
         <p id="hme" role="status"></p>
         <button id="hu" style="margin-top: 12px" hidden>Recuperar lo borrado</button>
-        <details>
+        <details open>
           <summary>Resultados</summary>
           <div id="gpa"></div>
         </details>
@@ -1280,11 +1281,11 @@
       <p id="rs"></p>
       <form id="rf">
         <div id="rl"></div>
+        <p id="rw" role="alert" style="color: #a81522; font-weight: 700"></p>
         <button class="main" id="rok">Guardar</button>
       </form>
       <p id="rnt">Si no sabes cómo quedaron, toca quién ganó:</p>
       <div class="row" id="rn"></div>
-      <p id="rw" role="alert" style="color: #a81522; font-weight: 700"></p>
       <div class="row"><button id="rq">Quitar resultado</button><button id="rx">Cancelar</button></div>
     </dialog>
     <dialog id="dy" aria-labelledby="yh">

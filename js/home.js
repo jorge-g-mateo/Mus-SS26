@@ -7,7 +7,7 @@ if (GRUPO && !RAPIDA && !CUENTA && !enGrupo) location.replace(GID ? '?g=cuenta' 
 // con la sesión iniciada, en vez de «Iniciar sesión», su perfil (guardado en el móvil por «Jugar online»); lleva a la pestaña Perfil
 const yoP = lee('mus-cuenta');
 if (!GRUPO && yoP?.n) {
-  $('lmi').querySelectorAll('p, .row').forEach((e) => (e.hidden = true));
+  $('lmi').querySelector('.row').hidden = true;
   $('lyo').hidden = false;
   $('lyo').innerHTML =
     `<a href="?g=cuenta"><div class="rt" aria-hidden="true">${yoP.f ? `<img src="${esc(yoP.f)}" alt="">` : `<span>${esc(yoP.n[0].toUpperCase())}</span>`}</div>` +
@@ -38,8 +38,13 @@ if (!GRUPO && yoP?.n) {
 // El tigre de la inicial: manteniendo el dedo encima sale quién ha hecho la app, en un bocadillo encima del dedo
 {
   const t = $('ltg'),
-    b = $('hfm');
-  let r;
+    b = $('hfm'),
+    FIRMA = b.textContent,
+    GRITOS = ['¡Órdago!', '¡Envido!', '¡Mus!', '¡Quiero!', '¡Hay juego!', '¡A la grande!'];
+  let r,
+    z,
+    n = 0,
+    u = 0;
   const pon = (e) => {
     const m = b.offsetWidth / 2 + 8;
     b.style.left = Math.min(Math.max(e.clientX, m), innerWidth - m) + 'px';
@@ -51,10 +56,26 @@ if (!GRUPO && yoP?.n) {
   };
   t.addEventListener('pointerdown', (e) => {
     clearTimeout(r);
+    clearTimeout(z);
     r = setTimeout(() => {
+      b.textContent = FIRMA;
       b.hidden = false;
       pon(e);
     }, 400);
+  });
+  // Un guiño escondido: cinco toques seguidos y el tigre da un salto y canta un lance
+  t.addEventListener('click', (e) => {
+    n = e.timeStamp - u < 500 ? n + 1 : 1;
+    u = e.timeStamp;
+    if (n < 5) return;
+    n = 0;
+    t.classList.remove('baila');
+    void t.offsetWidth;
+    t.classList.add('baila');
+    b.textContent = GRITOS[Math.floor(Math.random() * GRITOS.length)];
+    b.hidden = false;
+    pon(e);
+    z = setTimeout(() => (b.hidden = true), 1400);
   });
   t.addEventListener('pointermove', (e) => !b.hidden && pon(e));
   for (const n of ['pointerup', 'pointercancel', 'pointerleave']) t.addEventListener(n, quita);

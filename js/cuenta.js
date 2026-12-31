@@ -10,7 +10,9 @@ if (CUENTA)
     const V = $('vcuenta'),
       SIN = ['carga', 'error', 'fuera', 'verifica'], // sin sesión no hay pestañas: Volver lleva a Inicio
       pon = (s) => {
+        const otra = V.dataset.s !== s;
         V.dataset.s = s;
+        if (otra) aparece(...[...V.querySelectorAll(':scope > section')].filter((x) => x.offsetParent));
         if (SIN.includes(s)) $('cvo').hidden = false;
       };
     let N, // js/nube.js
@@ -57,11 +59,12 @@ if (CUENTA)
     const caraC = (n, f) =>
       f ? `<img src="${esc(f)}" alt="">` : `<span>${esc((n || '?').trim()[0]?.toUpperCase() || '?')}</span>`;
     const guarda = () => mete('mus-cuenta', P);
+    const TOPE_J = 32; // jugadores por grupo, el tope de las reglas
     const yo = () => N.yo().uid;
     // una tarjeta de lista: cara, nombre, texto (ya escapado) y botones. Con ver (un UID), tocándola se ve su perfil;
     // con ok, el nombre lleva la marca de verificado
     const it = (cara, n, t, acc = '', ver, ok) => {
-      const q = `<div class="rt" aria-hidden="true">${cara}</div><span><b>${esc(n)}${ok ? VF : ''}</b><small>${t}</small></span>`;
+      const q = `<div class="rt" aria-hidden="true">${cara}</div><span><b>${ok ? conVF(n) : esc(n)}</b><small>${t}</small></span>`;
       return (
         '<div class="it">' +
         (ver ? `<button class="ver" data-v="persona" data-x="${esc(ver)}">${q}</button>` : q) +
@@ -289,11 +292,22 @@ if (CUENTA)
         return null;
       }
     };
+    // los logros que no tenía la última vez que miró su perfil en este móvil (la primera vez, ninguno); se mira una
+    // vez al abrir, para que «¡Nuevo!» no se vaya al volver a pintar
+    let NUEVOS;
+    const nuevos = (lo) => {
+      if (!NUEVOS) {
+        const ya = lee('mus-logros');
+        mete('mus-logros', lo.map(Boolean));
+        NUEVOS = Array.isArray(ya) ? lo.map((x, k) => !!x && !ya[k]) : [];
+      }
+      return NUEVOS;
+    };
     // los seis aros, los logros y dónde juega más
     const numerosH = (e, tu) =>
       seis({ ...e, tj: { size: e.tj } }) +
       '<h3>Logros</h3>' +
-      logros(e.lo.map(Boolean)) +
+      logros(e.lo.map(Boolean), tu ? nuevos(e.lo) : []) +
       (e.lu.length
         ? `<h3>Dónde ${tu ? 'juegas' : 'juega'} más</h3>` + cajas(e.lu.map(([c, v]) => [v, esc(c)]))
         : '');
@@ -323,7 +337,7 @@ if (CUENTA)
         l
           .slice(-10)
           .reverse()
-          .map((x) => `<p class="cxg">${esc(x.gn)}${x.tor ? ` · ${esc(x.tn || 'Torneo')}, ${fecha(x.t)}` : ''}</p>` + una(x))
+          .map((x) => `<p class="cxg">${esc(x.gn)}${x.tor ? ` · ${esc(x.tn || 'Torneo')}, <span class="uv">${fecha(x.t)}</span>` : ''}</p>` + una(x))
           .join('');
       // a sus amigos, si han cambiado y si tiene la copia de todos sus grupos (si no, subiría menos de lo que hay)
       const t = JSON.stringify(e),
@@ -389,7 +403,7 @@ if (CUENTA)
         .map(
           (g) =>
             `<button class="it" data-v="grupo" data-x="${esc(g.id)}"><div class="rt" aria-hidden="true">${caraC(g.n, caraG(g))}</div>` +
-            `<span><b>${esc(g.n)}</b><small>${g.a ? 'Lo llevas tú' : 'Ver el grupo'}${g.s ? ` · ${g.s} ${g.s > 1 ? 'quieren' : 'quiere'} entrar` : ''}</small></span></button>`,
+            `<span><b>${esc(g.n)}</b><small>${g.a ? 'Lo llevas tú' : 'Ver el grupo'}${g.nj != null ? ` · ${g.nj}/${TOPE_J} jugadores` : ''}${g.s ? ` · ${g.s} ${g.s > 1 ? 'quieren' : 'quiere'} entrar` : ''}</small></span></button>`,
         )
         .join('');
       $('cgv').hidden = !!P.g?.length;
@@ -465,13 +479,14 @@ if (CUENTA)
         const g = [];
         for (const id of gs) {
           let x = P?.g?.find((y) => y.id === id);
-          if (!x) {
+          // también los guardados sin cuántos jugadores tiene (de antes de la v2.1): una lectura, una sola vez
+          if (!x || x.nj == null) {
             const gr = await N.grupo(id);
             if (!gr?.m?.[me]) {
               await N.olvida(id);
               continue;
             }
-            x = { id, n: gr.n, a: gr.a === me };
+            x = { ...x, id, n: gr.n, a: gr.a === me, nj: Object.keys(gr.j).length, fv: gr.fv };
           }
           // quien lleva un grupo ve cuántos quieren entrar
           if (x.a) x = { ...x, s: (await N.solicitudes(id).catch(() => [])).filter((y) => !y.r).length };
@@ -664,6 +679,9 @@ if (CUENTA)
       if (mio) await caras(gr);
       // el aviso de la pestaña, al día con las solicitudes que quedan
       if (manda) cambiaG(gr.id, { s: SOL.filter((y) => !y.r).length }), marcas();
+      const nj = Object.keys(gr.j).length;
+      if (mio) cambiaG(gr.id, { nj }); // para la lista de grupos
+      $('cgpn').textContent = nj + '/' + TOPE_J;
       // arriba: foto, nombre, quién lo lleva, Editar (el admin) y la descripción
       $('cgpf').innerHTML = caraC(gr.n, caraG(gr));
       $('cgph').textContent = gr.n;
@@ -790,7 +808,7 @@ if (CUENTA)
     };
     const pintaPersona = () => {
       const cab = (t, mas = '') =>
-        `<div class="cyp"><div class="rt" aria-hidden="true">${caraC(PER.n, PER.f)}</div><div><b>${esc(PER.n)}${VF}</b><small>${t}</small></div>${mas}</div>`;
+        `<div class="cyp"><div class="rt" aria-hidden="true">${caraC(PER.n, PER.f)}</div><div><b>${conVF(PER.n)}</b><small>${t}</small></div>${mas}</div>`;
       if (INV) {
         // para invitar: su cara, su nombre y, en la misma línea, «Invitar»
         const ya = !!G.m[PER.uid];
@@ -1189,6 +1207,7 @@ if (CUENTA)
         P = null;
         localStorage.removeItem('mus-cuenta');
         localStorage.removeItem('mus-caras');
+        localStorage.removeItem('mus-logros');
         // las copias de sus grupos: si entra otra cuenta en este móvil, que no las vea ni suba nada en su nombre
         Object.keys(localStorage)
           .filter((k) => /^mus-(nube|gdoc|juega):/.test(k))

@@ -1,5 +1,6 @@
 // Guarda la página para que abra sin internet. Con conexión coge la última versión; si la conexión va mal, no espera más de 4 segundos.
-const C = 'mus-ss26',
+// el nombre cambia con cada versión (y el mismo en js/offline.js): al activarse, se borran las cachés de antes
+const C = 'mus-ss26-2.1',
   F = [
     './',
     'app.webmanifest',
@@ -68,7 +69,15 @@ self.addEventListener('install', (e) => {
     ),
   );
 });
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+// solo las cachés de esta app: en github.io la misma web la comparten otros proyectos
+self.addEventListener('activate', (e) =>
+  e.waitUntil(
+    caches
+      .keys()
+      .then((l) => Promise.all(l.filter((k) => k.startsWith('mus-ss26') && k !== C).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  ),
+);
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
   const red = fetch(e.request).then((r) => {
@@ -77,8 +86,10 @@ self.addEventListener('fetch', (e) => {
   });
   e.respondWith(
     caches
-      .match(e.request, { ignoreSearch: true })
-      .then((r) => r || (e.request.mode === 'navigate' ? caches.match('./') : undefined))
+      .open(C)
+      .then((k) =>
+        k.match(e.request, { ignoreSearch: true }).then((r) => r || (e.request.mode === 'navigate' ? k.match('./') : undefined)),
+      )
       .then((c) =>
         c
           ? tope(red, 4000)

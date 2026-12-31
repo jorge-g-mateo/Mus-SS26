@@ -32,6 +32,21 @@
 #vcuenta #ces {
   background: var(--deep);
 }
+/* los logros sin conseguir, sobre fondo oscuro: que se lean */
+#vcuenta .lo div:not(.s) {
+  color: #efc9c0b3;
+  border-color: #ffffff2e;
+}
+#vcuenta .lo div:not(.s) b {
+  color: var(--soft);
+}
+#cca {
+  padding-top: 16vh;
+  text-align: center;
+}
+#cca p {
+  margin-inline: auto;
+}
 /* Las pestañas de abajo y Actualizar, solo con la sesión iniciada */
 #cnav,
 #cga {
@@ -92,6 +107,11 @@
 .cab h3 {
   margin: 0 !important;
 }
+.cab h3 small {
+  white-space: nowrap;
+  font: 500 15px Rubik, sans-serif;
+  color: var(--soft);
+}
 #cgpb {
   display: flex;
   gap: 8px;
@@ -109,6 +129,10 @@
   display: none;
 }
 /* verificado: el jugador tiene su cuenta unida */
+/* Sin partir de línea: un nombre con su marca, una fecha */
+.uv {
+  white-space: nowrap;
+}
 .vf {
   width: 18px;
   height: 18px;

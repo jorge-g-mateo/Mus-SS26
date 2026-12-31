@@ -30,6 +30,7 @@ const ciD = campoSitio(
 const VISTAS = ['torneo', 'partida', 'historial', 'normas', 'marcador'];
 let luz;
 const trozo = (v, x) => {
+  if ($('v' + v).dataset.s !== x) aparece($('v' + v));
   $('v' + v).dataset.s = x;
   if (v === 'historial') $('hti').textContent = HT[x] || ver_ || '';
   else
@@ -122,6 +123,7 @@ const enciende = () => {
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && !$('vmarcador').hidden) enciende();
 }); // al volver de otra app, el móvil suelta la pantalla
+let verK = '';
 const ver = (v, cuadro) => {
   // se sale del torneo de otro que se estaba mirando (js/grupo.js), salvo para jugar la partida que lleva este móvil
   if (MIRA && cuadro !== 'mira' && !(v === 'marcador' && JG?.t === MIRA)) deja();
@@ -143,6 +145,10 @@ const ver = (v, cuadro) => {
     tv = cuadro === 'crear' ? 'crear' : cuadro === 'previa' ? 'previa' : cuadro ? 'cuadro' : 'inicio';
     render();
   }
+  // el fundido, solo si cambia la pantalla (no al volver a pintar la misma)
+  const k = v + (v === 'torneo' ? tv : '');
+  if (k !== verK) aparece($('v' + v));
+  verK = k;
   antesP = {};
   tablero();
   historial();
@@ -277,7 +283,7 @@ on('igl', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   quien = b.dataset.n;
-  $('quh').innerHTML = esc(quien) + (conCuenta(quien) ? VF : '');
+  $('quh').innerHTML = conCuenta(quien) ? conVF(quien) : esc(quien);
   $('quf').innerHTML = retratos([quien]);
   $('dqu').showModal();
 });

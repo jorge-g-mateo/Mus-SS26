@@ -75,6 +75,47 @@
   display: block;
   color: var(--cink);
   font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.lo div {
+  position: relative;
+}
+.lo i svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 4px;
+}
+@media (max-width: 360px) {
+  .lo div {
+    padding-inline: 3px;
+  }
+  .lo b {
+    font-size: 13px;
+  }
+}
+/* Recién conseguido (en tu perfil): un destello dorado y «¡Nuevo!» */
+.lo .lnu {
+  animation: brilla 1.4s ease-out 2;
+}
+@keyframes brilla {
+  40% {
+    box-shadow: 0 0 0 7px #ffd02e8c;
+  }
+}
+.lo em {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--cink);
+  color: #ffd02e;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .lo i {
   display: block;
@@ -509,6 +550,11 @@
   font-style: normal;
   font-size: 26px;
   line-height: 1.1;
+}
+.rec i svg {
+  display: block;
+  width: 34px;
+  height: 34px;
 }
 #dn input.falta,
 #dn select.falta,

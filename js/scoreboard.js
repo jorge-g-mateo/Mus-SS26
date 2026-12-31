@@ -180,12 +180,21 @@ const tablero = () => {
   $('mcf').hidden = !!q; // en la partida suelta se configura desde dentro; en el torneo, no
   if (act && act !== document.activeElement?.id) $(act)?.focus({ preventScroll: true });
 };
+// «¡Órdago!»: el sello cae y se va (se vuelve a lanzar quitando la clase)
+const sella = () => {
+  const s = $('sello');
+  s.classList.remove('va');
+  void s.offsetWidth;
+  s.classList.add('va');
+};
 on('mk', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
   const { a, s: st, g } = b.dataset;
-  if (a) anota((x) => x.l.push(a));
-  else if (g)
+  if (a) {
+    anota((x) => x.l.push(a));
+    if (a.endsWith(':o')) sella();
+  } else if (g)
     anota((x) => {
       const y = x.n[+g[0]];
       y.w = y.w === +g[1] ? null : +g[1];

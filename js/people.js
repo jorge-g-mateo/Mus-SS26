@@ -53,7 +53,7 @@ const inicio = () => {
     : 'Aún no hay nadie. Toca «Crear persona» y añade a tu grupo.';
   $('igl').innerHTML = [...gente()]
     .sort(orden)
-    .map((x) => `<button data-n="${esc(x)}">${retratos([x])}<span>${esc(x)}${conCuenta(x) ? VF : ''}</span></button>`)
+    .map((x) => `<button data-n="${esc(x)}">${retratos([x])}<span>${conCuenta(x) ? conVF(x) : esc(x)}</span></button>`)
     .join('');
 };
 const abreTorneo = (k) => {

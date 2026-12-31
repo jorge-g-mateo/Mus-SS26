@@ -21,6 +21,10 @@ header h1 b {
   color: #ffd02e;
   text-shadow: 0.04em 0.04em 0 #7d0d18;
 }
+/* el nombre del grupo va en mayúsculas: que la tilde de la Ñ o de una Á no pise la línea de arriba */
+#vtorneo header h1 b {
+  padding-top: 0.12em;
+}
 #sum {
   padding-bottom: 26px;
 }
@@ -347,6 +351,10 @@ header svg {
   scroll-padding-left: 16px;
   padding-block: 18px;
 }
+#br.mas {
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 44px);
+  mask-image: linear-gradient(to left, transparent, #000 44px);
+}
 .col {
   flex: 1 0 min(76vw, 250px);
   max-width: 340px;
@@ -453,6 +461,26 @@ header svg {
 .m .l {
   text-decoration: line-through;
   color: #806a62;
+}
+/* El sorteo: lo que falta por salir, boca abajo como el dorso de una carta; cada pareja que sale se destapa */
+.m .dorso,
+tr.dorso td {
+  background: repeating-linear-gradient(135deg, #8d3a6a 0 6px, #6b1f4c 6px 12px);
+  color: transparent;
+}
+.m .nv,
+tr.nv td {
+  animation: destapa 0.5s ease-out;
+}
+@keyframes destapa {
+  0% {
+    transform: rotateX(90deg);
+    background: #ffd02e;
+  }
+  60% {
+    transform: none;
+    background: #ffd02e;
+  }
 }
 #champ {
   background: var(--gold);
@@ -566,6 +594,14 @@ input::placeholder {
 }
 #gh {
   margin-top: 16px;
+}
+#draw {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 18px;
+  font-size: 18px;
+  padding-block: 12px;
 }
 #fgr {
   padding-block: 18px 6px;

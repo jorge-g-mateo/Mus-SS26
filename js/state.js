@@ -3,7 +3,9 @@
 const $ = (i) => document.getElementById(i),
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';'),
   // la marca de verificado: la persona tiene su cuenta unida (en Jugar online y en los grupos)
-  VF = '<svg class="vf" viewBox="0 0 24 24" role="img" aria-label="con cuenta"><circle cx="12" cy="12" r="10.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>';
+  VF = '<svg class="vf" viewBox="0 0 24 24" role="img" aria-label="con cuenta"><circle cx="12" cy="12" r="10.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>',
+  // un nombre con la marca pegada a su última palabra, para que la marca no baje sola de línea
+  conVF = (n) => esc(n).replace(/\S*$/, (w) => '<span class="uv">' + w + VF + '</span>');
 // Dónde se está: ?g= en la dirección. Sin nada, pantalla inicial; 'rapida', partida rápida; 'cuenta', Jugar online;
 // o el id de un grupo (20 letras y números), con sus partidas en la nube (js/grupo.js).
 const GRUPO = new URLSearchParams(location.search).get('g') || '',
@@ -55,6 +57,9 @@ const shuffle = (a) => {
   }
   return a;
 };
+// Un fundido corto al cambiar de pantalla; nada si el móvil pide menos movimiento
+const QUIETO = matchMedia('(prefers-reduced-motion: reduce)'),
+  aparece = (...l) => QUIETO.matches || l.forEach((x) => x?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' }));
 const VIEJO = CSS.supports('container-type', 'size')
     ? ''
     : 'Este móvil necesita iOS 16 o posterior para que se vea todo bien.',

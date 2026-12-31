@@ -475,6 +475,9 @@ h2 .ic {
 #lra h2 .ic {
   fill: #ffd02e;
   stroke: none;
+  /* el rayo deja más aire a los lados que el globo: así los dos títulos quedan igual de separados */
+  margin-left: -3px;
+  margin-right: 5px;
 }
 #mcf svg {
   width: 20px;
@@ -551,6 +554,24 @@ html:is(.grp, .cta) {
 }
 
 /* La firma: un bocadillo del tigre mientras se mantiene el dedo encima, justo por encima del dedo */
+#ltg.baila {
+  transform-origin: 50% 90%;
+  animation: baila 0.9s ease-in-out;
+}
+@keyframes baila {
+  20% {
+    transform: translateY(-12%) rotate(-8deg);
+  }
+  40% {
+    transform: translateY(0) rotate(6deg);
+  }
+  60% {
+    transform: translateY(-6%) rotate(-4deg);
+  }
+  80% {
+    transform: none;
+  }
+}
 #ltg {
   -webkit-touch-callout: none;
   -webkit-user-select: none;

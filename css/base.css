@@ -185,10 +185,121 @@ nav a[aria-current] .f {
 nav a:focus-visible {
   outline-offset: -3px;
 }
+/* El aviso de arriba (por subir, sin conexión, actualizado...): una franja que baja */
 #msg {
   position: sticky;
   top: 0;
   z-index: 6;
+  margin: 0;
+  max-width: none;
+  padding: 9px max(5vw, 16px);
+  background: var(--deep);
+  border-bottom: 2px solid #ffd02e;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  animation: baja 0.25s ease-out;
+}
+@keyframes baja {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+/* Los botones se hunden un poco al tocarlos */
+button,
+nav a,
+fieldset label > span {
+  transition: scale 0.12s ease-out;
+}
+button:not(:disabled):active,
+nav a:active,
+fieldset label:active > span {
+  scale: 0.96;
+}
+/* Cargando: las cuatro cartas del tigre (espadas, copas, bastos y oros) abriéndose en abanico */
+.baraja {
+  position: relative;
+  width: 72px;
+  height: 62px;
+  margin: 10px auto 12px;
+}
+.baraja i {
+  position: absolute;
+  left: 22px;
+  top: 4px;
+  width: 28px;
+  height: 42px;
+  border-radius: 5px;
+  background: var(--card);
+  border: 2px solid var(--cink);
+  transform-origin: 50% 120%;
+  animation: abanico 0.9s ease-in-out infinite alternate;
+}
+.baraja i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.baraja i:nth-child(1) {
+  --c: var(--azul);
+  --r: -34deg;
+}
+.baraja i:nth-child(2) {
+  --c: var(--rojo);
+  --r: -11deg;
+}
+.baraja i:nth-child(3) {
+  --c: var(--verde);
+  --r: 11deg;
+}
+.baraja i:nth-child(4) {
+  --c: #ffd02e;
+  --r: 34deg;
+}
+@keyframes abanico {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(var(--r));
+  }
+}
+/* Deslizar hacia abajo para actualizar: asoma una moneda de oros, que gira mientras actualiza (js/grupo.js) */
+#tira {
+  position: fixed;
+  z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e09a12 0 20%, #ffd02e 21% 50%, #e09a12 51% 58%, #ffd02e 59%);
+  border: 2px solid var(--cink);
+  box-shadow: 0 3px 0 #00000059;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(var(--y, -50px)) rotate(var(--r, 0deg));
+}
+#tira.gira {
+  opacity: 1;
+  animation: moneda 0.8s linear infinite;
+}
+@keyframes moneda {
+  from {
+    transform: translateY(var(--y)) rotateY(0);
+  }
+  to {
+    transform: translateY(var(--y)) rotateY(360deg);
+  }
 }
 .sub {
   position: sticky;

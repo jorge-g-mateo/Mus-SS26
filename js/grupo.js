@@ -754,7 +754,16 @@ const tirar = (zona, puede, hace) => {
   let y0 = null,
     m0 = '',
     ya = false;
-  const mueve = (dy) => (zona.style.transform = dy > 0 ? `translateY(${Math.min(dy / 2, 70)}px)` : '');
+  // asoma una moneda de oros, que gira mientras actualiza
+  const oro = document.body.appendChild(document.createElement('div'));
+  oro.id = 'tira';
+  oro.setAttribute('aria-hidden', 'true');
+  const mueve = (dy) => {
+    zona.style.transform = dy > 0 ? `translateY(${Math.min(dy / 2, 70)}px)` : '';
+    oro.style.opacity = dy > 0 ? Math.min(1, dy / 120) : '';
+    oro.style.setProperty('--y', Math.min(dy / 2, 70) - 44 + 'px');
+    oro.style.setProperty('--r', dy * 1.5 + 'deg');
+  };
   addEventListener(
     'touchstart',
     (e) => {
@@ -781,7 +790,12 @@ const tirar = (zona, puede, hace) => {
     if (dy <= 120) return say(m0);
     ya = true;
     say('Actualizando...');
-    hace().finally(() => (ya = false));
+    oro.style.setProperty('--y', '16px');
+    oro.classList.add('gira');
+    hace().finally(() => {
+      ya = false;
+      oro.classList.remove('gira');
+    });
   });
 };
 if (GID) {

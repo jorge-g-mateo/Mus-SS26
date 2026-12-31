@@ -257,8 +257,8 @@ const pintaG = () => {
         c
           .map((y, i) =>
             listo || y.i * G + g < shown
-              ? `<tr class="${(fin ? pa.has(y.x) : h && i < q) ? 'pa' : ''}"><td>${i + 1}</td><td>${esc(pn(y.x))}</td><td>${y.pj}</td><td>${y.v}</td><td>${y.d > 0 ? '+' : ''}${y.d}</td></tr>`
-              : '<tr><td></td><td>…</td><td></td><td></td><td></td></tr>',
+              ? `<tr class="${(fin ? pa.has(y.x) : h && i < q) ? 'pa' : ''}${y.i * G + g === nv ? ' nv' : ''}"><td>${i + 1}</td><td>${esc(pn(y.x))}</td><td>${y.pj}</td><td>${y.v}</td><td>${y.d > 0 ? '+' : ''}${y.d}</td></tr>`
+              : '<tr class="dorso"><td></td><td>…</td><td></td><td></td><td></td></tr>',
           )
           .join('') +
         // filas vacías hasta las del grupo más grande: así las partidas de todos empiezan a la misma altura
@@ -291,6 +291,13 @@ const pintaG = () => {
     .join('');
   $('fgh').hidden = !listo;
 };
+// Si quedan rondas a la derecha, el borde del cuadro se difumina: así se ve que se puede deslizar
+const brMas = () => {
+  const e = $('br');
+  e.classList.toggle('mas', e.scrollLeft + e.clientWidth < e.scrollWidth - 4);
+};
+let nvYa = 99,
+  nv = -1;
 const render = () => {
   if (!ready) return;
   const act = document.activeElement?.id,
@@ -310,6 +317,9 @@ const render = () => {
     } else shown = 99;
     seen = d ? d.id : null;
   }
+  // en el sorteo, la pareja que acaba de salir se destapa (una vez: no al volver a pintar)
+  nv = d && shown <= pasos(d) && shown !== nvYa ? shown - 1 : -1;
+  nvYa = shown;
   if (tv === 'cuadro' && !d) tv = 'crear';
   if (tv === 'crear' && d) tv = 'cuadro';
   $('vtorneo').dataset.s = tv;
@@ -367,11 +377,12 @@ const render = () => {
                   .map((x, k) => {
                     const s = r ? 0 : 2 * m + k,
                       hide = shown < pasos(d) && (r || s >= shown);
-                    if (hide) return '<span>…</span>';
+                    // en el sorteo, lo que falta por salir, boca abajo como una carta
+                    if (hide) return r ? '<span>…</span>' : '<span class="dorso">…</span>';
                     if (x === -1) return '<span>Pasa directo</span>';
                     if (x == null) return '<span>Por decidir</span>';
                     const can = !bye && t[0] != null && t[1] != null && shown >= pasos(d);
-                    return `<button id="b${r}_${m}_${k}" data-r="${r}" data-m="${m}" data-x="${x}" ${can ? '' : 'disabled'} aria-pressed="${!bye && w === x}" class="${bye || w == null ? '' : w === x ? 'w' : 'l'}">${esc(pn(x))}</button>`;
+                    return `<button id="b${r}_${m}_${k}" data-r="${r}" data-m="${m}" data-x="${x}" ${can ? '' : 'disabled'} aria-pressed="${!bye && w === x}" class="${bye || w == null ? '' : w === x ? 'w' : 'l'}${!r && s === nv ? ' nv' : ''}">${esc(pn(x))}</button>`;
                   })
                   .join('') +
                 (!bye && t[0] != null && t[1] != null && shown >= pasos(d)
@@ -386,6 +397,7 @@ const render = () => {
           '</div>',
       )
       .join('');
+    brMas();
     const c = shown >= pasos(d) ? win(R - 1, 0) : null;
     $('champ').hidden = c == null;
     $('champ').innerHTML =
@@ -647,6 +659,8 @@ $('yf').addEventListener('submit', (e) => {
 });
 on('yx', () => $('dy').close());
 on('br', tocaP);
+$('br').addEventListener('scroll', brMas, { passive: true });
+addEventListener('resize', brMas);
 on('fgl', (e) => {
   const s = e.target.closest('summary');
   if (s) {
