@@ -23,7 +23,7 @@ if ('serviceWorker' in navigator) {
     setTimeout(
       () =>
         caches
-          .open('mus-ss26-2.1')
+          .open('mus-ss26-2.2')
           .then((c) =>
             [
               './',

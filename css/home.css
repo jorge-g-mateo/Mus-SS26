@@ -12,6 +12,21 @@
 .ini body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+/* De un vistazo, la cabecera y las dos formas de jugar, que llenan la pantalla; las visitas, al deslizar (Jorge, 31-12-2026) */
+#hpri {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - env(safe-area-inset-top, 0px));
+  min-height: calc(100svh - env(safe-area-inset-top, 0px));
+}
+/* lo que sobra, la mitad arriba (la cabecera baja) y la mitad abajo */
+#hpri > :is(header, #lmi) {
+  flex: 1 0 auto;
+}
+/* más aire arriba: en el iPhone, lo que queda bajo la hora sale difuminado */
+#vinicio header {
+  padding-top: 48px;
+}
 #vinicio header p {
   padding-bottom: 26px;
 }

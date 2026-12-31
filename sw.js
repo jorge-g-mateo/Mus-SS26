@@ -1,6 +1,6 @@
 // Guarda la página para que abra sin internet. Con conexión coge la última versión; si la conexión va mal, no espera más de 4 segundos.
 // el nombre cambia con cada versión (y el mismo en js/offline.js): al activarse, se borran las cachés de antes
-const C = 'mus-ss26-2.1',
+const C = 'mus-ss26-2.2',
   F = [
     './',
     'app.webmanifest',

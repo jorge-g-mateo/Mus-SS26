@@ -769,12 +769,78 @@ if (CUENTA)
       AMI, // la amistad con ella: null, o { ok, de }
       SUS, // sus grupos, si sois amigos: [{ id, n }]
       TOT, // sus estadísticas totales, si sois amigos
-      INV; // el grupo al que se le invita, si se busca desde «Añadir» del grupo
+      INV, // el grupo al que se le invita, si se busca desde «Añadir» del grupo
+      REL, // con quién ya hay amistad o petición (UIDs), de la última vez que se leyeron los amigos
+      OKS, // sus amigos (UIDs)
+      GAM; // los grupos de sus amigos (ids)
+    const GSUG = new Map(); // los grupos sugeridos ya leídos, para no leerlos otra vez
+    // lo que hace falta para las sugerencias, si aún no se ha leído (con grupos, también lo privado de cada amigo)
+    const relaciones = async (grupos) => {
+      if (!REL) {
+        const l = await N.amigos();
+        REL = new Set(l.map((a) => a.uid));
+        OKS = l.filter((a) => a.ok).map((a) => a.uid);
+      }
+      if (grupos && !GAM)
+        GAM = [...new Set((await Promise.all(OKS.map((u) => N.privadoDe(u).catch(() => null)))).flatMap((pv) => pv?.g || []))];
+    };
+    const pintaSug = (id, l) => ($(id).innerHTML = l.length ? '<h3>Sugerencias</h3><div class="lis">' + l.join('') + '</div>' : '');
+    // Sugerencias para buscar a alguien: la gente con cuenta de tus grupos, con lo guardado en el móvil (sin leer nada).
+    // Para invitar, quien no está ya en ese grupo; si no, con quien aún no hay amistad ni petición
+    const sugierePersonas = async () => {
+      const fuera = new Set([yo()]);
+      if (INV) Object.keys(G.m).forEach((u) => fuera.add(u));
+      else {
+        await relaciones();
+        REL.forEach((u) => fuera.add(u));
+      }
+      const l = new Map();
+      for (const g of P.g || []) {
+        const d = lee('mus-gdoc:' + g.id);
+        for (const [u, p] of Object.entries(d?.m || {})) if (!fuera.has(u) && d.j?.[p]?.n) l.set(u, d.j[p].n);
+      }
+      pintaSug(
+        'cpsu',
+        [...l]
+          .sort((a, b) => a[1].localeCompare(b[1], 'es'))
+          .slice(0, 12)
+          .map(
+            ([u, n]) =>
+              `<button class="it" data-a="sugp" data-x="${esc(u)}"><div class="rt" aria-hidden="true">${caraC(n, CARAS[u]?.f)}</div><span><b>${conVF(n)}</b></span></button>`,
+          ),
+      );
+    };
+    // Sugerencias para buscar un grupo: los de tus amigos en los que no estás (una lectura por grupo, la primera vez)
+    const sugiereGrupos = async () => {
+      await relaciones(true);
+      const mios = new Set([...(P.g || []), ...(P.s || [])].map((g) => g.id)),
+        ids = GAM.filter((id) => !mios.has(id)).slice(0, 8);
+      await Promise.all(ids.filter((id) => !GSUG.has(id)).map(async (id) => GSUG.set(id, await N.grupo(id).catch(() => null))));
+      pintaSug(
+        'cbsu',
+        ids
+          .map((id) => GSUG.get(id))
+          .filter((g) => g && !g.b && !g.m?.[yo()])
+          .map(
+            (g) =>
+              `<button class="it" data-v="grupo" data-x="${esc(g.id)}"><div class="rt" aria-hidden="true">${caraC(g.n)}</div><span><b>${esc(g.n)}</b><small>${Object.keys(g.j).length}/${TOPE_J} jugadores</small></span></button>`,
+          ),
+      );
+    };
+    // al tocar un grupo sugerido, ya está leído: no se lee otra vez al abrirlo
+    $('cbsu').addEventListener(
+      'click',
+      (e) => {
+        const g = GSUG.get(e.target.closest('[data-x]')?.dataset.x);
+        if (g) BUSCADO = g;
+      },
+      true,
+    );
     const buscaEn = (h, t) => {
       $('cqh').textContent = h;
       $('cqt').textContent = t + ' Da igual con mayúsculas o sin acentos.';
       $('cpan').value = '';
-      $('cpar').innerHTML = $('cpas').textContent = '';
+      $('cpar').innerHTML = $('cpas').textContent = $('cpsu').innerHTML = '';
     };
     const abreInvita = async (g) => {
       INV = g;
@@ -783,6 +849,7 @@ if (CUENTA)
       if (!gr) return di('Este grupo ya no existe.');
       G = gr;
       buscaEn('Invitar a ' + G.n, 'Escribe su nombre entero para invitarle al grupo.');
+      sugierePersonas().catch(() => {});
     };
     const abrePersona = async (u) => {
       INV = null;
@@ -792,7 +859,7 @@ if (CUENTA)
         const p = await N.perfilDe(u);
         if (!p) return di('Esta persona ya no tiene cuenta.');
         await muestra({ uid: u, ...p });
-      }
+      } else sugierePersonas().catch(() => {});
     };
     const muestra = async (p) => {
       PER = p;
@@ -873,7 +940,8 @@ if (CUENTA)
       $('cfrv').hidden = !!fil.length;
       // la clasificación: partidas ganadas de sus amigos y de él, en todos sus grupos
       const ok = fil.filter((a) => a.ok),
-        es = await Promise.all(ok.map((a) => N.privadoDe(a.uid).then((pv) => pv?.e && saneaE(pv.e), () => null))),
+        pvs = await Promise.all(ok.map((a) => N.privadoDe(a.uid).catch(() => null))),
+        es = pvs.map((pv) => pv?.e && saneaE(pv.e)),
         cl = {},
         mi = P.e && saneaE(P.e);
       F = P.f ? { [P.n]: P.f } : {};
@@ -882,6 +950,10 @@ if (CUENTA)
         if (a.p.f) F[a.p.n] = a.p.f;
       });
       if (mi?.pj) cl[P.n] = [mi.g, mi.pj];
+      // para las sugerencias al buscar: con quién ya hay relación y los grupos de sus amigos
+      REL = new Set(l.map((a) => a.uid));
+      OKS = ok.map((a) => a.uid);
+      GAM = [...new Set(pvs.flatMap((pv) => pv?.g || []))];
       $('cfrc').innerHTML =
         Object.keys(cl).length > 1
           ? '<h3>Clasificación</h3><p>Partidas ganadas en todos sus grupos.</p>' + tabla(cl)
@@ -949,7 +1021,10 @@ if (CUENTA)
     const ABRE = {
       grupos: pintaGrupos,
       nuevo: () => ($('cnn').value = ''),
-      busca: () => ($('cbn').value = ''),
+      busca: () => {
+        $('cbn').value = $('cbsu').innerHTML = '';
+        sugiereGrupos().catch(() => {});
+      },
       grupo: abreGrupo,
       editag: abreEdita,
       persona: abrePersona,
@@ -994,7 +1069,7 @@ if (CUENTA)
       e.preventDefault();
       const n = N.limpia($('cpan').value);
       if (!n) return di('Escribe su nombre.');
-      $('cpar').innerHTML = $('cpas').textContent = '';
+      $('cpar').innerHTML = $('cpas').textContent = $('cpsu').innerHTML = '';
       espera($('cpaf').querySelector('.main'), async () => {
         try {
           const p = await N.buscaPersona(n);
@@ -1014,6 +1089,14 @@ if (CUENTA)
       marcas();
     };
     const ACC = {
+      // una sugerencia al buscar a alguien: como si se hubiera escrito su nombre
+      sugp: async (u) => {
+        const p = await N.perfilDe(u);
+        if (!p) return di('Esta persona ya no tiene cuenta.');
+        $('cpan').value = p.n;
+        $('cpsu').innerHTML = '';
+        await muestra({ uid: u, ...p });
+      },
       // una invitación: entrar con el jugador que dijo quien lleva el grupo
       entra: async (id) => {
         const a = P.av?.find((x) => x.id === id);
